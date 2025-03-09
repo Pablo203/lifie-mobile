@@ -1,6 +1,6 @@
 {
-    "name": "lifie_mobile",
-    "short_name": "lifie_mobile",
+    "name": "Lifie",
+    "short_name": "Lifie",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
