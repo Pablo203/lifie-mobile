@@ -22,6 +22,7 @@ class _NoLoginAppBarState extends State<NoLoginAppBar> {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      automaticallyImplyLeading: false,
       elevation: 0,
       backgroundColor: const Color.fromARGB(255, 255, 255, 255),
       actions: [
