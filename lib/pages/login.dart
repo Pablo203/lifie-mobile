@@ -30,7 +30,7 @@ class _LoginPageState extends State<LoginPage> {
                     start: 50, top: 5, end: 50, bottom: 35),
                 child: Image.asset('assets/img/logo.png'),
               ),
-              loginField(),
+              usernameField(),
               passwordField(),
               loginButton(),
               registerRestoreButtons(),
@@ -39,76 +39,64 @@ class _LoginPageState extends State<LoginPage> {
         ));
   }
 
-  loginField() {
-    return Column(
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            margin: const EdgeInsets.only(left: 15, bottom: 5),
-            child: const Text(
-              'Login',
-              textAlign: TextAlign.start,
-            ),
+  usernameField() {
+    return Container(
+      margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
+      child: TextFormField(
+        controller: _loginController,
+        validator: validateUsername,
+        decoration: const InputDecoration(
+          labelText: 'Username',
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide:
+                BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red, width: 2),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red, width: 2),
           ),
         ),
-        Container(
-          margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
-          child: TextField(
-            controller: _loginController,
-            decoration: const InputDecoration(
-              enabledBorder: OutlineInputBorder(
-                borderSide:
-                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(
-                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
-              ),
-            ),
-          ),
-        )
-      ],
+      ),
     );
   }
 
   passwordField() {
-    return Column(children: [
-      Align(
-        alignment: Alignment.centerLeft,
-        child: Container(
-          margin: const EdgeInsets.only(left: 15, bottom: 5),
-          child: const Text(
-            'Password',
-            textAlign: TextAlign.start,
-          ),
-        ),
+    return Container(
+      margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
+      child: TextFormField(
+        obscureText: _isObscured,
+        controller: _passwordController,
+        validator: validatePassword,
+        decoration: InputDecoration(
+            labelText: 'Password',
+            enabledBorder: const OutlineInputBorder(
+              borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+            ),
+            focusedBorder: const OutlineInputBorder(
+              borderSide: BorderSide(
+                  color: Color.fromARGB(255, 165, 165, 165), width: 2),
+            ),
+            errorBorder: const OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.red, width: 2),
+            ),
+            focusedErrorBorder: const OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.red, width: 2),
+            ),
+            suffixIcon: IconButton(
+                onPressed: () {
+                  setState(() {
+                    _isObscured = !_isObscured;
+                  });
+                },
+                icon: Icon(
+                    _isObscured ? Icons.visibility : Icons.visibility_off))),
       ),
-      Container(
-        margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
-        child: TextField(
-          obscureText: _isObscured,
-          controller: _passwordController,
-          decoration: InputDecoration(
-              enabledBorder: const OutlineInputBorder(
-                borderSide:
-                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
-              ),
-              focusedBorder: const OutlineInputBorder(
-                borderSide: BorderSide(
-                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
-              ),
-              suffixIcon: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      _isObscured = !_isObscured;
-                    });
-                  },
-                  icon: Icon(
-                      _isObscured ? Icons.visibility : Icons.visibility_off))),
-        ),
-      ),
-    ]);
+    );
   }
 
   loginButton() {

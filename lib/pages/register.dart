@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/pages/login.dart';
 import 'package:lifie_mobile/widgets/no_login_appbar.dart';
 import 'package:lifie_mobile/services/register_service.dart';
+import 'package:lifie_mobile/services/authorization_service.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
