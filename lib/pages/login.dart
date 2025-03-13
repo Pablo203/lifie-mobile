@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/pages/password_reset_request.dart';
 import 'package:lifie_mobile/pages/register.dart';
 import 'package:lifie_mobile/widgets/no_login_appbar.dart';
 import 'package:http/http.dart' as http;
@@ -147,7 +148,7 @@ class _LoginPageState extends State<LoginPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: login,
+            onPressed: redirectToRestorePassword,
             child: const Text(
               'Restore password',
             ),
@@ -167,7 +168,7 @@ class _LoginPageState extends State<LoginPage> {
   redirectToRestorePassword() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const RegisterPage()),
+      MaterialPageRoute(builder: (context) => const PasswordResetPage()),
     );
   }
 
