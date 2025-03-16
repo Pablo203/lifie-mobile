@@ -1,0 +1,90 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/core/api/auth_api.dart';
+import 'package:lifie_mobile/pages/login.dart';
+import 'dart:convert';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:lifie_mobile/shared/widgets/show_popup_dialog.dart';
+import 'package:lifie_mobile/core/utils/jwt.dart';
+
+class AuthRepository {
+  final AuthApi _authApi = AuthApi();
+
+  Future<void> login(
+      BuildContext context, String username, String password) async {
+    try {
+      final response = await _authApi.tokenRequest(username, password);
+
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+        storeJWT(data['access']);
+        if (context.mounted) {
+          context.go('/dashboard');
+        }
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
+
+  Future<void> register(
+      BuildContext context, Map<String, String> registerFormData) async {
+    final usernameAvailable = await checkUsername(registerFormData['username']);
+    if (!usernameAvailable) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Username is taken'),
+          backgroundColor: Colors.red,
+        ));
+      }
+      return;
+    }
+
+    try {
+      final String timeZone = await FlutterTimezone.getLocalTimezone();
+      final response =
+          await _authApi.registerRequest(registerFormData, timeZone);
+
+      if (response.statusCode == 200) {
+        if (context.mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const LoginPage()),
+          );
+          showPopupDialog(context, Icons.check_circle_outline_outlined,
+              'Email with verification link was sent to your email');
+        }
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
+
+  Future<bool> checkUsername(String? username) async {
+    try {
+      final response = await _authApi.checkUsernameRequest(username!);
+      var data = json.decode(response.body);
+      return data['is_available'];
+    } catch (e) {
+      print('Error: $e');
+      return false;
+    }
+  }
+
+  Future<void> restorePassword(BuildContext context, String email) async {
+    try {
+      final String timezone = await FlutterTimezone.getLocalTimezone();
+
+      final response = await _authApi.restorePasswordRequest(email, timezone);
+
+      if (response.statusCode == 200) {
+        if (context.mounted) {
+          showPopupDialog(context, Icons.check_circle_outline_outlined,
+              'Email with reset link was sent to your email');
+        }
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
+}

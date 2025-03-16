@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/pages/password_reset_request.dart';
-import 'package:lifie_mobile/pages/register.dart';
-import 'package:lifie_mobile/widgets/no_login_appbar.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-import '../services/authorization_service.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/auth_repository.dart';
+import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
+import 'package:lifie_mobile/core/utils/validators.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -110,7 +108,8 @@ class _LoginPageState extends State<LoginPage> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
           textStyle: const TextStyle(color: Colors.white)),
-      onPressed: login,
+      onPressed: () => AuthRepository()
+          .login(context, _loginController.text, _passwordController.text),
       child: const Text(
         'Login',
       ),
@@ -133,7 +132,7 @@ class _LoginPageState extends State<LoginPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: redirectToRegister,
+            onPressed: () => context.go('/register'),
             child: const Text(
               'Register',
             ),
@@ -148,7 +147,7 @@ class _LoginPageState extends State<LoginPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: redirectToRestorePassword,
+            onPressed: () => context.go('/password-reset-request'),
             child: const Text(
               'Restore password',
             ),
@@ -156,43 +155,6 @@ class _LoginPageState extends State<LoginPage> {
         ],
       ),
     );
-  }
-
-  redirectToRegister() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const RegisterPage()),
-    );
-  }
-
-  redirectToRestorePassword() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const PasswordResetPage()),
-    );
-  }
-
-  Future<void> login() async {
-    final url = Uri.parse('http://127.0.0.1:8000/api/token/');
-
-    try {
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        body: json.encode({
-          'username': _loginController.text,
-          'password': _passwordController.text,
-          'otp': null,
-        }),
-      );
-
-      if (response.statusCode == 200) {
-        var data = json.decode(response.body);
-        storeJWT(data['access']);
-      }
-    } catch (e) {
-      print('Error: $e');
-    }
   }
 
   @override

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/pages/login.dart';
-import 'package:lifie_mobile/pages/register.dart';
-import 'package:lifie_mobile/widgets/no_login_appbar.dart';
-import 'package:lifie_mobile/services/authorization_service.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:http/http.dart' as http;
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/auth_repository.dart';
+import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
+import 'package:lifie_mobile/core/utils/validators.dart';
 
 class PasswordResetPage extends StatefulWidget {
   const PasswordResetPage({super.key});
@@ -86,7 +84,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: redirectToLogin,
+            onPressed: () => context.go('/'),
             child: const Text(
               'Login',
             ),
@@ -101,7 +99,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: redirectToRegister,
+            onPressed: () => context.go('/register'),
             child: const Text(
               'Register',
             ),
@@ -130,76 +128,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
 
   void _restorePassword() {
     if (_formKey.currentState!.validate()) {
-      restorePassword(context, _emailController.text);
+      AuthRepository().restorePassword(context, _emailController.text);
     }
-  }
-
-  Future<void> restorePassword(BuildContext context, String email) async {
-    final url = Uri.parse('http://127.0.0.1:8000/api/password-reset/');
-
-    try {
-      final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-
-      final body = {'email': email, 'lang': 'pl', 'timezone': currentTimeZone};
-
-      final response = await http.post(url,
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          body: body);
-
-      if (response.statusCode == 200) {
-        if (context.mounted) {
-          showManualCloseDialog(context);
-        }
-      }
-    } catch (e) {
-      print('Error: $e');
-    }
-  }
-
-  redirectToLogin() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
-    );
-  }
-
-  redirectToRegister() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const RegisterPage()),
-    );
-  }
-
-  void showManualCloseDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          content: const SizedBox(
-            height: 110,
-            child: Column(
-              children: [
-                Icon(Icons.check_circle_outline_outlined,
-                    color: Colors.green, size: 50),
-                SizedBox(
-                  height: 20,
-                ),
-                Text("Email with reset link was sent to your email"),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text("Close"),
-            ),
-          ],
-        );
-      },
-    );
   }
 
   @override
