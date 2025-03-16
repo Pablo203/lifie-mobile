@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/shared/widgets/language_widget.dart';
 
 class NoLoginAppBar extends StatefulWidget implements PreferredSizeWidget {
   const NoLoginAppBar({super.key});
@@ -25,40 +26,7 @@ class _NoLoginAppBarState extends State<NoLoginAppBar> {
       automaticallyImplyLeading: false,
       elevation: 0,
       backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-      actions: [
-        PopupMenuButton<Map<String, String>>(
-          onSelected: (Map<String, String> selectedFlag) {
-            setState(() {
-              selectedFlagPath = selectedFlag['path']!;
-              selectedLanguage = selectedFlag['name']!;
-            });
-          },
-          itemBuilder: (BuildContext context) {
-            return flags.map((flag) {
-              return PopupMenuItem<Map<String, String>>(
-                value: flag,
-                child: Row(
-                  children: [
-                    Image.asset(flag['path']!, width: 24, height: 24),
-                    const SizedBox(width: 10),
-                    Text(flag['name']!),
-                  ],
-                ),
-              );
-            }).toList();
-          },
-          child: Row(
-            children: [
-              Container(
-                margin: const EdgeInsets.all(7),
-                child: Image.asset(selectedFlagPath, width: 40, height: 40),
-              ),
-              const Icon(Icons.arrow_drop_down),
-              const SizedBox(width: 10),
-            ],
-          ),
-        ),
-      ],
+      actions: [LanguageWidget()],
     );
   }
 }
