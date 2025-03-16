@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/pages/login.dart';
+import 'package:lifie_mobile/router/app_router.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,14 +10,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-        locale: const Locale('pl', 'PL'),
-        debugShowCheckedModeBanner: false,
-        title: 'Lifie',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-          useMaterial3: true,
-        ),
-        home: const LoginPage());
+    return MaterialApp.router(
+      locale: const Locale('pl', 'PL'),
+      debugShowCheckedModeBanner: false,
+      title: 'Lifie',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
+      ),
+      routerConfig: appRouter,
+    );
   }
 }

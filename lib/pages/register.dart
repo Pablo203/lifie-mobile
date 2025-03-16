@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/pages/login.dart';
-import 'package:lifie_mobile/pages/password_reset_request.dart';
-import 'package:lifie_mobile/widgets/no_login_appbar.dart';
-import 'package:lifie_mobile/services/register_service.dart';
-import 'package:lifie_mobile/services/authorization_service.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
+import 'package:lifie_mobile/data/auth_repository.dart';
+import 'package:lifie_mobile/core/utils/validators.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -208,7 +207,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: redirectToLogin,
+            onPressed: () => context.go('/'),
             child: const Text(
               'Login',
             ),
@@ -223,27 +222,13 @@ class _RegisterPageState extends State<RegisterPage> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
                 textStyle: const TextStyle(color: Colors.white)),
-            onPressed: redirectToRestorePassword,
+            onPressed: () => context.go('/password-reset-request'),
             child: const Text(
               'Restore password',
             ),
           ),
         ],
       ),
-    );
-  }
-
-  redirectToLogin() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
-    );
-  }
-
-  redirectToRestorePassword() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const PasswordResetPage()),
     );
   }
 
@@ -256,7 +241,7 @@ class _RegisterPageState extends State<RegisterPage> {
           'password2': _passwordConfirmController.text,
           'email': _emailController.text,
         };
-        register(context, registerForm);
+        AuthRepository().register(context, registerForm);
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
