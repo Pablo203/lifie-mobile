@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:lifie_mobile/data/user_profile_repository.dart';
+import 'package:lifie_mobile/data/auth_repository.dart';
+
+class UserAppbarWidget extends StatefulWidget {
+  const UserAppbarWidget({super.key});
+
+  @override
+  State<UserAppbarWidget> createState() => _UserAppbarWidgetState();
+}
+
+class _UserAppbarWidgetState extends State<UserAppbarWidget> {
+  String profileImagePath = '';
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    fetchUserPreferences();
+  }
+
+  Future<void> fetchUserPreferences() async {
+    final userPreferences = await UserProfileRepository().getUserPreferences();
+
+    setState(() {
+      profileImagePath = userPreferences['profile_image_path'];
+      isLoading = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return isLoading
+        ? Container()
+        : PopupMenuButton<String>(
+            position: PopupMenuPosition.under,
+            onSelected: (String action) {
+              if (action == 'logout') {
+                AuthRepository().logout(context);
+              }
+            },
+            itemBuilder: (BuildContext context) {
+              return [
+                PopupMenuItem<String>(
+                    padding: EdgeInsets.only(left: 9),
+                    value: 'my-profile',
+                    child: Row(
+                      children: [
+                        Icon(Icons.person_outline),
+                        Text('My profile')
+                      ],
+                    )),
+                PopupMenuItem<String>(
+                    padding: EdgeInsets.only(left: 9),
+                    value: 'logout',
+                    child: Row(
+                      children: [Icon(Icons.logout), Text('Logout')],
+                    ))
+              ];
+            },
+            child: Container(
+              padding: EdgeInsets.all(5),
+              child: Image.asset(profileImagePath, width: 45, height: 45),
+            ));
+  }
+}

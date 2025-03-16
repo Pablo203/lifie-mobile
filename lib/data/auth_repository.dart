@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/auth_api.dart';
-import 'package:lifie_mobile/pages/login.dart';
+import 'package:lifie_mobile/features/auth/presentation/login.dart';
 import 'dart:convert';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:lifie_mobile/shared/widgets/show_popup_dialog.dart';
 import 'package:lifie_mobile/core/utils/jwt.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepository {
   final AuthApi _authApi = AuthApi();
@@ -86,5 +87,14 @@ class AuthRepository {
     } catch (e) {
       print('Error: $e');
     }
+  }
+
+  Future<bool> logout(BuildContext context) async {
+    var sharedPreferences = await SharedPreferences.getInstance();
+    SharedPreferences prefs = sharedPreferences;
+    if (context.mounted) {
+      context.go('/');
+    }
+    return prefs.clear();
   }
 }

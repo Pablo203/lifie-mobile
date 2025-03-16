@@ -68,9 +68,20 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo-signet.png
+    - assets/img/flags/poland-flag-circular-32.png
+    - assets/img/flags/uk-flag-circular-32.png
     - assets/img/flags/poland-flag-circular-64.png
     - assets/img/flags/uk-flag-circular-64.png
     - assets/img/logo.png
+    - assets/img/profile-imgs/avataaars_1.png
+    - assets/img/profile-imgs/avataaars_2.png
+    - assets/img/profile-imgs/avataaars_3.png
+    - assets/img/profile-imgs/avataaars_4.png
+    - assets/img/profile-imgs/avataaars_5.png
+    - assets/img/profile-imgs/avataaars_6.png
+    - assets/img/profile-imgs/avataaars_7.png
+    - assets/img/profile-imgs/avataaars_8.png
+    - assets/img/profile-imgs/avataaars_9.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
