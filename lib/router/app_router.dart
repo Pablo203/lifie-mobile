@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/features/dashboard/dashboard.dart';
-import 'package:lifie_mobile/pages/login.dart';
-import 'package:lifie_mobile/pages/password_reset_request.dart';
-import 'package:lifie_mobile/pages/register.dart';
+import 'package:lifie_mobile/features/auth/presentation/login.dart';
+import 'package:lifie_mobile/features/auth/presentation/password_reset_request.dart';
+import 'package:lifie_mobile/features/auth/presentation/register.dart';
 
 final GoRouter appRouter = GoRouter(
   routes: [
