@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/dashboard_repository.dart';
-import 'package:lifie_mobile/shared/widgets/login_appbar.dart';
+import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:fl_chart/fl_chart.dart';
 
 class MyData {
@@ -84,8 +84,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: const LoginAppBar(),
+    return BaseLoggedWidget(
         body: Center(
             child: isLoading
                 ? const CircularProgressIndicator()

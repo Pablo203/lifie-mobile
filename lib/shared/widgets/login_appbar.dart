@@ -20,12 +20,11 @@ class _LoginAppBarState extends State<LoginAppBar> {
       automaticallyImplyLeading: false,
       elevation: 0,
       backgroundColor: const Color.fromARGB(255, 255, 255, 255),
-      leading: Row(
-        children: [
-          Container(
-              padding: EdgeInsets.all(5),
-              child: Image.asset('assets/logo-signet.png')),
-        ],
+      leading: Builder(
+        builder: (context) => IconButton(
+          icon: const Icon(Icons.menu),
+          onPressed: () => Scaffold.of(context).openDrawer(),
+        ),
       ),
       actions: [LanguageWidget(), NotificationsWidget(), UserAppbarWidget()],
     );
