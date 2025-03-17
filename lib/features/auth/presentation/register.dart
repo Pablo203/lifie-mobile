@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
-import 'package:lifie_mobile/data/auth_repository.dart';
+import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 import 'package:lifie_mobile/core/utils/validators.dart';
 
 class RegisterPage extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/data/user_profile_repository.dart';
-import 'package:lifie_mobile/data/auth_repository.dart';
+import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
+import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
 class UserAppbarWidget extends StatefulWidget {
   const UserAppbarWidget({super.key});
