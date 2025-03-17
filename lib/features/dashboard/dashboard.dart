@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/data/dashboard_repository.dart';
+import 'package:lifie_mobile/data/repositories/dashboard_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:fl_chart/fl_chart.dart';
 
