@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
@@ -10,18 +11,6 @@ class UserProfilePage extends StatefulWidget {
   @override
   State<UserProfilePage> createState() => _UserProfilePageState();
 }
-
-const List<String> temp = <String>['Polish', 'English'];
-const List<Map<String, String>> languages = [
-  {
-    'id': 'pl',
-    'name': 'Polish',
-  },
-  {
-    'id': 'en',
-    'name': 'English',
-  },
-];
 
 class _UserProfilePageState extends State<UserProfilePage>
     with SingleTickerProviderStateMixin {
@@ -42,6 +31,8 @@ class _UserProfilePageState extends State<UserProfilePage>
 
   bool checkboxValue = true;
   String userLanguage = '';
+
+  List<Map<String, String>> languages = [];
 
   @override
   void initState() {
@@ -65,6 +56,16 @@ class _UserProfilePageState extends State<UserProfilePage>
 
   @override
   Widget build(BuildContext context) {
+    languages = [
+      {
+        'id': 'pl',
+        'name': context.tr('__LANGUAGES__.PL'),
+      },
+      {
+        'id': 'en',
+        'name': context.tr('__LANGUAGES__.EN'),
+      },
+    ];
     return BaseLoggedWidget(
         body: Center(
             child: isLoading
@@ -109,11 +110,11 @@ class _UserProfilePageState extends State<UserProfilePage>
       child: TabBar(
         controller: _tabController,
         tabs: [
-          Tab(text: 'Notifications'),
-          Tab(text: 'General'),
-          Tab(text: 'Change password'),
-          Tab(text: 'Delete \naccount'),
-          Tab(text: 'Security'),
+          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.NOTIFICATIONS')),
+          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.GENERAL_MODULE')),
+          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.CHANGE_PASSWORD')),
+          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.DELETE_ACCOUNT')),
+          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.SECURITY')),
         ],
       ),
     );
@@ -142,7 +143,8 @@ class _UserProfilePageState extends State<UserProfilePage>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'General module configuration',
+              context.tr(
+                  '__COMPONENTS__.USER_PROFILE.GENERAL_MODULE_CONFIGURATION'),
             ),
             Container(
               margin: EdgeInsets.only(top: 12),
@@ -151,8 +153,9 @@ class _UserProfilePageState extends State<UserProfilePage>
                   child: Column(
                     children: [
                       DropdownButtonFormField<String>(
-                        decoration: const InputDecoration(
-                          labelText: 'Default language',
+                        decoration: InputDecoration(
+                          labelText: context.tr(
+                              '__COMPONENTS__.USER_PROFILE.DEFAULT_LANGUAGE'),
                           enabledBorder: OutlineInputBorder(
                             borderSide: BorderSide(
                                 color: Color.fromARGB(255, 215, 215, 215)),
@@ -189,7 +192,8 @@ class _UserProfilePageState extends State<UserProfilePage>
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: <Widget>[
-                                  Text('Dark mode enabled'),
+                                  Text(context.tr(
+                                      '__COMPONENTS__.USER_PROFILE.DARK_MODE_ENABLED')),
                                   Checkbox(
                                       value: checkboxValue,
                                       onChanged: (value) {
@@ -217,7 +221,7 @@ class _UserProfilePageState extends State<UserProfilePage>
               },
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue, foregroundColor: Colors.white),
-              child: const Text('Submit'),
+              child: Text(context.tr('__COMPONENTS__.USER_PROFILE.SAVE')),
             ),
           ],
         ));
@@ -240,7 +244,8 @@ class _UserProfilePageState extends State<UserProfilePage>
                       controller: _passwordController,
                       validator: validatePassword,
                       decoration: InputDecoration(
-                        labelText: 'Current password',
+                        labelText: context
+                            .tr('__COMPONENTS__.USER_PROFILE.CURRENT_PASSWORD'),
                         enabledBorder: const OutlineInputBorder(
                           borderSide: BorderSide(
                               color: Color.fromARGB(255, 215, 215, 215)),
@@ -266,7 +271,8 @@ class _UserProfilePageState extends State<UserProfilePage>
                       controller: _newPasswordController,
                       validator: validatePassword,
                       decoration: InputDecoration(
-                        labelText: 'New password',
+                        labelText: context
+                            .tr('__COMPONENTS__.USER_PROFILE.NEW_PASSWORD'),
                         enabledBorder: const OutlineInputBorder(
                           borderSide: BorderSide(
                               color: Color.fromARGB(255, 215, 215, 215)),
@@ -292,7 +298,8 @@ class _UserProfilePageState extends State<UserProfilePage>
                       controller: _confirmNewPasswordControler,
                       validator: validatePassword,
                       decoration: InputDecoration(
-                        labelText: 'Confirm new password',
+                        labelText: context.tr(
+                            '__COMPONENTS__.USER_PROFILE.RE_ENTER_NEW_PASSWORD'),
                         enabledBorder: const OutlineInputBorder(
                           borderSide: BorderSide(
                               color: Color.fromARGB(255, 215, 215, 215)),
@@ -323,7 +330,7 @@ class _UserProfilePageState extends State<UserProfilePage>
             },
             style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.blue, foregroundColor: Colors.white),
-            child: const Text('Submit'),
+            child: Text(context.tr('__COMPONENTS__.USER_PROFILE.SAVE')),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
@@ -34,6 +35,7 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
     return isLoading
         ? Container()
         : PopupMenuButton<String>(
+            tooltip: context.tr('__COMPONENTS__.NAVBAR_USER.TOOLTIP'),
             position: PopupMenuPosition.under,
             onSelected: (String action) {
               if (action == 'logout') {
@@ -51,14 +53,18 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
                     child: Row(
                       children: [
                         Icon(Icons.person_outline),
-                        Text('My profile')
+                        Text(
+                            context.tr('__COMPONENTS__.NAVBAR_USER.MY_PROFILE'))
                       ],
                     )),
                 PopupMenuItem<String>(
                     padding: EdgeInsets.only(left: 9),
                     value: 'logout',
                     child: Row(
-                      children: [Icon(Icons.logout), Text('Logout')],
+                      children: [
+                        Icon(Icons.logout),
+                        Text(context.tr('__COMPONENTS__.NAVBAR_USER.SIGN_OUT'))
+                      ],
                     ))
               ];
             },

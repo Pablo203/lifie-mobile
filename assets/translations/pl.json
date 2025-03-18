@@ -1,0 +1,705 @@
+{
+  "__ACTIONS_NAMES__": {
+    "__FINANCES__": {
+      "ACTN_ADD_CATEGORY": "Utwórz kategorię",
+      "ACTN_DELETE_CATEGORY": "Usuń kategorię",
+      "ACTN_ADD_INCOME": "Utwórz przychód",
+      "ACTN_DELETE_INCOME": "Usuń przychód",
+      "ACTN_CHANGE_INCOME_ACCOUNT": "Zmień konto przychodów",
+      "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię przychodów",
+      "ACTN_ADD_EXPENSE": "Dodaj wydatek",
+      "ACTN_CHANGE_EXPENSE_ACCOUNT": "Zmień konto wydatków",
+      "ACTN_CHANGE_EXPENSE_CATEGORY": "Zmień kategorię wydatków",
+      "ACTN_DELETE_EXPENSE": "Usuń wydatek",
+      "ACTN_ADD_ACCOUNT": "Dodaj konto",
+      "ACTN_DELETE_ACCOUNT": "Usuń konto",
+      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Zmień wyłączenie z całkowitego balansu",
+      "ACTN_ADD_BUDGET": "Dodaj budżet",
+      "ACTN_DELETE_BUDGET": "Usuń budżet",
+      "ACTN_ADD_CREDIT": "Dodaj kredyt",
+      "ACTN_DELETE_CREDIT": "Usuń kredyt",
+      "ACTN_MARK_CREDIT_AS_PAID": "Oznacz kredyt jako opłacony",
+      "ACTN_ADD_RECCURING_EXPENSE": "Dodaj powtarzalną płatność",
+      "ACTN_DELETE_RECCURING_EXPENSE": "Usuń powtarzalną płatność",
+      "ACTN_ADD_ACCOUNTS_TRANSFER": "Dodaj transfer między kontami"
+    }
+  },
+
+  "__ACTION_TEXT__": {
+    "GENERAL": {
+      "SELECT_AT_LEAST_ONE_RECORD": "Wybierz co najmniej jeden rekord",
+      "SELECT_ONE_RECORD": "Wybierz jeden rekord",
+      "OPERATION_CANNOT_BE_UNDONE": "Ta operacja nie może być cofnięta",
+      "DELETE_RECORD": "Usunąć rekord?",
+      "DELETE": "Usuń",
+      "CANCEL": "Anuluj"
+    },
+    "FINANCES": {
+      "ACCOUNT": {
+        "ACCOUNT_SET_AS_DEFAULT": "Konto jest wybrane jako domyślne. Zmień domyślne konto w Ustawieniach modułu i spróbuj ponownie",
+        "ALREADY_EXISTS": "Konto z podaną nazwą już istnieje",
+        "CHANGE_ACCOUNT": "Zmień konto",
+        "CONNECTED_EXPENSES": "Konto ma powiązane wydatki. Chcesz usunąć również je?",
+        "CONNECTED_INCOMES": "Konto ma powiązane przychody. Chcesz usunąć również je?",
+        "CONNECTED_EXPENSES_AND_INCOMES": "Konto ma powiązane wydatki i przychody. Chcesz usunąć również je?",
+        "CONNECTED_EXPENSES_WARNING": "Konto ma powiązane wydatki",
+        "CONNECTED_INCOMES_WARNING": "Konto ma powiązane przychody",
+        "CONNECTED_EXPENSES_INCOMES_WARNING": "Konto ma powiązane wydatki i przychody",
+        "DELETE": "Usuń",
+        "DELETE_ACCOUNT_QUESTION": "Usunąć konto?",
+        "ONLY_ONE_ACCOUNT_LEFT": "Pozostało Ci tylko jedno konto. Nie możesz usunąć wszystkich"
+      },
+      "ACCOUNT_TRANSFER": {
+        "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Pole Z konta nie może być takie same jak pole Do konta"
+      },
+      "BUDGET": {
+        "DELETE_BUDGET_QUESTION": "Usunąć budżet?",
+        "OVER_BUDGET": "Przekroczyłeś budżet w kategorii "
+      },
+      "CATEGORY": {
+        "ALREADY_EXISTS": "Kategoria z podaną nazwą już istnieje",
+        "CATEGORY_SET_AS_DEFAULT": "Kategoria jest wybrana jako domyślna. Zmień domyślną kategorię w Ustawieniach modułu i spróbuj ponownie",
+        "CHANGE_CATEGORY": "Zmień kategorię",
+        "CONNECTED_EXPENSES": "Kategoria ma powiązane wydatki. Chcesz usunąć również je?",
+        "CONNECTED_INCOMES": "Kategoria ma powiązane przychody. Chcesz usunąć również je?",
+        "CONNECTED_EXPENSES_AND_INCOMES": "Kategoria ma powiązane wydatki i przychody. Chcesz usunąć również je?",
+        "CONNECTED_EXPENSES_WARNING": "Kategoria ma powiązane wydatki",
+        "CONNECTED_INCOMES_WARNING": "Kategoria ma powiązane przychody",
+        "CONNECTED_EXPENSES_INCOMES_WARNING": "Kategoria ma powiązane wydatki i przychody",
+        "DELETE": "Usuń",
+        "DELETE_CATEGORY_QUESTION": "Usunąć kategorię?",
+        "ONLY_ONE_CATEGORY_LEFT": "Pozostała Ci tylko jedno konto. Nie możesz usunąć wszystkich"
+      },
+      "CREDIT": {
+        "CREDIT_MARKED_AS_PAID": "Kredyt oznaczony jako opłacony",
+        "CREDITS_MARKED_AS_PAID": "Kredyty oznaczone jako opłacone",
+        "CREDIT_ALREADY_MARKED_AS_PAID": "Kredyt jest już oznaczony jako opłacony",
+        "CREDITS_ALREADY_MARKED_AS_PAID": "Kredyty są już oznaczone jako opłacone",
+        "DELETE_CREDIT_QUESTION": "Usunąć kredyt?"
+      },
+      "EXPENSE": {
+        "DELETE_EXPENSE_QUESTION": "Usunąć wydatek?",
+        "DELETE_EXPENSES_QUESTION": "Usunąć wydatki?"
+      },
+      "INCOME": {
+        "DELETE_INCOME_QUESTION": "Usunąć przychód?",
+        "DELETE_INCOMES_QUESTION": "Usunąć przychody?"
+      },
+      "RECCURING_EXPENSE": {
+        "DELETE_RECCURING_EXPENSE_QUESTION": "Usunąć powtarzalną płatność?"
+      }
+    },
+    "SUBSCRIPTIONS": {
+      "CANCEL_SUBSCRIPTION": "Anulować subskrypcję?",
+      "CANCEL_SUBSCRIPTION_BTN": "Anuluj subskrypcję",
+      "CANCEL_SUBSCRIPTION_MSG": "Czy chcesz anulować swoją subskrypcję?"
+    },
+    "USER_PROFILE": {
+      "CANCEL": "Anuluj",
+      "DELETE_ACCOUNT": "Usunąć konto?",
+      "DELETE_ACCOUNT_MSG": "Kiedy usuniesz konto wszystkie dane zostaną usunięte i nie będzie możliwości ich odzyskania.\nKontynuować?",
+      "DELETE_ACCOUNT_BTN": "Usuń konto",
+      "USERNAME_DONT_MATCH": "Podana nazwa użytkownika i nazwa użytkownika nie są takie same"
+    },
+    "FILL_FIELD": {
+      "ACCOUNT": "Uzupełnij pole Konto",
+      "AMOUNT": "Uzupełnij pole Kwota",
+      "AMOUNT_NOT_ZERO": "Pole Kwota nie może wynosić zero",
+      "CATEGORY": "Uzupełnij pole Kategoria",
+      "COLOR": "Uzupełnij pole Kolor",
+      "DATE": "Uzupełnij pole Data",
+      "DATE_OF_TRANSFER": "Uzupełnij pole Data transferu",
+      "DAY_OF_MONTH": "Uzupełnij pole Dzień miesiąca",
+      "DESCRIPTION": "Uzupełnij pole Opis",
+      "FROM_ACCOUNT": "Uzupełnij pole Z konta",
+      "NAME": "Uzupełnij pole Nazwa",
+      "PAYMENTS_LEFT": "Uzupełnij pole Pozostałe raty",
+      "TO_ACCOUNT": "Uzupełnij pole Do konta",
+      "USERNAME": "Uzupełnij pole Nazwa użytkownika"
+    }
+  },
+
+  "__COMPONENTS__": {
+    "DATAGRID": {
+      "EDIT": "Edytuj",
+      "DELETE": "Usuń",
+      "DETAIL": "Detale",
+      "ENTRIES_PER_PAGE": "Rekordy na stronę",
+      "HELP": "Aby zaznaczyć rekord kliknij na niego raz",
+      "NO_DATA_AVAILABLE": "Brak dostępnych danych"
+    },
+    "EXPENSES_INCOMES": {
+      "ALL_ACCOUNTS": "Wszystkie konta",
+      "BEFORE": "Wcześniej",
+      "AFTER": "Później",
+      "SELECT_ACCOUNT": "Wybierz konto",
+      "BAR_CHART": "Wykres słupkowy",
+      "DONUT_CHART": "Wykres kołowy"
+    },
+    "GENERAL_DASHBOARD": {
+      "EXPENSES": "Wydatki",
+      "FINANCES": "Finanse",
+      "INCOMES": "Przychody",
+      "STATE": "Stan kont"
+    },
+    "LANGUAGE": {
+      "TOOLTIP": "Wybierz język"
+    },
+    "LOGIN": {
+      "CREATE_ACCOUNT": "Załóż konto",
+      "DONT_HAVE_ACCOUNT": "Nie masz konta?",
+      "ENTER_USERNAME_AND_PASSWORD": "Podaj nazwę użytkownika i hasło aby się zalogować",
+      "FORGOT_PASSWORD": "Zapomniałeś hasła?",
+      "INVALID_CREDENTIALS": "Nieprawidłowe dane",
+      "INVALID_OTP": "Nieprawidłowy jednorazowy kod",
+      "LOGIN": "Zaloguj się",
+      "LOG_INTO_ACCOUNT": "Zaloguj się do swojego konta",
+      "ONE_TIME_PASSWORD": "Jednorazowy kod dostępu",
+      "PASSWORD": "Hasło",
+      "PASSWORD_ERROR": "Proszę wprowadzić swoje hasło",
+      "RESTORE_PASSWORD": "Odzyskaj hasło",
+      "SHOW_EMAIL_INFO": "Sprawdź swój email po jednorazowy kod",
+      "SHOW_TOPT_INFO": "Otwórz swoją apkę autoryzacyjną aby dostać kod",
+      "USERNAME": "Nazwa użytkownika",
+      "USERNAME_ERROR": "Proszę wprowadzić swoją nazwę użytkownika"
+    },
+    "NAVBAR_USER": {
+      "MY_PROFILE": "Mój profil",
+      "SIGN_OUT": "Wyloguj",
+      "TOOLTIP": "Profil"
+    },
+    "NO_LOGIN_NAVBAR": {
+      "SIGN_IN": "Zaloguj się",
+      "SIGN_UP": "Zarejestruj się"
+    },
+    "NOTIFICATIONS": {
+      "NEW_NOTIFICATIONS": " nowych powiadomień",
+      "NO_NEW_NOTIFICATIONS": "Nie masz żadnych nowych powiadomień",
+      "SHOW_ALL_NOTIFICATIONS": "Pokaż wszystkie powiadomienia",
+      "TOOLTIP": "Powiadomienia",
+      "YOU_HAVE": "Masz "
+    },
+    "NOT_FOUND": {
+      "BACK_TO_HOME": "Wróć do strony głównej",
+      "HEADER": "Wiemy, że nie możesz się doczekać nowych funkcjonalności ale pracujemy tak szybko jak tylko możemy"
+    },
+    "PASSWORD_RESET_CONFIRM": {
+      "ENTER_NEW_PASSWORD": "Wprowadź nowe hasło",
+      "LOG_INTO_ACCOUNT": "Zaloguj się do konta",
+      "NEW_PASSWORD": "Nowe hasło",
+      "PASSWORD": "Hasło",
+      "PLEASE_ENTER_PASSWORD": "Proszę wprowadzić hasło!",
+      "RESET_PASSWORD": "Resetuj hasło",
+      "REMINDED_PASSWORD": "Przypomniałeś sobie hasło?"
+    },
+    "PASSWORD_RESET_REQUEST": {
+      "EMAIL": "Twój Email",
+      "EMAIL_ERROR": "Proszę wprowadzić prawidłowy adres email",
+      "EMAIL_SEND": "Wyślij email",
+      "EMAIL_TO_SEND_LINK": "Wprowadź email na którego wyślemy maila z linkiem do zresetowania hasła",
+      "LOG_INTO_ACCOUNT": "Zaloguj się do swojego konta",
+      "REMINDED_PASSWORD": "Przypomniałeś sobie hasło?",
+      "RESET_PASSWORD": "Resetuj hasło"
+    },
+    "REGISTER": {
+      "ALREADY_HAVE_AN_ACCOUNT": "Masz już konto?",
+      "CREATE_ACCOUNT": "Załóż konto",
+      "CREATE_AN_ACCOUNT": "Załóż konto",
+      "EMAIL": "Twój Email",
+      "EMAIL_ALREADY_USED": "Email jest już zajęty",
+      "EMAIL_ERROR": "Proszę wprowadzić prawidłowy adres email",
+      "EMAIL_WITH_LINK_WAS_SENT": "Email z linkiem do weryfikacji został wysłany na Twojego emaila",
+      "ENTER_PERSONAL_DETAIL": "Wprowadź swoje dane żeby założyć konto",
+      "LOGIN": "Zaloguj się",
+      "PASSWORD": "Hasło",
+      "PASSWORD_CONFIRM": "Potwierdź hasło",
+      "PASSWORD_CONFIRM_ERROR": "Proszę potwierdzić swoje hasło",
+      "PASSWORD_ERROR": "Proszę wprowadzić swoje hasło",
+      "USERNAME": "Nazwa użytkownika",
+      "USERNAME_ALREADY_EXISTS": "Nazwa użytkownika już jest zajęta",
+      "USERNAME_ERROR": "Proszę wprowadzić swoją nazwę użytkownika"
+    },
+    "SCROLL_TABLE": {
+      "STATUSES": {
+        "success": "Sukces",
+        "warning": "Ostrzeżenie",
+        "danger": "Błąd",
+        "info": "Informacja"
+      }
+    },
+    "STATISTICS": {
+      "ACTIVE_USERS": "Aktywni użytkownicy",
+      "FINANCE_MODULE": "Moduł finansów",
+      "FINANCE_SUBSCRIPTION_TRIAL": "Okresy próbne modułu finanse w tym miesiącu",
+      "FINANCE_SUBSCRIPTION": "Subskrypcje modułu finanse w tym miesiącu",
+      "FINANCE_SUBSCRIPTION_TRIAL_LAST_MONTH": "Okresy próbne modułu finanse w zeszłym miesiącu",
+      "FINANCE_SUBSCRIPTION_LAST_MONTH": "Subskrypcje modułu finanse w zeszłym miesiącu",
+      "NOT_ACTIVE_USERS": "Nieaktywni użytkownicy",
+      "LOGGED_IN_USERS": "Użytkownicy z ostatnich 30 dni",
+      "SUBSCRIPTIONS_DATA": "Dane o subskrypcjach",
+      "USERS_DATA": "Dane o użytkownikach"
+    },
+    "SUBSCRIPTIONS": {
+      "CANCEL_SUBSCRIPTION": "Anuluj subskrypcję",
+      "EXPIRES": "Ważna do",
+      "FINANCES_MODULE": "Moduł Finansów",
+      "FINANCES_MODULE_SUBSCRIPTION": "Subskrypcja modułu finansów",
+      "FINANCE_MODULE_DESCRIPTION": "Rozszerz obecne funkcjonalności modułu finansów i odblokuj kompletnie nowe rzeczy",
+      "FINANCE_MODULE_DETAILS": "Zakupienie tej subskrypcji rozszerzy następujące funkcje <ul><li>Zarządzanie kategoriami</li><li>Zarządzanie kontami</li></ul> i odblokuje nowe funkcjonalności takie jak <ul><li>Możliwość ustalania budżetów</li><li>Łatwiejsze śledzenie kredytów</li><li>Przypominanie o zbliżającej się płatności kredytu</li><li>Dodawanie i automatyczne tworzenie powtarzalnych wydatków</li><li>Masowe zmienianie konta wydatków i przychodów</li><li>Masowe zmienianie kategorii wydatków i przychodów</li><li>Dostęp do podsumowań</li></ul> Jeśli nie jesteś pewny zawsze możesz spróbować okresu próbnego. Nie wymagamy żadnych danych kart kredytowych",
+      "LEARN_MORE": "Dowiedz się więcej",
+      "MODULE": "Moduł",
+      "STATUS": "Status",
+      "STATUSES": {
+        "active": "Aktywna",
+        "cancelled": "Anulowano",
+        "not activated": "Nie aktywowano"
+      },
+      "SUBSCRIBE": "Subskrybuj",
+      "SUBSCRIPTIONS": "Subskrypcje",
+      "SUBSCRIPTION_ACTIVE": "Masz już aktywowaną subskrypcję",
+      "SUBSCRIPTION_CANCELLED_SUCCESSFULLY": "Subskrypcja anulowana pomyślnie",
+      "SUBSCRIPTION_STILL_ACTIVE": "Twoja subskrypcja jest dalej aktywna. Wygaśnie ",
+      "TRIAL_SUBSCRIBE": "Okres próbny",
+      "TRIAL_SUBSCRIPTION_ACTIVATED": "Okres próbny został rozpoczęty",
+      "TRIAL_SUBSCRIPTION_ALREADY_USED": "Okres próbny dla tej subskrypcji jest już wykorzystany",
+      "TYPES": {
+        "finances": "Finanse"
+      }
+    },
+    "SUMMARIES": {
+      "ACCOUNTS_EXPENSES_CHART": "Wykres wydatków po koncie",
+      "ACCOUNTS_INCOMES_CHART": "Wykres przychodów po koncie",
+      "CATEGORIES_EXPENSES_CHART": "Wykres wydatków po kategorii",
+      "CATEGORIES_INCOMES_CHART": "Wykres przychodów po kategorii",
+      "3_MONTHS": "3 miesiące",
+      "6_MONTHS": "6 miesięcy",
+      "9_MONTHS": "9 miesięcy",
+      "12_MONTHS": "12 miesięcy"
+    },
+    "WIZARD": {
+      "CANCEL": "Anuluj",
+      "SAVE": "Zapisz"
+    },
+    "VERIFY_EMAIL": {
+      "EMAIL_VERIFIED": "Email zweryfikowany",
+      "EMAIL_HAS_BEEN_VERIFIED": "Email został zweryfikowany i konto jest aktywowane. Możesz się teraz zalogować.",
+      "LOG_INTO_ACCOUNT": "Zaloguj się do swojego konta"
+    },
+    "USER_PROFILE": {
+      "CHANGE": "Zmień",
+      "CHANGE_PASSWORD": "Zmień hasło",
+      "CHANGE_PHOTO": "Zmień zdjęcie",
+      "CLOSE": "Zamknij",
+      "CURRENT_PASSWORD": "Obecne hasło",
+      "DARK_MODE_ENABLED": "Ciemny motyw aktywny",
+      "DEFAULT_LANGUAGE": "Domyślny język",
+      "DELETE": "Usuń",
+      "DELETE_ACCOUNT": "Usuń konto",
+      "ENABLE_2FA": "Uwierzytelnianie dwuetapowe włączone",
+      "GENERAL_MODULE": "Ogólne",
+      "GENERAL_MODULE_CONFIGURATION": "Konfiguracja modułu ogólnego",
+      "NOTIFICATIONS": "Powiadomienia",
+      "NEW_PASSWORD": "Nowe hasło",
+      "PREFRENCES_UPDATED_SUCCESSFULLY": "Preferencje zakutalizowane pomyślnie",
+      "RE_ENTER_NEW_PASSWORD": "Potwierdź nowe hasło",
+      "QR_CODE": "Kod QR",
+      "QR_CODE_DESCRIPTION": "Zeskanuj ten kod qr przy użyciu aplikacji takiej jak Authy lub Google Authenticator aby dostać jednorazowy kod który będzie wymagany przy każdym następnym logowaniu",
+      "SAVE": "Zapisz",
+      "SECURITY": "Bezpieczeństwo",
+      "2FA_METHOD": "Metoda 2FA",
+      "SECURITY_SETTINGS": "Ustawienia bezpieczeństwa",
+      "SELECTED_LANUGAGE_NO_IN_ALLOWED_SCOPE": "Wybrany język nie jest w dozwolonym zakresie",
+      "TOPT_METHOD": "Aplikacja uwierzytelniająca (Authy, Google authenticator, itd.)",
+      "USERNAME": "Nazwa użytkownika"
+    },
+    "USER_MODULE_SETTINGS": {
+      "DEFAULT_ACCOUNT": "Domyślne konto",
+      "DEFAULT_CATEGORY": "Domyślna kategoria",
+      "FINANCE_MODULE_CONFIGURATION": "Konfiguracja modułu finansów",
+      "PREFRENCES_UPDATED_SUCCESSFULLY": "Preferencje zakutalizowane pomyślnie",
+      "SAVE": "Zapisz"
+    }
+  },
+
+  "__DATAGRIDS__": {
+    "NAMES": {
+      "ACCOUNTS": "Konta",
+      "ACCOUNTS_TRANSFERS": "Transfery między kontami",
+      "BUDGETS": "Budżety",
+      "BUDGET_HISTORY": "Historia budżetu",
+      "CATEGORIES": "Kategorie",
+      "CREDITS": "Kredyty",
+      "CREDIT_PAYMENTS": "Płatności kredytu",
+      "EXPENSES": "Wydatki",
+      "INCOMES": "Przychody",
+      "NOTIFICATIONS": "Powiadomienia",
+      "RECCURING_EXPENSES": "Powtarzalne płatności"
+    },
+    "TITLES": {
+      "ACCOUNT": "Konto",
+      "ACCOUNT_STATE": "Stan konta",
+      "AMOUNT": "Kwota",
+      "CATEGORY": "Kategoria",
+      "COLOR": "Kolor",
+      "DATE": "Data",
+      "DATE_OF_TRANSFER": "Data transferu",
+      "DAY_OF_MONTH": "Dzień miesiąca",
+      "DESCRIPTION": "Opis",
+      "EXCLUDE_FROM_BALANCE": "Wyłącz z całkowitego balansu",
+      "FROM_ACCOUNT": "Z konta",
+      "IS_ACTIVE": "Aktywny",
+      "MESSAGE": "Wiadomość",
+      "NAME": "Nazwa",
+      "PAID_FOR_MONTH": "Zapłacono za miesiąc",
+      "PAYMENT_AMOUNT": "Kwota raty",
+      "PAYMENTS_LEFT": "Pozostałe raty",
+      "PROGRESS": "Postęp",
+      "TITLE": "Tytuł",
+      "TO_ACCOUNT": "Na konto",
+      "TYPE": "Typ"
+    }
+  },
+  "__DETAILS__": {
+    "ACCOUNT": {
+      "EXPENSES_MONTH": "Wydatki w tym miesiącu dla konta ",
+      "INCOMES_MONTH": "Przychody w tym miesiącu dla konta",
+      "STATE": "Stan konta "
+    },
+    "BUDGET": {
+      "BUDGET_AMOUNT": "Budżet na ten miesiąc",
+      "EXPENSES_MONTH": "Wydatki w tym miesiącu"
+    },
+    "CATEGORY": {
+      "EXPENSES_MONTH": "Wydatki w tym miesiącu dla kategorii ",
+      "INCOMES_MONTH": "Przychody w tym miesiącu dla kategorii "
+    },
+    "CREDIT": {
+      "TOTAL_AMOUNT_PAID": "Łącznie spłacono"
+    }
+  },
+  "__EDITS__": {
+    "GENERAL": {
+      "SAVE": "Zapisz",
+      "CANCEL": "Anuluj"
+    },
+    "LABELS": {
+      "ACCOUNT": "Konto",
+      "AMOUNT": "Ilość",
+      "CATEGORY": "Kategoria",
+      "COLOR": "Kolor",
+      "DATE": "Data",
+      "DATE_OF_TRANSFER": "Data transferu",
+      "DAY_OF_MONTH": "Dzień miesiąca",
+      "DESCRIPTION": "Opis",
+      "EXCLUDE_FROM_BALANCE": "Wyłącz z całkowitego balansu",
+      "FROM_ACCOUNT": "Z konta",
+      "IS_ACTIVE": "Aktywny",
+      "NAME": "Nazwa",
+      "PAYMENTS_LEFT": "Pozostałe raty",
+      "TO_ACCOUNT": "Do konta"
+    },
+    "TITLE": {
+      "FINANCES": {
+        "ACCOUNTS": "Edycja konta",
+        "ACCOUNTS_TRANSFERS": "Edycja transferu między kontami",
+        "BUDGETS": "Edycja budżetu",
+        "CATEGORIES": "Edycja kategorii",
+        "CREDITS": "Edycja kredytu",
+        "EXPENSES": "Edycja wydatku",
+        "INCOMES": "Edycja przychodu",
+        "RECCURING_EXPENSES": "Edycja powtarzalnego wydatku"
+      }
+    }
+  },
+  "__ERRORS__": {
+    "EDIT": {
+      "AMOUNT_NOT_ZERO": "Kwota nie może wynosić zero"
+    },
+    "EXPENSES_INCOMES": {
+      "START_DATE_CANNOT_BE_AFTER_END_DATE": "Data od nie może być później niż data do"
+    },
+    "REGISTER": {
+      "PASSWORDS_DONT_MATCH": "Hasła nie są takie same",
+      "PASSWORD_NOT_MEETING_REQUIREMENTS": "Hasło musi mieć co najmniej jedną dużą literę, jedną małą literę, jedną cyfrę i jeden znak specjalny",
+      "PASSWORD_TOO_LONG": "Hasło jest za długie. Maksymalna długość to 128 znaków",
+      "PASSWORD_TOO_SHORT": "Hasło jest za krótkie. Minimalna długość to 8 znaków",
+      "WRONG_EMAIL": "Nieprawidłowy adres email",
+      "WRONG_USERNAME": "Nieprawidłowa nazwa użytkownika. Nazwa użytkownika musi składać się z dużych liter, małych liter, cyfr i znaków _, @, +, ., -"
+    },
+    "SUMMARIES": {
+      "START_DATE_CANNOT_BE_AFTER_END_DATE": "Data od nie może być później niż data do"
+    }
+  },
+  "__LANGUAGES__": {
+    "EN": "Angielski",
+    "PL": "Polski"
+  },
+  "__LEARN_MORE__": {
+    "TITLES": {
+      "FINANCES": {
+        "ACCOUNTS": "Konta",
+        "BUDGETS": "Budżety",
+        "CATEGORIES": "Kategorie",
+        "CREDITS": "Kredyty",
+        "EXPENSES": "Wydatki",
+        "INCOMES": "Przychody",
+        "SUMMARIES": "Podsumowania"
+      },
+      "GENERAL_DASHBOARD": "Tablica",
+      "SUBSCRIPTIONS": "Subskrypcje",
+      "USER_MODULE_SETTINGS": "Ustawienia modułu",
+      "USER_PROFILE": "Profil użytkownika"
+    },
+    "MESSAGES": {
+      "FINANCES": {
+        "ACCOUNTS": "Tutaj możesz przejrzeć jakie masz konta<br><br>Jeśli masz aktywną subskrypcję do modułu finansów możesz dowolnie modyfikować ich nazwę, kolor jaki będzie pojawiać się na wykresach aż po ustawienie czy pokazywać wydatki i przychody na ogólnych balansach",
+        "BUDGETS": "Stąd możesz ustawiać budżety które będą ułatwiać kontrolowanie wydatków<br><br>Kiedy przekroczysz budżet dostaniesz powiadomienie żeby nic Ci nie umknęło",
+        "CATEGORIES": "Możesz w tym miejscu przejrzeć jakie masz kategorie, które ułatwią zarządzanie wydatkami i przychodami<br><br>Jeśli masz aktywną subskrypcję do modułu finansów możesz modyfikować ich nazwę i kolor na wykresach",
+        "CREDITS": "Żeby ułatwić pilnowanie płatności kredytów możesz je dodać tutaj żeby mieć łatwy dostęp do podglądu ile rat Ci zostało do spłaty<br><br>Tydzień przed terminem dostaniesz powiadomienie email z przypomnieniem którym kredytom został tydzień do opłacenia<br><br>Jeśli oznaczysz kredyt jako opłacony, nie dostaniesz powiadomienia i automatycznie utworzy się wydatek",
+        "EXPENSES": "Tutaj możesz szybko dodawać, usuwać, modyfikować i przeglądać wydatki",
+        "INCOMES": "Tutaj możesz szybko dodawać, usuwać, modyfikować i przeglądać przychody",
+        "SUMMARIES": "Tutaj jest szybko podgląd wydatków i przychodów z ostatnich miesięcy podzielony na konta i kategorie"
+      },
+      "GENERAL_DASHBOARD": "Możesz tutaj w łatwy sposób przejrzeć najważniejsze statystki ze wszystkich modułów",
+      "SUBSCRIPTIONS": "Możesz tutaj sprawdzić jakie masz aktywne subskrypcje, kiedy się kończą oraz anulować jeśli będziesz chciał zrezygnować.<br><br>Są tu też opisy wszystkich dostępnych subskrypcji do modułów",
+      "USER_MODULE_SETTINGS": "Ustawienia modułu wiadomość<br>test<br><br>test",
+      "USER_PROFILE": "To centrum sterowania Twoim kontem, od zdjęcia profilowego, przez powiadomienia, ogólne ustawienia swoich preferencji, zmienianie hasła, usuwanie konta aż na bezpieczeństwie kończąc"
+    }
+  },
+  "__MENUS_NAMES__": {
+    "FINANCES_MENU": {
+      "ACCOUNTS": "Konta",
+      "ACCOUNTS_TRANSFERS": "Transfery między kontami",
+      "BUDGETS": "Budżet",
+      "CATEGORIES": "Kategorie",
+      "CREDITS": "Kredyty",
+      "EXPENSES": "Wydatki",
+      "INCOMES": "Przychody",
+      "MAIN_TITLE": "Finanse",
+      "RECCURING_EXPENSES": "Powtarzalne płatności",
+      "SETTINGS": "Ustawienia",
+      "SUMMARIES": "Podsumowania"
+    },
+    "GENERAL": {
+      "PROFILE": "Profil",
+      "REPORT_BUG": "Zgłoś błąd",
+      "STATISTICS": "Statystyki",
+      "SUBSCRIPTIONS": "Subskrypcje"
+    }
+  },
+
+  "__NOTIFICATIONS__": {
+    "MESSAGES": {
+      "ADDED_EXPENSE_FROM_CREDIT": "Do wydatków został dodany wpis na podstawie kredytu",
+      "CREDIT_HAVE_BEEN_PAID_OFF": "Kredyt został spłacony",
+      "RECCURING_EXPENSE_CREATED": "Do wydatków został dodany wpis na podstawie powtarzalnego wydatku",
+      "SUBSCRIPTION_ACTIVATED": "Gratulacje, Twoja subskrypcja jest teraz aktywna!"
+    },
+    "TITLE": {
+      "CREDIT_PAID_OFF": "Kredyt został spłacony",
+      "EXPENSE_CREATED_FROM_CREDIT": "Utworzono wydatek z kredytu",
+      "RECCURING_EXPENSE_CREATED": "Utworzono wydatek z powtarzalnego wydatku",
+      "SUBSCRIPTION_BOUGHT": "Subskrypcja wykupiona",
+      "SUBSCRIPTION_TRIAL_STARTED": "Okres próbny subskrypcji rozpoczęty"
+    }
+  },
+
+  "__RESPONSES__": {
+    "ERRORS": {
+      "AUTHORIZATION": {
+        "EMAIL_ALREADY_USED": "Email jest już wykorzystany",
+        "GIVEN_PASSWORD_INCORRECT": "Podane hasło jest nieprawidłowe",
+        "INVALID_OR_EXPIRED_TOKEN": "Token jest nieprawidłowy lub przedawniony",
+        "INVALID_VERIFICATION_LINK": "Nieprawidłowy link weryfikacyjny",
+        "NEW_PASSWORD_DOESNT_MATCH": "Powtórzenie nowego hasła nie pasuje",
+        "NOT_ADMIN": "Użytkownik nie jest administratorem",
+        "PASSWORD_DOES_NOT_MEET_REQUIREMENTS": "Hasło nie spełnia wymagań",
+        "PASSWORD_TOO_LONG": "Hasło jest za długie",
+        "PASSWORD_TOO_SHORT": "Hasło jest za krótkie",
+        "PASSWORDS_DOESNT_MATCH": "Hasła nie są takie same",
+        "USERNAME_DOES_NOT_MEET_REQUIREMENTS": "Nazwa użytkownika nie spełnia wymagań",
+        "USER_DOESNT_EXISTS": "Użytkownik nie istnieje",
+        "USER_WITH_MAIL_DOESNT_EXISTS": "Użytkownik z podanym emailem nie istnieje",
+        "WRONG_EMAIL":"Nieprawidłowy adres email"
+      },
+      "NOT_FOUND": {
+        "ACCOUNT": "Nie znaleziono konta",
+        "ACCOUNT_TRANSFER": "Nie znaleziono Transferu między kontami",
+        "BUDGET": "Nie znaleziono budżetu",
+        "CATEGORY": "Nie znaleziono kategorii",
+        "CREDIT": "Nie znaleziono kredytu",
+        "DATA": "Nie znaleziono danych",
+        "EXPENSE": "Nie znaleziono wydatku",
+        "INCOME": "Nie znaleziono przychodu",
+        "RECCURING_EXPENSE": "Nie znaleziono powtarzalnej płatności",
+        "USER": "Nie znaleziono użytkownika",
+        "USER_2FA": "Nie znaleziono 2FA Użytkownika"
+      },
+      "REQUIRED": {
+        "ACCOUNT_ID": "account_id jest wymagane",
+        "ACC_CAT_AMOUNT_NAME_PAY_LEFT": "konto, kategoria, suma, nazwa i ilość rat są wymagane",
+        "ACC_CAT_AMOUNT_NAME_DAY_OF_MONTH": "konto, kategoria, suma, nazwa i dzień miesiąca są wymagane",
+        "ACC_ID_NAME": "account_id i nazwa są wymagane",
+        "ACC_TRANSFER_ID_DATE_OF_TRANSFER_AMOUNT_FROM_ACC_TO_ACC": "account_transfer_id, data transferu, suma, z konta i do konta są wymagane",
+        "ACCOUNT_TRANSFER_ID": "account_transfer_d jest wymagane",
+        "AMOUNT_CATEGORY_ID": "Amount i category_id są wymagane",
+        "AMOUNT_DATE_CAT_ID_DESC_ACC_ID": "Suma, data, category_id, opis i account_id są wymagane",
+        "BUDGET_ID": "budget_id jest wymagane",
+        "CATEGORY_ID": "category_id jest wymagane",
+        "CAT_ID_COLOR_ID_NAME": "category_id, color_id i name są wymagane",
+        "CREDIT_ID": "credit_id jest wymagane",
+        "EMAIL": "Email jest wymagany",
+        "EXPENSE_ID": "expense_id jest wymagane",
+        "INCOME_ID": "income_id jest wymagane",
+        "PASSWORD": "Hasło jest wymagane",
+        "SUBSCRIPTION_ID": "Subscription ID jest wymagane",
+        "USERNAME": "Nazwa użytkownika jest wymagana",
+        "USER_ID": "user_id jest wymagane",
+        "USER_ID_ACC_CAT_AMOUNT_NAME_DAY_OF_MONTH": "user_id, konto, kategoria, suma, nazwa i dzień miesiąca są wymagane",
+        "USER_ID_ACC_CAT_AMOUNT_NAME_PAY_LEFT": "user_id, konto, kategoria, suma, nazwa i ilość rat są wymagane",
+        "USER_ID_CAT_AMOUNT": "user_id, kategoria i suma są wymagane",
+        "USER_ID_CAT_AMOUNT_DESC_ACC_DATE": "user_id, kategoria, suma, opis, konto i data są wymagane",
+        "USER_ID_DATE_OF_TRANSFER_AMOUNT_FROM_ACC_TO_ACC": "user_id, data transferu, ilość, konto z i konto do są wymagane",
+        "USER_ID_MESS_TITLE_TYPE": "user_id, wiadomość, tytuł i typ są wymagane",
+        "USER_ID_NAME": "user_id i name są wymagane",
+        "USER_ID_SUBSCRIPTION": "user_id i subscription type name są wymagane"
+      },
+      "INVALID_JSON": "Niepoprawny JSON",
+      "INVALID_PAYLOAD": "Niepoprawny payload",
+      "INVALID_SIGNATURE": "Niepoprawna sygnatura",
+      "TRIAL_USED": "Okres próbny już został wykorzystany",
+      "SOMETHING_WENT_WRONG": "Coś poszło nie tak"
+    },
+    "FETCHED": {
+      "ACCOUNT": "Konto pobrane",
+      "ACCOUNTS": "Konta pobrane",
+      "ACCOUNTS_EXPENSES_SUMMARY": "Podsumowanie wydatków z kont pobrane",
+      "ACCOUNTS_INCOMES_SUMMARY": "Podsumowanie przychodzów z kont pobrane",
+      "ACCOUNT_TRANSFER": "Transfer między kontami pobrane",
+      "ACCOUNTS_TRANSFERS": "Transfery między kontami pobrane",
+      "BUDGET": "Budżet pobrany",
+      "BUDGETS": "Budżety pobrane",
+      "CATEGORY": "Kategoria pobrana",
+      "CATEGORIES": "Kategorie pobrane",
+      "CATEGORIES_EXPENSES_SUMMARY": "Podsumowanie wydatków z kategorii pobrane",
+      "CATEGORIES_INCOMES_SUMMARY": "Podsumowanie przychodów z kategorii pobrane",
+      "CREDIT": "Kredyt pobrany",
+      "CREDITS": "Kredyty pobrane",
+      "COLORS": "Kolory pobrane",
+      "DATA": "Dane pobrane",
+      "EXPENSE": "Wydatek pobrany",
+      "EXPENSES": "Wydatki pobrane",
+      "INCOME": "Przychód pobrany",
+      "INCOMES": "Przychody pobrane",
+      "IS_ADMIN": "Sprawdzono czy user jest adminem",
+      "NOTIFICATIONS": "Powiadomienia pobrane",
+      "RECCURING_EXPENSE": "Powtarzalne płatności pobrane",
+      "STATISTICS": "Statystyki pobrane",
+      "USER_2FA": "2FA użytkownika pobrane",
+      "USER_PREFERENCES": "Preferencje użytkownika pobrane",
+      "USER_SUBSCRIPTIONS": "Subskrypcje użytkownika pobrane",
+      "USER_TRIAL_SUBSCRIPTION": "Subskrypcje próbne użytkownika pobrane"
+    },
+    "SUCCESS": {
+      "AUTHORIZATION": {
+        "EMAIL_VERIFIED": "Twój email został zweryfikowany. Możesz się teraz zalogować",
+        "PASSWORD_CHANGED_SUCCESSFULLY": "Hasło zostało zaktualizowane pomyślnie",
+        "PASSWORD_RESET_EMAIL_SENT": "Mail do zresetowania hasła został wysłany",
+        "PASSWORD_RESETED_SUCCESSFULLY": "Hasło zostało zresetowane pomyślnie",
+        "TOKEN_VALID": "Token prawidłowy"
+      },
+      "CREATED": {
+        "GENERAL": "Utworzono pomyślnie",
+        "ACCOUNT": "Konto zostało utworzone pomyślnie",
+        "ACCOUNT_TRANSFER": "Transfer między kontami utworzony pomyślnie",
+        "BUDGET": "Budżet został utworzony pomyślnie",
+        "CATEGORY": "Kategoria została utworzona pomyślnie",
+        "CREDIT": "Kredyt został utworzony pomyślnie",
+        "COLOR": "Kolor został utworzony pomyślnie",
+        "EXPENSE": "Wydatek został utworzony pomyślnie",
+        "INCOME": "Przychód został utworzony pomyślnie",
+        "NOTIFICATION": "Powiadomienie utworzone pomyślnie",
+        "RECCURING_EXPENSE": "Powtarzalna płatność utworzona pomyślnie",
+        "TRIAL_SUBSCRIPTION": "Okres próbny utworzony pomyślnie",
+        "USER_PREFERENCES": "Preferencje użykownika zostały utworzone pomyślnie"
+      },
+      "DELETED": {
+        "GENERAL": "Usunięto pomyślnie",
+        "ACCOUNT": "Konto zostało usunięte pomyślnie",
+        "ACCOUNT_TRANSFER": "Transfer między kontami usunięty pomyślnie",
+        "BUDGET": "Budżet został usunięty pomyślnie",
+        "CATEGORY": "Kategoria została usunięta pomyślnie",
+        "COLOR": "Kolor został usunięty pomyślnie",
+        "CREDIT": "Kredyt został usunięty pomyślnie",
+        "EXPENSE": "Wydatek został usunięty pomyślnie",
+        "INCOME": "Przychód został usunięty pomyślnie",
+        "RECCURING_EXPENSE": "Powtarzalna płatność usunięta pomyślnie",
+        "SUBSCRIPTION": "Subskrypcja została anulowana pomyślnie",
+        "USER": "Użytkownik został usunięty",
+        "USER_PREFERENCES": "Preferencje użytkownika zostały usunięte pomyślnie"
+      },
+      "UPDATED": {
+        "GENERAL": "Zaktualizowano pomyślnie",
+        "ACCOUNT": "Konto zostało zaktualizowane pomyślnie",
+        "ACCOUNT_TRANSFER": "Transfer między kontami zaktualizowany pomyślnie",
+        "BUDGET": "Budżet został zaktualizowany pomyślnie",
+        "CATEGORY": "Kategoria została zaktualizowana pomyślnie",
+        "COLOR": "Kolor został zaktualizowany pomyślnie",
+        "CREDIT": "Kredyt został zaktualizowany pomyślnie",
+        "EXPENSE": "Wydatek został zaktualizowany pomyślnie",
+        "EXPENSES_ACCOUNT": "Konto wydatków zaktualizowane pomyślnie",
+        "EXPENSES_CATEGORY": "Kategoria wydatków zaktualizowana pomyślnie",
+        "INCOME": "Przychód został zaktualizowany pomyślnie",
+        "INCOMES_ACCOUNT": "Konto przychodów zaktualizowane pomyślnie",
+        "INCOMES_CATEGORY": "Kategoria przychodów zaktualizowana pomyślnie",
+        "NOTIFICATIONS": "Powiadomienia oznaczone jako odczytane",
+        "RECCURING_EXPENSE": "Powtarzalna płatność zaktualizowana pomyślnie",
+        "USER_PREFERENCES": "Preferencje użytkownika zostały zaktualizowane pomyślnie",
+        "USER_PROFILE_PIC": "Zdjęcie użytkownika zostało zaktualizowane pomyślnie",
+        "USER_2FA": "2FA użytkownika zaktualizowane pomyślnie"
+      }
+    }
+  },
+
+  "__SCROLL_TABLES__": {
+    "NAMES": {
+      "NOTIFICATIONS": "Powiadomienia"
+    },
+    "TITLES": {
+      "DATE": "Data",
+      "MESSAGE": "Wiadomość",
+      "TITLE": "Tytuł",
+      "TYPE": "Typ"
+    }
+  },
+
+  "__WIZARDS__": {
+    "TITLES": {
+      "ADD_FINANCES_ACCOUNT": "Dodaj konto",
+      "ADD_FINANCES_ACCOUNT_TRANSFER": "Dodaj transfer między kontami",
+      "ADD_FINANCES_BUDGET": "Dodaj budżet",
+      "ADD_FINANCES_CATEGORY": "Dodaj kategorię",
+      "ADD_FINANCES_CREDIT": "Dodaj kredyt",
+      "ADD_FINANCES_EXPENSE": "Dodaj wydatek",
+      "ADD_FINANCES_INCOME": "Dodaj przychód",
+      "ADD_FINANCES_RECCURING_EXPENSE": "Dodaj powtarzalną płatność",
+      "SELECT_NEW_CATEGORY": "Wybierz nową kategorię",
+      "SELECT_NEW_ACCOUNT": "Wybierz nowe konto"
+    },
+    "LABELS": {
+      "ACCOUNT": "Konto",
+      "AMOUNT": "Kwota",
+      "CATEGORY": "Kategoria",
+      "COLOR": "Kolor",
+      "DATE": "Data",
+      "DATE_OF_TRANSFER": "Data transferu",
+      "DAY_OF_MONTH": "Dzień miesiąca",
+      "DESCRIPTION": "Opis",
+      "EXCLUDE_FROM_BALANCE": "Wyłącz z całkowitego balansu",
+      "FROM_ACCOUNT": "Z konta",
+      "NAME": "Nazwa",
+      "PAYMENTS_LEFT": "Pozostałe raty",
+      "TO_ACCOUNT": "Do konta"
+    }
+  }
+}
