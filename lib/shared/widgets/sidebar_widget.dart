@@ -90,7 +90,7 @@ class AppDrawer extends StatelessWidget {
             title: const Text('Profile',
                 style: TextStyle(fontWeight: FontWeight.w500)),
             onTap: () {
-              context.go('');
+              context.go('/user-profile');
             },
           ),
           ListTile(

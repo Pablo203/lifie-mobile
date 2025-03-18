@@ -7,4 +7,5 @@ class Authorization {
   final String TOKEN = '$baseApiUrl/token/';
   final String CHECK_USERNAME = '$apiPart/check-username/';
   final String PASSWORD_RESET = '$baseApiUrl/password-reset/';
+  final String CHANGE_PASSWORD = '$baseApiUrl/change-password/';
 }
