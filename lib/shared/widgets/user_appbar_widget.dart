@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
@@ -37,6 +38,9 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
             onSelected: (String action) {
               if (action == 'logout') {
                 AuthRepository().logout(context);
+              }
+              if (action == 'my-profile') {
+                context.go('/user-profile');
               }
             },
             itemBuilder: (BuildContext context) {

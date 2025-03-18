@@ -5,12 +5,13 @@ import 'package:lifie_mobile/features/auth/presentation/password_reset_request.d
 import 'package:lifie_mobile/features/auth/presentation/register.dart';
 
 import 'package:lifie_mobile/data/services/auth_service.dart';
+import 'package:lifie_mobile/features/user_profile/user_profile.dart';
 
 final GoRouter appRouter = GoRouter(
   redirect: (context, state) async {
     final loc = state.matchedLocation;
 
-    final authGuardPaths = ['/dashboard'];
+    final authGuardPaths = ['/dashboard', '/user-profile'];
     final loginGuardPaths = ['/', '/register', '/password-reset-request'];
     // final financesPaths = [];
 
@@ -45,6 +46,9 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => const PasswordResetPage(),
     ),
     GoRoute(
-        path: '/dashboard', builder: (context, state) => const DashboardPage())
+        path: '/dashboard', builder: (context, state) => const DashboardPage()),
+    GoRoute(
+        path: '/user-profile',
+        builder: (context, state) => const UserProfilePage())
   ],
 );

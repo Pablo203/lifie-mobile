@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:lifie_mobile/core/utils/jwt.dart';
@@ -15,5 +17,39 @@ class UserProfileApi {
         'Authorization': 'Bearer $jwt'
       },
     );
+  }
+
+  Future<Response> updateUserPrefrencesRequest(
+      String language, bool darkModeEnabled) async {
+    final url = Uri.parse(URLS.USER_PROFILE.USER_PREFRENCES.BASIC);
+    final jwt = await getJWT();
+
+    final body =
+        jsonEncode({'language': language, 'darkThemeEnabled': darkModeEnabled});
+
+    return http.put(url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $jwt'
+        },
+        body: body);
+  }
+
+  Future<Response> changePasswordRequest(String currentPassword,
+      String newPassword, String newPasswordRepeat) async {
+    final url = Uri.parse(URLS.AUTHORIZATION.CHANGE_PASSWORD);
+    final jwt = await getJWT();
+    final body = jsonEncode({
+      'currentPassword': currentPassword,
+      'newPassword': newPassword,
+      'newPasswordRepeat': newPasswordRepeat
+    });
+
+    return http.post(url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $jwt'
+        },
+        body: body);
   }
 }
