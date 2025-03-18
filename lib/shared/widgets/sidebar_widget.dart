@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -20,65 +21,75 @@ class AppDrawer extends StatelessWidget {
           ),
           ExpansionTile(
             leading: Icon(Icons.attach_money),
-            title:
-                Text('Finances', style: TextStyle(fontWeight: FontWeight.w500)),
+            title: Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.MAIN_TITLE'),
+                style: TextStyle(fontWeight: FontWeight.w500)),
             children: [
               ListTile(
-                title: Text('Summaries'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.SUMMARIES')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Expenses'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.EXPENSES')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Incomes'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.INCOMES')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Categories'),
+                title: Text(
+                    context.tr('__MENUS_NAMES__.FINANCES_MENU.CATEGORIES')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Accounts'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Accounts transfers'),
+                title: Text(context
+                    .tr('__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS_TRANSFERS')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Budget'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.BUDGETS')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Reccuring expenses'),
+                title: Text(context
+                    .tr('__MENUS_NAMES__.FINANCES_MENU.RECCURING_EXPENSES')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Credits'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.CREDITS')),
                 onTap: () {
                   context.go('');
                 },
               ),
               ListTile(
-                title: Text('Settings'),
+                title:
+                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.SETTINGS')),
                 onTap: () {
                   context.go('');
                 },
@@ -87,7 +98,7 @@ class AppDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: Icon(Icons.person_outline),
-            title: const Text('Profile',
+            title: Text(context.tr('__MENUS_NAMES__.GENERAL.PROFILE'),
                 style: TextStyle(fontWeight: FontWeight.w500)),
             onTap: () {
               context.go('/user-profile');
@@ -95,7 +106,7 @@ class AppDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: Icon(Icons.credit_card),
-            title: const Text('Subscriptions',
+            title: Text(context.tr('__MENUS_NAMES__.GENERAL.SUBSCRIPTIONS'),
                 style: TextStyle(fontWeight: FontWeight.w500)),
             onTap: () {
               context.go('');

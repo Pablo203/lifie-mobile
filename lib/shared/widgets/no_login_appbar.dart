@@ -12,14 +12,6 @@ class NoLoginAppBar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _NoLoginAppBarState extends State<NoLoginAppBar> {
-  String selectedFlagPath = 'assets/img/flags/poland-flag-circular-64.png';
-  String selectedLanguage = "Polski";
-
-  final List<Map<String, String>> flags = [
-    {'name': 'Polski', 'path': 'assets/img/flags/poland-flag-circular-64.png'},
-    {'name': 'English', 'path': 'assets/img/flags/uk-flag-circular-64.png'},
-  ];
-
   @override
   Widget build(BuildContext context) {
     return AppBar(

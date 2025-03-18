@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/dashboard_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class MyData {
   final List<List<double>> numbers;
@@ -116,8 +117,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     child: const Icon(Icons.attach_money,
                         size: 40, color: Color.fromARGB(255, 25, 112, 184)),
                   ),
-                  title: const Text(
-                    'Accounts state',
+                  title: Text(
+                    context.tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
                     style: TextStyle(fontSize: 20),
                   ),
                   subtitle: Text(
@@ -144,8 +145,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     child: const Icon(Icons.attach_money,
                         size: 40, color: Color.fromARGB(255, 144, 41, 34)),
                   ),
-                  title: const Text(
-                    'Expenses',
+                  title: Text(
+                    context.tr('__COMPONENTS__.GENERAL_DASHBOARD.EXPENSES'),
                     style: TextStyle(fontSize: 20),
                   ),
                   subtitle: Text(
@@ -172,8 +173,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     child: const Icon(Icons.attach_money,
                         size: 40, color: Color.fromARGB(255, 41, 131, 44)),
                   ),
-                  title: const Text(
-                    'Incomes',
+                  title: Text(
+                    context.tr('__COMPONENTS__.GENERAL_DASHBOARD.INCOMES'),
                     style: TextStyle(fontSize: 20),
                   ),
                   subtitle: Text(
