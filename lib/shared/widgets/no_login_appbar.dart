@@ -17,7 +17,6 @@ class _NoLoginAppBarState extends State<NoLoginAppBar> {
     return AppBar(
       automaticallyImplyLeading: false,
       elevation: 0,
-      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
       actions: [LanguageWidget()],
     );
   }

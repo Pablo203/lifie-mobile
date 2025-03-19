@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
+import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 
 class UserAppbarWidget extends StatefulWidget {
   const UserAppbarWidget({super.key});
@@ -25,7 +26,14 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
     final userPreferences = await UserProfileRepository().getUserPreferences();
 
     setState(() {
-      profileImagePath = userPreferences['profile_image_path'];
+      if (userPreferences != null) {
+        profileImagePath = userPreferences['profile_image_path'];
+        if (userPreferences['dark_theme_enabled']) {
+          themeModeNotifier.setTheme(ThemeMode.dark);
+        } else {
+          themeModeNotifier.setTheme(ThemeMode.light);
+        }
+      }
       isLoading = false;
     });
   }
