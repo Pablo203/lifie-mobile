@@ -19,7 +19,6 @@ class _LoginAppBarState extends State<LoginAppBar> {
     return AppBar(
       automaticallyImplyLeading: false,
       elevation: 0,
-      backgroundColor: const Color.fromARGB(255, 255, 255, 255),
       leading: Builder(
         builder: (context) => IconButton(
           icon: const Icon(Icons.menu),

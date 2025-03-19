@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 
 class UserProfileRepository {
   final UserProfileApi _userProfileApi = UserProfileApi();
@@ -41,6 +42,11 @@ class UserProfileRepository {
 
   saveGeneralForm(
       BuildContext context, String language, bool darkModeEnabled) async {
+    if (darkModeEnabled) {
+      themeModeNotifier.setTheme(ThemeMode.dark);
+    } else {
+      themeModeNotifier.setTheme(ThemeMode.light);
+    }
     final insideContext = context;
     final updated = await UserProfileRepository()
         .updateUserPrefrences(language, darkModeEnabled);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/router/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,17 +22,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
-      debugShowCheckedModeBanner: false,
-      title: 'Lifie',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
-      ),
-      routerConfig: appRouter,
+    return ValueListenableBuilder(
+      valueListenable: themeModeNotifier,
+      builder: (context, ThemeMode currentMode, _) {
+        return MaterialApp.router(
+          localizationsDelegates: context.localizationDelegates,
+          supportedLocales: context.supportedLocales,
+          locale: context.locale,
+          debugShowCheckedModeBanner: false,
+          title: 'Lifie',
+          theme: ThemeData.light(),
+          darkTheme: ThemeData.dark(),
+          themeMode: currentMode,
+          routerConfig: appRouter,
+        );
+      },
     );
   }
 }
