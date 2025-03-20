@@ -22,17 +22,19 @@ class AuthApi {
     );
   }
 
-  Future<Response> tokenRequest(String username, String password) {
+  Future<Response> tokenRequest(String username, String password, String? otp) {
     final url = Uri.parse(URLS.AUTHORIZATION.TOKEN);
+
+    var body = {'username': username, 'password': password};
+
+    if (otp != null) {
+      body['otp'] = otp;
+    }
 
     return http.post(
       url,
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-      body: json.encode({
-        'username': username,
-        'password': password,
-        'otp': null,
-      }),
+      body: json.encode(body),
     );
   }
 

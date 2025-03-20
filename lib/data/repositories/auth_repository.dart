@@ -1,28 +1,56 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/auth_api.dart';
+import 'package:lifie_mobile/core/utils/jwt.dart';
 import 'package:lifie_mobile/data/services/auth_service.dart';
 import 'package:lifie_mobile/features/auth/presentation/login.dart';
 import 'dart:convert';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:lifie_mobile/core/utils/jwt.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 
-class AuthRepository {
+class AuthRepository extends ChangeNotifier {
+  final ValueNotifier<bool> otpRequired = ValueNotifier(false);
   final AuthApi _authApi = AuthApi();
 
-  Future<void> login(
-      BuildContext context, String username, String password) async {
+  Future<void> login(BuildContext context, String username, String password,
+      String? otp) async {
     try {
-      final response = await _authApi.tokenRequest(username, password);
+      final response = await _authApi.tokenRequest(username, password, otp);
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 401) {
         var data = json.decode(response.body);
-        storeJWT(data['access']);
-        AuthService().storeUsername(data['username']);
         if (context.mounted) {
-          context.go('/dashboard');
+          String errorMessage = data['error'];
+          showSnackbar(context, errorMessage.tr(), Colors.red);
+        }
+        return;
+      }
+
+      if (response.statusCode == 200 || response.statusCode == 202) {
+        var data = json.decode(response.body);
+
+        if (data['refresh'] == null && data['message'] == 'OTP required') {
+          otpRequired.value = true;
+          notifyListeners();
+
+          if (context.mounted) {
+            if (data['method'] == 'TOPT') {
+              showSnackbar(context, '__COMPONENTS__.LOGIN.SHOW_TOPT_INFO'.tr(),
+                  Colors.green);
+            }
+            if (data['method'] == 'Email') {
+              showSnackbar(context, '__COMPONENTS__.LOGIN.SHOW_EMAIL_INFO'.tr(),
+                  Colors.green);
+            }
+          }
+        } else {
+          storeJWT(data['access']);
+          AuthService().storeUsername(data['username']);
+          if (context.mounted) {
+            context.go('/dashboard');
+          }
         }
       }
     } catch (e) {

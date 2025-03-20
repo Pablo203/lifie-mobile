@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
+
 import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
 import 'package:lifie_mobile/core/utils/validators.dart';
 
@@ -12,9 +13,23 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final authRepository = AuthRepository();
   bool _isObscured = true;
   final _loginController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _otpController = TextEditingController();
+
+  bool showOtpField = false;
+
+  @override
+  void initState() {
+    super.initState();
+    authRepository.otpRequired.addListener(() {
+      setState(() {
+        showOtpField = authRepository.otpRequired.value;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +46,7 @@ class _LoginPageState extends State<LoginPage> {
               ),
               usernameField(),
               passwordField(),
+              if (showOtpField) otpField(),
               loginButton(),
               registerRestoreButtons(),
             ],
@@ -98,6 +114,38 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  otpField() {
+    return AnimatedSwitcher(
+      duration: Duration(milliseconds: 300),
+      child: showOtpField
+          ? Container(
+              margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
+              child: TextFormField(
+                controller: _otpController,
+                validator: validateOtp,
+                decoration: const InputDecoration(
+                  labelText: 'OTP Code',
+                  enabledBorder: OutlineInputBorder(
+                    borderSide:
+                        BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                        color: Color.fromARGB(255, 165, 165, 165), width: 2),
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.red, width: 2),
+                  ),
+                  focusedErrorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.red, width: 2),
+                  ),
+                ),
+              ),
+            )
+          : SizedBox.shrink(), // empty space if false
+    );
+  }
+
   loginButton() {
     return TextButton(
       style: TextButton.styleFrom(
@@ -108,8 +156,8 @@ class _LoginPageState extends State<LoginPage> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
           textStyle: const TextStyle(color: Colors.white)),
-      onPressed: () => AuthRepository()
-          .login(context, _loginController.text, _passwordController.text),
+      onPressed: () => authRepository.login(context, _loginController.text,
+          _passwordController.text, _otpController.text),
       child: const Text(
         'Login',
       ),

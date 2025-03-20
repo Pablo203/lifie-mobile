@@ -37,3 +37,16 @@ String? validatePassword(String? value) {
   }
   return null;
 }
+
+String? validateOtp(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'OTP is required';
+  }
+
+  final otpRegex = RegExp(r'\d{6}');
+  if (!otpRegex.hasMatch(value)) {
+    return 'OTP in wrong format';
+  }
+
+  return null;
+}
