@@ -65,4 +65,13 @@ class UserProfileApi {
         },
         body: body);
   }
+
+  Future<Response> getNotificationsRequest() async {
+    final url = Uri.parse(URLS.USER_PROFILE.USER_PREFRENCES.NOTIFICATIONS);
+    final jwt = await getJWT();
+    return http.get(url, headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $jwt'
+    });
+  }
 }

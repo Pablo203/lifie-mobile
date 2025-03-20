@@ -84,7 +84,6 @@ class UserProfileRepository {
   }
 
   deleteUser(BuildContext context, String username) async {
-    print(username);
     final insideContext = context;
 
     if (username == '') {
@@ -130,5 +129,14 @@ class UserProfileRepository {
         AuthRepository().logout(insideContext);
       }
     }
+  }
+
+  getNotifications() async {
+    final response = await _userProfileApi.getNotificationsRequest();
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      return data['data'];
+    }
+    return [];
   }
 }

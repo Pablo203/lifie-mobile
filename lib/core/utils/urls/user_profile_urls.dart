@@ -12,4 +12,5 @@ class UserPrefrences {
   const UserPrefrences();
 
   final String BASIC = '$baseApiUrl/user-profile/user-preferences/';
+  final String NOTIFICATIONS = '$baseApiUrl/user-profile/notifications/';
 }
