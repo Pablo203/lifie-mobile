@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
@@ -37,6 +38,7 @@ class _LoginPageState extends State<LoginPage> {
         appBar: const NoLoginAppBar(),
         body: Center(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
@@ -48,7 +50,7 @@ class _LoginPageState extends State<LoginPage> {
               passwordField(),
               if (showOtpField) otpField(),
               loginButton(),
-              registerRestoreButtons(),
+              registerRestoreButtons()
             ],
           ),
         ));
@@ -60,8 +62,8 @@ class _LoginPageState extends State<LoginPage> {
       child: TextFormField(
         controller: _loginController,
         validator: validateUsername,
-        decoration: const InputDecoration(
-          labelText: 'Username',
+        decoration: InputDecoration(
+          labelText: context.tr('__COMPONENTS__.LOGIN.USERNAME'),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
           ),
@@ -88,7 +90,7 @@ class _LoginPageState extends State<LoginPage> {
         controller: _passwordController,
         validator: validatePassword,
         decoration: InputDecoration(
-            labelText: 'Password',
+            labelText: context.tr('__COMPONENTS__.LOGIN.PASSWORD'),
             enabledBorder: const OutlineInputBorder(
               borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
             ),
@@ -123,8 +125,9 @@ class _LoginPageState extends State<LoginPage> {
               child: TextFormField(
                 controller: _otpController,
                 validator: validateOtp,
-                decoration: const InputDecoration(
-                  labelText: 'OTP Code',
+                decoration: InputDecoration(
+                  labelText:
+                      context.tr('__COMPONENTS__.LOGIN.ONE_TIME_PASSWORD'),
                   enabledBorder: OutlineInputBorder(
                     borderSide:
                         BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
@@ -142,24 +145,27 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             )
-          : SizedBox.shrink(), // empty space if false
+          : SizedBox.shrink(),
     );
   }
 
   loginButton() {
-    return TextButton(
-      style: TextButton.styleFrom(
-          foregroundColor: Colors.white,
-          backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-          textStyle: const TextStyle(color: Colors.white)),
-      onPressed: () => authRepository.login(context, _loginController.text,
-          _passwordController.text, _otpController.text),
-      child: const Text(
-        'Login',
+    return Container(
+      margin: EdgeInsets.only(left: 16, right: 16),
+      child: TextButton(
+        style: TextButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+            textStyle: const TextStyle(color: Colors.white)),
+        onPressed: () => authRepository.login(context, _loginController.text,
+            _passwordController.text, _otpController.text),
+        child: Text(
+          context.tr('__COMPONENTS__.LOGIN.LOGIN'),
+        ),
       ),
     );
   }
@@ -170,34 +176,40 @@ class _LoginPageState extends State<LoginPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          TextButton(
-            style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
+          Expanded(
+            child: Container(
+              margin: EdgeInsets.only(left: 16, right: 8),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    textStyle: const TextStyle(color: Colors.white)),
+                onPressed: () => context.go('/register'),
+                child: Text(
+                  context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-                textStyle: const TextStyle(color: Colors.white)),
-            onPressed: () => context.go('/register'),
-            child: const Text(
-              'Register',
+              ),
             ),
           ),
-          TextButton(
-            style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
+          Expanded(
+            child: Container(
+              margin: EdgeInsets.only(left: 8, right: 16),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    textStyle: const TextStyle(color: Colors.white)),
+                onPressed: () => context.go('/password-reset-request'),
+                child: Text(
+                  context.tr('__COMPONENTS__.LOGIN.RESTORE_PASSWORD'),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-                textStyle: const TextStyle(color: Colors.white)),
-            onPressed: () => context.go('/password-reset-request'),
-            child: const Text(
-              'Restore password',
+              ),
             ),
           ),
         ],

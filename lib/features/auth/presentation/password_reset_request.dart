@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
@@ -21,6 +22,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
         appBar: const NoLoginAppBar(),
         body: Center(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
@@ -31,6 +33,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
               Form(
                   key: _formKey,
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       emailField(),
                       restoreButton(),
@@ -48,8 +51,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
       child: TextFormField(
         controller: _emailController,
         validator: validateEmail,
-        decoration: const InputDecoration(
-          labelText: 'Email',
+        decoration: InputDecoration(
+          labelText: context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.EMAIL'),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
           ),
@@ -68,60 +71,68 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     );
   }
 
+  restoreButton() {
+    return Container(
+      margin: EdgeInsets.only(left: 16, right: 16),
+      child: TextButton(
+        style: TextButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
+            textStyle: const TextStyle(color: Colors.white)),
+        onPressed: _restorePassword,
+        child: Text(
+          context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.EMAIL_SEND'),
+        ),
+      ),
+    );
+  }
+
   loginRegisterButtons() {
     return Container(
       margin: const EdgeInsets.only(top: 15),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          TextButton(
-            style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
+          Expanded(
+            child: Container(
+              margin: EdgeInsets.only(left: 16, right: 8),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    textStyle: const TextStyle(color: Colors.white)),
+                onPressed: () => context.go('/'),
+                child: Text(
+                  context.tr('__COMPONENTS__.LOGIN.LOGIN'),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-                textStyle: const TextStyle(color: Colors.white)),
-            onPressed: () => context.go('/'),
-            child: const Text(
-              'Login',
+              ),
             ),
           ),
-          TextButton(
-            style: TextButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
+          Expanded(
+            child: Container(
+              margin: EdgeInsets.only(left: 8, right: 16),
+              child: TextButton(
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    textStyle: const TextStyle(color: Colors.white)),
+                onPressed: () => context.go('/register'),
+                child: Text(
+                  context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-                textStyle: const TextStyle(color: Colors.white)),
-            onPressed: () => context.go('/register'),
-            child: const Text(
-              'Register',
+              ),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  restoreButton() {
-    return TextButton(
-      style: TextButton.styleFrom(
-          foregroundColor: Colors.white,
-          backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
-          textStyle: const TextStyle(color: Colors.white)),
-      onPressed: _restorePassword,
-      child: const Text(
-        'Reset password',
       ),
     );
   }
