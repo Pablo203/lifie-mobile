@@ -1,12 +1,18 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/core/api/user_profile_api.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/data/repositories/auth_repository.dart';
+import 'package:lifie_mobile/data/services/auth_service.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
+import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class UserProfileRepository {
   final UserProfileApi _userProfileApi = UserProfileApi();
+  final SubscriptionsApi _subscriptionsApi = SubscriptionsApi();
 
   Future<dynamic> getUserPreferences() async {
     final response = await _userProfileApi.getUserPreferencesRequest();
@@ -74,6 +80,55 @@ class UserProfileRepository {
     }
     if (!updated && insideContext.mounted) {
       showSnackbar(insideContext, 'Passwords are not the same', Colors.red);
+    }
+  }
+
+  deleteUser(BuildContext context, String username) async {
+    print(username);
+    final insideContext = context;
+
+    if (username == '') {
+      showSnackbar(
+          context, '__ACTION_TEXT__.FILL_FIELD.USERNAME'.tr(), Colors.amber);
+      return;
+    }
+    final storedUsername = await AuthService().getUsername();
+
+    if (username != storedUsername) {
+      if (insideContext.mounted) {
+        showSnackbar(
+            insideContext,
+            '__ACTION_TEXT__.USER_PROFILE.USERNAME_DONT_MATCH'.tr(),
+            Colors.amber);
+      }
+
+      return;
+    }
+    if (insideContext.mounted) {
+      bool confirmDeletion = await showConfirmationDialog(
+          context: insideContext,
+          title: '__ACTION_TEXT__.USER_PROFILE.DELETE_ACCOUNT'.tr(),
+          message: '__ACTION_TEXT__.USER_PROFILE.DELETE_ACCOUNT_MSG'.tr(),
+          cancelButton: '__ACTION_TEXT__.USER_PROFILE.CANCEL'.tr(),
+          confirmButton:
+              '__ACTION_TEXT__.USER_PROFILE.DELETE_ACCOUNT_BTN'.tr());
+      if (!confirmDeletion) {
+        return;
+      }
+    }
+
+    final cancelSubscriptions =
+        await _subscriptionsApi.cancelAllUserSubscriptionsRequest();
+    if (cancelSubscriptions.statusCode != 200) {
+      return;
+    }
+
+    final deleteUserResponse =
+        await _userProfileApi.deleteUserRequest(username);
+    if (deleteUserResponse.statusCode == 200) {
+      if (insideContext.mounted) {
+        AuthRepository().logout(insideContext);
+      }
     }
   }
 }

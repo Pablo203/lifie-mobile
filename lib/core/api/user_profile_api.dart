@@ -52,4 +52,17 @@ class UserProfileApi {
         },
         body: body);
   }
+
+  Future<Response> deleteUserRequest(String username) async {
+    final url = Uri.parse(URLS.AUTHORIZATION.DELETE_ACCOUNT);
+    final jwt = await getJWT();
+    final body = jsonEncode({'username': username});
+
+    return http.post(url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $jwt'
+        },
+        body: body);
+  }
 }

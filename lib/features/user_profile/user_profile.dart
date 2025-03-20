@@ -18,8 +18,11 @@ class _UserProfilePageState extends State<UserProfilePage>
   final _newPasswordController = TextEditingController();
   final _confirmNewPasswordControler = TextEditingController();
 
+  final _usernameControler = TextEditingController();
+
   final _generalFormKey = GlobalKey<FormState>();
   final _passwordChangeFormKey = GlobalKey<FormState>();
+  final _accountDeleteFormKey = GlobalKey<FormState>();
 
   late TabController _tabController;
 
@@ -129,7 +132,7 @@ class _UserProfilePageState extends State<UserProfilePage>
           Center(child: Text('Content of Tab 1')),
           generalTab(),
           changePasswordTab(),
-          Center(child: Text('Content of Tab 4')),
+          deleteAccountTab(),
           Center(child: Text('Content of Tab 5')),
         ],
       ),
@@ -331,6 +334,57 @@ class _UserProfilePageState extends State<UserProfilePage>
             style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.blue, foregroundColor: Colors.white),
             child: Text(context.tr('__COMPONENTS__.USER_PROFILE.SAVE')),
+          ),
+        ],
+      ),
+    );
+  }
+
+  deleteAccountTab() {
+    return Container(
+      margin: EdgeInsets.all(8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            margin: EdgeInsets.only(bottom: 12),
+            child: Form(
+                key: _accountDeleteFormKey,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      controller: _usernameControler,
+                      decoration: InputDecoration(
+                        labelText:
+                            context.tr('__COMPONENTS__.USER_PROFILE.USERNAME'),
+                        enabledBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: Color.fromARGB(255, 215, 215, 215)),
+                        ),
+                        focusedBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: Color.fromARGB(255, 165, 165, 165),
+                              width: 2),
+                        ),
+                        errorBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.red, width: 2),
+                        ),
+                        focusedErrorBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(color: Colors.red, width: 2),
+                        ),
+                      ),
+                    ),
+                  ],
+                )),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              UserProfileRepository()
+                  .deleteUser(context, _usernameControler.text);
+            },
+            style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red, foregroundColor: Colors.white),
+            child: Text(context.tr('__COMPONENTS__.USER_PROFILE.DELETE')),
           ),
         ],
       ),
