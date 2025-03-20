@@ -38,14 +38,13 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Future<void> fetchDashboardData() async {
     try {
-      final accountState = await DashboardRepository().getAccountsState();
+      DashboardRepository dashboardRepository = DashboardRepository(context);
+      final accountState = await dashboardRepository.getAccountsState();
       final totalExpenses =
-          await DashboardRepository().getTotalExpensesForMonth();
-      final totalIncomes =
-          await DashboardRepository().getTotalIncomessForMonth();
+          await dashboardRepository.getTotalExpensesForMonth();
+      final totalIncomes = await dashboardRepository.getTotalIncomessForMonth();
 
-      dynamic dashboardData =
-          await DashboardRepository().getDashboardChartData();
+      dynamic dashboardData = await dashboardRepository.getDashboardChartData();
 
       final List<String> dashboardLabels =
           List<String>.from(dashboardData['data'][1]);
