@@ -8,4 +8,5 @@ class Authorization {
   final String CHECK_USERNAME = '$apiPart/check-username/';
   final String PASSWORD_RESET = '$baseApiUrl/password-reset/';
   final String CHANGE_PASSWORD = '$baseApiUrl/change-password/';
+  final String DELETE_ACCOUNT = '$baseApiUrl/delete-user/';
 }
