@@ -37,11 +37,14 @@ class _UserProfilePageState extends State<UserProfilePage>
 
   List<Map<String, String>> languages = [];
 
+  List<Widget> userNotifications = [];
+
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
     fetchUserPreferences();
+    fetchNotifications(context);
   }
 
   Future<void> fetchUserPreferences() async {
@@ -55,6 +58,62 @@ class _UserProfilePageState extends State<UserProfilePage>
       checkboxValue = userPreferences['dark_theme_enabled'];
       isLoading = false;
     });
+  }
+
+  Future<void> fetchNotifications(BuildContext context) async {
+    final notifications = await UserProfileRepository().getNotifications();
+    final List<Widget> fetchedNotifications = [];
+    if (context.mounted) {
+      for (final notification in notifications) {
+        Icon notificationIcon = Icon(Icons.check_circle_outline_outlined);
+        if (notification['type'] == 'success') {
+          notificationIcon = Icon(Icons.check_circle_outline_outlined);
+        } else if (notification['type'] == 'warning') {
+          notificationIcon = Icon(Icons.warning_amber_outlined);
+        } else if (notification['type'] == 'danger') {
+          notificationIcon = Icon(Icons.dangerous_outlined);
+        } else if (notification['type'] == 'info') {
+          notificationIcon = Icon(Icons.info_outline);
+        }
+
+        fetchedNotifications.add(Padding(
+            padding: const EdgeInsets.all(0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  child: SizedBox(width: 50, child: notificationIcon),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    context.tr(notification['message']),
+                    softWrap: true,
+                  ),
+                ),
+                SizedBox(
+                  width: 100,
+                  child: Text(
+                    formatDate(notification['date']),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+              ],
+            )));
+        fetchedNotifications.add(Divider());
+      }
+    }
+
+    setState(() {
+      userNotifications = fetchedNotifications;
+    });
+  }
+
+  String formatDate(String isoString) {
+    DateTime parsedDate = DateTime.parse(isoString);
+    String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
+    return formattedDate;
   }
 
   @override
@@ -129,11 +188,50 @@ class _UserProfilePageState extends State<UserProfilePage>
       child: TabBarView(
         controller: _tabController,
         children: [
-          Center(child: Text('Content of Tab 1')),
+          notificationsTab(),
           generalTab(),
           changePasswordTab(),
           deleteAccountTab(),
           Center(child: Text('Content of Tab 5')),
+        ],
+      ),
+    );
+  }
+
+  notificationsTab() {
+    return Container(
+      margin: EdgeInsets.all(8),
+      child: ListView(
+        children: [
+          Padding(
+              padding: const EdgeInsets.all(0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    alignment: Alignment.center,
+                    child: SizedBox(
+                        width: 50,
+                        child: Text(context.tr('__SCROLL_TABLES__.TITLES.TYPE'),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontWeight: FontWeight.bold))),
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(context.tr('__SCROLL_TABLES__.TITLES.MESSAGE'),
+                        softWrap: true,
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                  ),
+                  SizedBox(
+                    width: 100,
+                    child: Text(context.tr('__SCROLL_TABLES__.TITLES.DATE'),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontWeight: FontWeight.bold)),
+                  ),
+                ],
+              )),
+          Divider(),
+          ...userNotifications
         ],
       ),
     );
