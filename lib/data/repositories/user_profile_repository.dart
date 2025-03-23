@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 import 'package:lifie_mobile/data/services/auth_service.dart';
+import 'package:lifie_mobile/features/user_profile/tabs/qr_modal.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
@@ -58,7 +59,7 @@ class UserProfileRepository {
         .updateUserPrefrences(language, darkModeEnabled);
     if (updated && insideContext.mounted) {
       showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
-          'Prefrences updated');
+          'Prefrences updated successfully');
     }
   }
 
@@ -131,8 +132,52 @@ class UserProfileRepository {
     }
   }
 
+  saveSecurityForm(
+      BuildContext context, String method2FA, bool enabled2FA) async {
+    final insideContext = context;
+
+    final response =
+        await _userProfileApi.updateUser2FARequest(method2FA, enabled2FA);
+
+    if (response.statusCode != 200) {
+      return;
+    }
+
+    var data = json.decode(response.body);
+
+    if (enabled2FA && insideContext.mounted) {
+      showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
+          'Prefrences updated successfully');
+      return;
+    }
+
+    if (data['user_2fa_type'] == '__COMPONENTS__.USER_PROFILE.TOPT_METHOD' &&
+        !data['user_has_topt_secret']) {
+      final qrCodeResponse = await _userProfileApi.getTotpQrCode();
+      var qrData = json.decode(qrCodeResponse.body);
+      if (insideContext.mounted) {
+        showTwoFactorModal(insideContext, qrData['qr_code_data']);
+      }
+    } else {
+      if (insideContext.mounted) {
+        showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
+            'Prefrences updated successfully');
+      }
+    }
+  }
+
   getNotifications() async {
     final response = await _userProfileApi.getNotificationsRequest();
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      return data['data'];
+    }
+    return [];
+  }
+
+  get2FAOptions() async {
+    final response = await _userProfileApi.get2FAOptionsRequest();
+
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       return data['data'];
