@@ -1,9 +1,70 @@
+import 'dart:convert';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
+import 'package:lifie_mobile/shared/config/sidebar_config.dart';
 
-class AppDrawer extends StatelessWidget {
+class AppDrawer extends StatefulWidget {
   const AppDrawer({super.key});
+
+  @override
+  State<AppDrawer> createState() => _AppDrawerState();
+}
+
+class _AppDrawerState extends State<AppDrawer> {
+  List<Widget> financesMenus = [];
+
+  bool financesSubscription = false;
+
+  @override
+  void initState() {
+    checkSubscriptions();
+    super.initState();
+  }
+
+  checkSubscriptions() async {
+    final response = await SubscriptionsApi().getSubscriptions();
+    var data = json.decode(response.body);
+    var subscriptionsData = data['data'][0];
+
+    setState(() {
+      financesSubscription = subscriptionsData['finances'];
+    });
+    setupMenus();
+  }
+
+  setupMenus() {
+    sidebarConfig['finances']!.forEach((key, value) {
+      String name = value['name'].toString();
+      String path = value['path'].toString();
+      bool requiresSubscription = value['requiresSubscription'] as bool;
+      String subscriptionType = value['subscriptionTypeRequired'].toString();
+
+      if (context.mounted) {
+        if (!requiresSubscription) {
+          financesMenus.add(ListTile(
+            title: Text(context.tr(name)),
+            onTap: () {
+              context.go(path);
+            },
+          ));
+        } else {
+          print(financesSubscription);
+          if (subscriptionType == SubscriptionsTypes.FINANCES &&
+              financesSubscription) {
+            financesMenus.add(ListTile(
+              title: Text(context.tr(name)),
+              onTap: () {
+                context.go(path);
+              },
+            ));
+          }
+        }
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,78 +84,7 @@ class AppDrawer extends StatelessWidget {
             leading: Icon(Icons.attach_money),
             title: Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.MAIN_TITLE'),
                 style: TextStyle(fontWeight: FontWeight.w500)),
-            children: [
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.SUMMARIES')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.EXPENSES')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.INCOMES')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title: Text(
-                    context.tr('__MENUS_NAMES__.FINANCES_MENU.CATEGORIES')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title: Text(context
-                    .tr('__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS_TRANSFERS')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.BUDGETS')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title: Text(context
-                    .tr('__MENUS_NAMES__.FINANCES_MENU.RECCURING_EXPENSES')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.CREDITS')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-              ListTile(
-                title:
-                    Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.SETTINGS')),
-                onTap: () {
-                  context.go('');
-                },
-              ),
-            ],
+            children: financesMenus,
           ),
           ListTile(
             leading: Icon(Icons.person_outline),
