@@ -21,6 +21,7 @@ class _SecurityTabState extends State<SecurityTab> {
   void initState() {
     super.initState();
     fetch2FAOptions(context);
+    fetchUser2FA();
   }
 
   Future<void> fetch2FAOptions(BuildContext context) async {
@@ -36,6 +37,15 @@ class _SecurityTabState extends State<SecurityTab> {
 
     setState(() {
       security2FAMethods = fetchedMethods;
+    });
+  }
+
+  Future<void> fetchUser2FA() async {
+    final user2FAResponse = await UserProfileRepository().getUser2FA();
+
+    setState(() {
+      method2FA = user2FAResponse['option_2fa'];
+      enabled2FACheckboxValue = user2FAResponse['is_2fa_enabled'];
     });
   }
 
@@ -59,6 +69,7 @@ class _SecurityTabState extends State<SecurityTab> {
                         height: 70,
                         child: DropdownButtonFormField<String>(
                           isExpanded: true,
+                          value: method2FA,
                           decoration: InputDecoration(
                             labelText: context
                                 .tr('__COMPONENTS__.USER_PROFILE.2FA_METHOD'),

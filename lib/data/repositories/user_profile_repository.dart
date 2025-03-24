@@ -25,6 +25,16 @@ class UserProfileRepository {
     return null;
   }
 
+  Future<dynamic> getUser2FA() async {
+    final response = await _userProfileApi.getUser2FARequest();
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      return data['data'][0];
+    }
+    return null;
+  }
+
   Future<bool> updateUserPrefrences(
       String language, bool darkModeEnabled) async {
     final response = await _userProfileApi.updateUserPrefrencesRequest(
