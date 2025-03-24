@@ -68,7 +68,7 @@ class UserProfileRepository {
     final insideContext = context;
 
     if (password == '' || newPassword == '' || confirmNewPassword == '') {
-      showSnackbar(insideContext, 'Passwords cannot be empty', Colors.red);
+      showSnackbar(insideContext, 'Passwords cannot be empty', 'error');
       return;
     }
 
@@ -80,7 +80,7 @@ class UserProfileRepository {
       return;
     }
     if (!updated && insideContext.mounted) {
-      showSnackbar(insideContext, 'Passwords are not the same', Colors.red);
+      showSnackbar(insideContext, 'Passwords are not the same', 'error');
     }
   }
 
@@ -89,17 +89,15 @@ class UserProfileRepository {
 
     if (username == '') {
       showSnackbar(
-          context, '__ACTION_TEXT__.FILL_FIELD.USERNAME'.tr(), Colors.amber);
+          context, '__ACTION_TEXT__.FILL_FIELD.USERNAME'.tr(), 'warning');
       return;
     }
     final storedUsername = await AuthService().getUsername();
 
     if (username != storedUsername) {
       if (insideContext.mounted) {
-        showSnackbar(
-            insideContext,
-            '__ACTION_TEXT__.USER_PROFILE.USERNAME_DONT_MATCH'.tr(),
-            Colors.amber);
+        showSnackbar(insideContext,
+            '__ACTION_TEXT__.USER_PROFILE.USERNAME_DONT_MATCH'.tr(), 'warning');
       }
 
       return;

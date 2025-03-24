@@ -5,6 +5,7 @@ import 'package:lifie_mobile/features/auth/presentation/password_reset_request.d
 import 'package:lifie_mobile/features/auth/presentation/register.dart';
 
 import 'package:lifie_mobile/data/services/auth_service.dart';
+import 'package:lifie_mobile/features/subscriptions/subscriptions.dart';
 import 'package:lifie_mobile/features/user_profile/user_profile.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -47,6 +48,9 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
         path: '/dashboard', builder: (context, state) => const DashboardPage()),
+    GoRoute(
+        path: '/subscriptions',
+        builder: (context, state) => const SubscriptionsPage()),
     GoRoute(
         path: '/user-profile',
         builder: (context, state) => const UserProfilePage())

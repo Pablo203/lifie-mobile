@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/router/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -17,8 +18,48 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late final AppLinks _appLinks;
+
+  @override
+  void initState() {
+    super.initState();
+    _initDeepLinking();
+  }
+
+  void _initDeepLinking() async {
+    _appLinks = AppLinks();
+
+    _appLinks.uriLinkStream.listen((Uri uri) {
+      print('Received deep link: $uri');
+
+      if (uri.toString().contains('success')) {
+        // Payment successful logic
+        print('Payment success!');
+      } else if (uri.toString().contains('cancel')) {
+        // Payment cancelled logic
+        print('Payment cancelled.');
+      }
+    });
+
+    // Optional: handle app launch with initial link
+    final initialUri = await _appLinks.getInitialLink();
+    if (initialUri != null) {
+      print('Initial deep link: $initialUri');
+      if (initialUri.toString().contains('success')) {
+        print('Initial link: Payment success!');
+      } else if (initialUri.toString().contains('cancel')) {
+        print('Initial link: Payment cancelled.');
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

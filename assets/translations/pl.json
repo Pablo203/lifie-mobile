@@ -240,6 +240,7 @@
       "USERS_DATA": "Dane o użytkownikach"
     },
     "SUBSCRIPTIONS": {
+      "CANCEL": "Anuluj",
       "CANCEL_SUBSCRIPTION": "Anuluj subskrypcję",
       "EXPIRES": "Ważna do",
       "FINANCES_MODULE": "Moduł Finansów",
