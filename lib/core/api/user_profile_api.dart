@@ -85,6 +85,16 @@ class UserProfileApi {
     });
   }
 
+  Future<Response> getUser2FARequest() async {
+    final url = Uri.parse(URLS.AUTHORIZATION.USER_2FA);
+    final jwt = await getJWT();
+
+    return http.get(url, headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $jwt'
+    });
+  }
+
   Future<Response> updateUser2FARequest(
       String method2FA, bool enabled2FA) async {
     final url = Uri.parse(URLS.AUTHORIZATION.USER_2FA);
