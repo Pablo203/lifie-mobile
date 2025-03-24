@@ -6,37 +6,37 @@ const sidebarConfig = {
   'finances': {
     'summaries': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.SUMMARIES',
-      'path': 'finances/summmaries',
+      'path': '/finances/summmaries',
       'requiresSubscription': true,
       'subscriptionTypeRequired': SubscriptionsTypes.FINANCES,
     },
     'expenses': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.EXPENSES',
-      'path': 'finances/expenses',
+      'path': '/finances/expenses',
       'requiresSubscription': false,
       'subscriptionTypeRequired': ''
     },
     'incomes': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.INCOMES',
-      'path': 'finances/incomes',
+      'path': '/finances/incomes',
       'requiresSubscription': false,
       'subscriptionTypeRequired': ''
     },
     'categories': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.CATEGORIES',
-      'path': 'finances/categories',
+      'path': '/finances/categories',
       'requiresSubscription': false,
       'subscriptionTypeRequired': ''
     },
     'accounts': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS',
-      'path': 'finances/accounts',
+      'path': '/finances/accounts',
       'requiresSubscription': false,
       'subscriptionTypeRequired': ''
     },
     'accounts_transfers': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS_TRANSFERS',
-      'path': 'finances/accounts-transfers',
+      'path': '/finances/accounts-transfers',
       'requiresSubscription': true,
       'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
     },
@@ -48,19 +48,19 @@ const sidebarConfig = {
     },
     'reccuring_expenses': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.RECCURING_EXPENSES',
-      'path': 'finances/reccuring-expenses',
+      'path': '/finances/reccuring-expenses',
       'requiresSubscription': true,
       'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
     },
     'credits': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.CREDITS',
-      'path': 'finances/credits',
+      'path': '/finances/credits',
       'requiresSubscription': true,
       'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
     },
     'settings': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.SETTINGS',
-      'path': 'finances/settings',
+      'path': '/finances/settings',
       'requiresSubscription': false,
       'subscriptionTypeRequired': ''
     },

@@ -4,13 +4,6 @@ import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:easy_localization/easy_localization.dart';
 
-class MyData {
-  final List<List<double>> numbers;
-  final List<String> labels;
-
-  MyData({required this.numbers, required this.labels});
-}
-
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
