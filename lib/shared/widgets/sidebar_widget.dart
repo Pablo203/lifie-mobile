@@ -25,7 +25,7 @@ class _AppDrawerState extends State<AppDrawer> {
   }
 
   checkSubscriptions() async {
-    final response = await SubscriptionsApi().getSubscriptions();
+    final response = await SubscriptionsApi().getSubscriptionsRequest();
     var data = json.decode(response.body);
     var subscriptionsData = data['data'][0];
 
@@ -51,7 +51,6 @@ class _AppDrawerState extends State<AppDrawer> {
             },
           ));
         } else {
-          print(financesSubscription);
           if (subscriptionType == SubscriptionsTypes.FINANCES &&
               financesSubscription) {
             financesMenus.add(ListTile(
@@ -99,7 +98,7 @@ class _AppDrawerState extends State<AppDrawer> {
             title: Text(context.tr('__MENUS_NAMES__.GENERAL.SUBSCRIPTIONS'),
                 style: TextStyle(fontWeight: FontWeight.w500)),
             onTap: () {
-              context.go('');
+              context.go('/subscriptions');
             },
           ),
         ],

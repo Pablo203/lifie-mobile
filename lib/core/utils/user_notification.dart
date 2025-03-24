@@ -31,7 +31,15 @@ void showPopupDialog(BuildContext context, IconData icon, String boxText) {
   );
 }
 
-void showSnackbar(BuildContext context, String message, Color? color) {
+void showSnackbar(BuildContext context, String message, String type) {
+  var color = Colors.blue;
+  if (type == 'warning') {
+    color = Colors.amber;
+  } else if (type == 'error') {
+    color = Colors.red;
+  } else if (type == 'success') {
+    color = Colors.green;
+  }
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
     content: Text(message),
     backgroundColor: color,

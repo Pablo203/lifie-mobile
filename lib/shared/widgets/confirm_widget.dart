@@ -16,11 +16,14 @@ Future<bool> showConfirmationDialog(
         actions: [
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop(false),
+            style: ElevatedButton.styleFrom(padding: EdgeInsets.all(10)),
             child: Text(cancelButton),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red, foregroundColor: Colors.white),
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.all(10)),
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(confirmButton),
           ),

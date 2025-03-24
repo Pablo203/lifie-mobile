@@ -1,0 +1,111 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
+
+class SubscriptionRepository {
+  final _subscriptionApi = SubscriptionsApi();
+
+  startTrialSubscription(BuildContext context, String subscriptionType) async {
+    final insideContext = context;
+    final nonExpiredSubscriptionResponse = await _subscriptionApi
+        .getNonExpiredSubscriptionForUserByTypeRequest(subscriptionType);
+    final trialSubscriptionResponse = await _subscriptionApi
+        .getUsedTrialSubscriptionForUserByTypeRequest(subscriptionType);
+
+    final nonExpiredSubscriptionData =
+        jsonDecode(nonExpiredSubscriptionResponse.body);
+    final trialSubscriptionData = jsonDecode(trialSubscriptionResponse.body);
+
+    if (nonExpiredSubscriptionData['data'].length > 0) {
+      if (insideContext.mounted) {
+        showSnackbar(
+            insideContext,
+            insideContext
+                .tr('__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIPTION_ACTIVE'),
+            'warning');
+      }
+      return;
+    }
+
+    if (trialSubscriptionData['data'].length > 0) {
+      if (insideContext.mounted) {
+        showSnackbar(
+            insideContext,
+            insideContext.tr(
+                '__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ALREADY_USED'),
+            'warning');
+      }
+      return;
+    }
+
+    await _subscriptionApi
+        .startTrialSubscriptionForUserByTypeRequest(subscriptionType);
+
+    if (insideContext.mounted) {
+      showPopupDialog(
+          insideContext,
+          Icons.check_circle_outline_outlined,
+          insideContext
+              .tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ACTIVATED'));
+    }
+  }
+
+  startSubscription(BuildContext context, String subscriptionType) async {
+    final insideContext = context;
+
+    final nonExpiredSubscriptionResponse = await _subscriptionApi
+        .getNonExpiredSubscriptionForUserByTypeRequest(subscriptionType);
+
+    final nonExpiredSubscriptionData =
+        jsonDecode(nonExpiredSubscriptionResponse.body);
+
+    if (nonExpiredSubscriptionData['data'].length > 0) {
+      if (insideContext.mounted) {
+        showSnackbar(
+            insideContext,
+            insideContext
+                .tr('__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIPTION_ACTIVE'),
+            'warning');
+      }
+      return;
+    }
+
+    final checkoutSessionResponse =
+        await _subscriptionApi.createCheckoutSessionRequest(subscriptionType);
+
+    final checkoutSessionData = jsonDecode(checkoutSessionResponse.body);
+    final checkoutUrl = checkoutSessionData['url'];
+
+    await _subscriptionApi.redirectToCheckout(checkoutUrl);
+  }
+
+  cancelSubscription(BuildContext context, String subscriptionID) async {
+    final insideContext = context;
+    final cancelResponse = await showConfirmationDialog(
+        context: context,
+        title: context.tr('__ACTION_TEXT__.SUBSCRIPTIONS.CANCEL_SUBSCRIPTION'),
+        message:
+            context.tr('__ACTION_TEXT__.SUBSCRIPTIONS.CANCEL_SUBSCRIPTION_MSG'),
+        cancelButton: context.tr('__ACTION_TEXT__.GENERAL.CANCEL'),
+        confirmButton: context
+            .tr('__ACTION_TEXT__.SUBSCRIPTIONS.CANCEL_SUBSCRIPTION_BTN'));
+
+    if (!cancelResponse) {
+      return;
+    }
+
+    await _subscriptionApi.cancelSubscriptionRequest(subscriptionID);
+
+    if (insideContext.mounted) {
+      showSnackbar(
+          insideContext,
+          insideContext.tr(
+              '__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIPTION_CANCELLED_SUCCESSFULLY'),
+          'warning');
+    }
+  }
+}

@@ -23,7 +23,7 @@ class AuthRepository extends ChangeNotifier {
         var data = json.decode(response.body);
         if (context.mounted) {
           String errorMessage = data['error'];
-          showSnackbar(context, errorMessage.tr(), Colors.red);
+          showSnackbar(context, errorMessage.tr(), 'error');
         }
         return;
       }
@@ -38,11 +38,11 @@ class AuthRepository extends ChangeNotifier {
           if (context.mounted) {
             if (data['method'] == 'TOPT') {
               showSnackbar(context, '__COMPONENTS__.LOGIN.SHOW_TOPT_INFO'.tr(),
-                  Colors.green);
+                  'success');
             }
             if (data['method'] == 'Email') {
               showSnackbar(context, '__COMPONENTS__.LOGIN.SHOW_EMAIL_INFO'.tr(),
-                  Colors.green);
+                  'success');
             }
           }
         } else {
