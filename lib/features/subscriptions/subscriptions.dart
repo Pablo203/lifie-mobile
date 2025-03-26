@@ -1,0 +1,234 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
+import 'package:lifie_mobile/data/repositories/subscription_repository.dart';
+import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
+
+class SubscriptionsPage extends StatefulWidget {
+  const SubscriptionsPage({super.key});
+
+  @override
+  State<SubscriptionsPage> createState() => _SubscriptionsPageState();
+}
+
+class _SubscriptionsPageState extends State<SubscriptionsPage> {
+  bool isLoading = true;
+  String? error;
+
+  List<TableRow> tableData = [];
+
+  @override
+  void initState() {
+    getTableData();
+    super.initState();
+  }
+
+  getTableData() async {
+    try {
+      final insideContext = context;
+      final response =
+          await SubscriptionsApi().getSubscriptionsTableDataRequest();
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+
+        if (insideContext.mounted) {
+          tableData.add(TableRow(children: [
+            Text(insideContext.tr('__COMPONENTS__.SUBSCRIPTIONS.MODULE'),
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            Text(insideContext.tr('__COMPONENTS__.SUBSCRIPTIONS.EXPIRES'),
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            Text(insideContext.tr('__COMPONENTS__.SUBSCRIPTIONS.STATUS'),
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            Text(''),
+            Text('')
+          ]));
+        }
+
+        for (final row in data['data']) {
+          final type = row['type'];
+          final expires = row['expires'];
+          final status = row['status'];
+          final subscriptionID = row['subscription_id'];
+
+          Color? buttonColor;
+
+          if (status == 'active') {
+            buttonColor = Colors.green;
+          } else if (status == 'cancelled') {
+            buttonColor = Colors.red;
+          }
+
+          if (insideContext.mounted) {
+            tableData.add(TableRow(children: [
+              TableCell(
+                verticalAlignment: TableCellVerticalAlignment.middle,
+                child: Text(
+                  insideContext.tr("__COMPONENTS__.SUBSCRIPTIONS.TYPES.$type"),
+                ),
+              ),
+              TableCell(
+                  verticalAlignment: TableCellVerticalAlignment.middle,
+                  child: Text(expires)),
+              ElevatedButton(
+                  onPressed: null,
+                  style: ElevatedButton.styleFrom(
+                      disabledBackgroundColor: buttonColor,
+                      disabledForegroundColor: Colors.white,
+                      padding: EdgeInsets.all(0)),
+                  child: Text(insideContext
+                      .tr("__COMPONENTS__.SUBSCRIPTIONS.STATUSES.$status"))),
+              Text(''),
+              ElevatedButton(
+                  onPressed: status == 'cancelled'
+                      ? null
+                      : () {
+                          SubscriptionRepository()
+                              .cancelSubscription(context, subscriptionID);
+                        },
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red,
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor:
+                          const Color.fromARGB(255, 147, 41, 34),
+                      disabledForegroundColor: Colors.white,
+                      padding: EdgeInsets.all(0)),
+                  child: Text(
+                      insideContext.tr('__COMPONENTS__.SUBSCRIPTIONS.CANCEL'))),
+            ]));
+          }
+        }
+      }
+      setState(() {
+        isLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseLoggedWidget(
+        body: Center(
+            child: isLoading
+                ? const CircularProgressIndicator()
+                : error != null
+                    ? Text(error!)
+                    : subscription()));
+  }
+
+  subscription() {
+    return ListView(
+      children: [subscriptionsTable(), subscriptionsCards()],
+    );
+  }
+
+  subscriptionsTable() {
+    return Card(
+        child: Container(
+            margin: EdgeInsets.all(12),
+            child: Table(
+              children: tableData,
+              columnWidths: {
+                0: FlexColumnWidth(3),
+                1: FlexColumnWidth(4),
+                2: FlexColumnWidth(4),
+                3: FlexColumnWidth(1),
+                4: FlexColumnWidth(3),
+              },
+            )));
+  }
+
+  subscriptionsCards() {
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Image.asset(
+              'assets/img/subscriptions-imgs/finances_subscription.png'),
+          Container(
+              margin: EdgeInsets.only(top: 16, left: 16, right: 16),
+              child: Text(
+                context.tr('__COMPONENTS__.SUBSCRIPTIONS.FINANCES_MODULE'),
+                style: TextStyle(fontWeight: FontWeight.bold),
+              )),
+          Container(
+            margin: EdgeInsets.only(top: 8, left: 16, right: 16, bottom: 8),
+            child: Text(context
+                .tr('__COMPONENTS__.SUBSCRIPTIONS.FINANCE_MODULE_DESCRIPTION')),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                  margin: EdgeInsets.only(bottom: 12),
+                  child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.blue,
+                          foregroundColor: Colors.white),
+                      onPressed: () {
+                        showFinanceSubscriptionDetails();
+                      },
+                      child: Text(context
+                          .tr('__COMPONENTS__.SUBSCRIPTIONS.LEARN_MORE'))))
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  showFinanceSubscriptionDetails() {
+    return showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          content: ListView(
+            children: [
+              Text(context.tr(
+                  '__COMPONENTS__.SUBSCRIPTIONS.FINANCES_MODULE_SUBSCRIPTION')),
+              Divider(),
+              Html(
+                  data: context.tr(
+                      '__COMPONENTS__.SUBSCRIPTIONS.FINANCE_MODULE_DETAILS')),
+            ],
+          ),
+          actions: [
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.all(10)),
+              onPressed: () {
+                SubscriptionRepository()
+                    .startTrialSubscription(context, 'finances');
+                Navigator.of(context).pop();
+              },
+              child: Text(
+                  context.tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIBE')),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.all(10)),
+              onPressed: () {
+                SubscriptionRepository().startSubscription(context, 'finances');
+                Navigator.of(context).pop();
+              },
+              child: Text(context.tr('__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIBE')),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

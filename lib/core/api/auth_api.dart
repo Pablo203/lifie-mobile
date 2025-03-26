@@ -1,0 +1,55 @@
+import 'package:http/http.dart';
+import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/api/base_http_client.dart';
+
+class AuthApi {
+  final BaseHttpClient _client = BaseHttpClient();
+
+  Future<Response> registerRequest(
+      Map<String, String> registerFormData, String timezone) {
+    final url = Uri.parse(URLS.AUTHORIZATION.REGISTER);
+
+    return _client.post(
+      url,
+      body: {
+        'username': registerFormData['username'],
+        'password': registerFormData['password'],
+        'password2': registerFormData['password2'],
+        'email': registerFormData['email'],
+        'lang': 'en',
+        'timezone': timezone
+      },
+    );
+  }
+
+  Future<Response> loginRequest(String username, String password, String? otp) {
+    final url = Uri.parse(URLS.AUTHORIZATION.TOKEN);
+
+    var body = {'username': username, 'password': password};
+
+    if (otp != null) {
+      body['otp'] = otp;
+    }
+
+    return _client.post(
+      url,
+      body: body,
+      requiresAuth: false,
+    );
+  }
+
+  Future<Response> checkUsernameRequest(String username) {
+    final url = Uri.http('127.0.0.1:8000', URLS.AUTHORIZATION.CHECK_USERNAME,
+        {'username': username});
+
+    return _client.get(url);
+  }
+
+  Future<Response> restorePasswordRequest(String email, String timezone) {
+    final url = Uri.parse(URLS.AUTHORIZATION.PASSWORD_RESET);
+
+    final body = {'email': email, 'lang': 'pl', 'timezone': timezone};
+
+    return _client.post(url, body: body);
+  }
+}

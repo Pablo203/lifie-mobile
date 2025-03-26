@@ -1,0 +1,706 @@
+{
+  "__ACTIONS_NAMES__": {
+    "__FINANCES__": {
+      "ACTN_ADD_CATEGORY": "Add category",
+      "ACTN_DELETE_CATEGORY": "Delete category",
+      "ACTN_ADD_INCOME": "Add income",
+      "ACTN_DELETE_INCOME": "Delete income",
+      "ACTN_CHANGE_INCOME_ACCOUNT": "Change incomes account",
+      "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes category",
+      "ACTN_ADD_EXPENSE": "Add expense",
+      "ACTN_CHANGE_EXPENSE_ACCOUNT": "Change expenses account",
+      "ACTN_CHANGE_EXPENSE_CATEGORY": "Change expenses category",
+      "ACTN_DELETE_EXPENSE": "Delete expense",
+      "ACTN_ADD_ACCOUNT": "Add account",
+      "ACTN_DELETE_ACCOUNT": "Delete account",
+      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Change exclude from total balance",
+      "ACTN_ADD_BUDGET": "Add budget",
+      "ACTN_DELETE_BUDGET": "Delete budget",
+      "ACTN_ADD_CREDIT": "Add credit",
+      "ACTN_DELETE_CREDIT": "Delete credit",
+      "ACTN_MARK_CREDIT_AS_PAID": "Mark credit as paid",
+      "ACTN_ADD_RECCURING_EXPENSE": "Add reccuring expense",
+      "ACTN_DELETE_RECCURING_EXPENSE": "Delete reccuring expense",
+      "ACTN_ADD_ACCOUNTS_TRANSFER": "Add accounts transfer"
+    }
+  },
+
+  "__ACTION_TEXT__": {
+    "GENERAL": {
+      "SELECT_AT_LEAST_ONE_RECORD": "Select at least one record",
+      "SELECT_ONE_RECORD": "Select one record",
+      "OPERATION_CANNOT_BE_UNDONE": "This operation can't be undone",
+      "DELETE_RECORD": "Delete record?",
+      "DELETE": "Delete",
+      "CANCEL": "Cancel"
+    },
+    "FINANCES": {
+      "ACCOUNT": {
+        "ACCOUNT_SET_AS_DEFAULT": "Account is selected as default. Change it in module Settings and try again",
+        "ALREADY_EXISTS": "Account with given name already exists",
+        "CHANGE_ACCOUNT": "Change account",
+        "CONNECTED_EXPENSES": "Account have connected expenses. Do you want to delete them as well?",
+        "CONNECTED_INCOMES": "Account have connected incomes. Do you want to delete them as well?",
+        "CONNECTED_EXPENSES_AND_INCOMES": "Account have connected expenses and incomes. Do you want to delete them as well?",
+        "CONNECTED_EXPENSES_WARNING": "Account have connected expenses",
+        "CONNECTED_INCOMES_WARNING": "Account have connected incomes",
+        "CONNECTED_EXPENSES_INCOMES_WARNING": "Account have connected expenses and incomes",
+        "DELETE": "Delete",
+        "DELETE_ACCOUNT_QUESTION": "Delete account?",
+        "ONLY_ONE_ACCOUNT_LEFT": "You have only one account left. You cannot delete them all"
+      },
+      "ACCOUNT_TRANSFER": {
+        "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Field From account cannot be the same as field To account"
+      },
+      "BUDGET": {
+        "DELETE_BUDGET_QUESTION": "Delete budget?",
+        "OVER_BUDGET": "You're over budget in category "
+      },
+      "CATEGORY": {
+        "ALREADY_EXISTS": "Category with given name already exists",
+        "CATEGORY_SET_AS_DEFAULT": "Category is selected as default. Change it in module Settings and try again",
+        "CHANGE_CATEGORY": "Change category",
+        "CONNECTED_EXPENSES": "Category have connected expenses. Do you want to delete them as well?",
+        "CONNECTED_INCOMES": "Category have connected incomes. Do you want to delete them as well?",
+        "CONNECTED_EXPENSES_AND_INCOMES": "Category have connected expenses and incomes. Do you want to delete them as well?",
+        "CONNECTED_EXPENSES_WARNING": "Category have connected expenses",
+        "CONNECTED_INCOMES_WARNING": "Category have connected incomes",
+        "CONNECTED_EXPENSES_INCOMES_WARNING": "Category have connected expenses and incomes",
+        "DELETE": "Delete",
+        "DELETE_CATEGORY_QUESTION": "Delete category?",
+        "ONLY_ONE_CATEGORY_LEFT": "You have only one category left. You cannot delete them all"
+      },
+      "CREDIT": {
+        "CREDIT_MARKED_AS_PAID": "Credit marked as paid",
+        "CREDITS_MARKED_AS_PAID": "Credits marked as paid",
+        "CREDIT_ALREADY_MARKED_AS_PAID": "Credit already marked as paid",
+        "CREDITS_ALREADY_MARKED_AS_PAID": "Credits already marked as paid",
+        "DELETE_CREDIT_QUESTION": "Delete credit?"
+      },
+      "EXPENSE": {
+        "DELETE_EXPENSE_QUESTION": "Delete expense?",
+        "DELETE_EXPENSE_QUESTIONS": "Delete expenses?"
+      },
+      "INCOME": {
+        "DELETE_INCOME_QUESTION": "Delete income?",
+        "DELETE_INCOME_QUESTIONS": "Delete incomes?"
+      },
+      "RECCURING_EXPENSE": {
+        "DELETE_RECCURING_EXPENSE_QUESTION": "Delete reccuring expense?"
+      }
+    },
+    "SUBSCRIPTIONS": {
+      "CANCEL_SUBSCRIPTION": "Cancel subscription?",
+      "CANCEL_SUBSCRIPTION_BTN": "Cancel subscription",
+      "CANCEL_SUBSCRIPTION_MSG": "Do you want to cancel your subscription?"
+    },
+    "USER_PROFILE": {
+      "CANCEL": "Cancel",
+      "DELETE_ACCOUNT": "Delete account?",
+      "DELETE_ACCOUNT_MSG": "Once you delete account all data will be deleted as well and they cannot be restored.\nContinue anyway?",
+      "DELETE_ACCOUNT_BTN": "Delete account",
+      "USERNAME_DONT_MATCH": "Given username and username doesn't match"
+    },
+    "FILL_FIELD": {
+      "ACCOUNT": "Fill field Account",
+      "AMOUNT": "Fill field Amount",
+      "AMOUNT_NOT_ZERO": "Amount cannot be zero",
+      "CATEGORY": "Fill field Category",
+      "COLOR": "Fill field Color",
+      "DATE": "Fill field Date",
+      "DATE_OF_TRANSFER": "Fill field Date of transfer",
+      "DAY_OF_MONTH": "Fill field Day of month",
+      "DESCRIPTION": "Fill field Desription",
+      "FROM_ACCOUNT": "Fill field From account",
+      "NAME": "Fill field Name",
+      "PAYMENTS_LEFT": "Fill field Payments left",
+      "TO_ACCOUNT": "Fill field To account",
+      "USERNAME": "Fill field Username"
+    }
+  },
+
+  "__COMPONENTS__": {
+    "DATAGRID": {
+      "EDIT": "Edit",
+      "DELETE": "Delete",
+      "DETAIL": "Detail",
+      "ENTRIES_PER_PAGE": "Entries per page",
+      "HELP": "To select record click on it once",
+      "NO_DATA_AVAILABLE": "No data available"
+    },
+    "EXPENSES_INCOMES": {
+      "ALL_ACCOUNTS": "All accounts",
+      "BEFORE": "Before",
+      "AFTER": "After",
+      "SELECT_ACCOUNT": "Select account",
+      "BAR_CHART": "Bar chart",
+      "DONUT_CHART": "Donut chart"
+    },
+    "GENERAL_DASHBOARD": {
+      "EXPENSES": "Expenses",
+      "FINANCES": "Finances",
+      "INCOMES": "Incomes",
+      "STATE": "Accounts state"
+    },
+    "LANGUAGE": {
+      "TOOLTIP": "Select language"
+    },
+    "LOGIN": {
+      "CREATE_ACCOUNT": "Create account",
+      "DONT_HAVE_ACCOUNT": "Don't have account?",
+      "ENTER_USERNAME_AND_PASSWORD": "Enter your username and password to login",
+      "FORGOT_PASSWORD": "Forgot your password?",
+      "INVALID_CREDENTIALS": "Invalid credentials",
+      "INVALID_OTP": "Invalid One-time password",
+      "LOGIN": "Log in",
+      "LOG_INTO_ACCOUNT": "Login into your Account",
+      "ONE_TIME_PASSWORD": "One-time password",
+      "PASSWORD": "Password",
+      "PASSWORD_ERROR": "Please enter your password",
+      "RESTORE_PASSWORD": "Restore password",
+      "SHOW_EMAIL_INFO": "Check your email for one time code",
+      "SHOW_TOPT_INFO": "Open your authenticatior app to get code",
+      "USERNAME": "Username",
+      "USERNAME_ERROR": "Please enter your username."
+    },
+    "NAVBAR_USER": {
+      "MY_PROFILE": "My Profile",
+      "SIGN_OUT": "Sign out",
+      "TOOLTIP": "Profile"
+    },
+    "NO_LOGIN_NAVBAR": {
+      "SIGN_IN": "Sign in",
+      "SIGN_UP": "Sign up"
+    },
+    "NOTIFICATIONS": {
+      "NO_NEW_NOTIFICATIONS": "You don't have any new notifications",
+      "NEW_NOTIFICATIONS": " new notifications",
+      "SHOW_ALL_NOTIFICATIONS": "Show all notifications",
+      "TOOLTIP": "Notifications",
+      "YOU_HAVE": "You have "
+    },
+    "NOT_FOUND": {
+      "BACK_TO_HOME": "Back to home",
+      "HEADER": "We know you are looking forward to the new features but we are working as fast as we can"
+    },
+    "PASSWORD_RESET_CONFIRM": {
+      "ENTER_NEW_PASSWORD": "Enter new password which will be used to log in",
+      "LOG_INTO_ACCOUNT": "Log into account",
+      "NEW_PASSWORD": "New password",
+      "PASSWORD": "Password",
+      "PLEASE_ENTER_PASSWORD": "Please enter your password!",
+      "RESET_PASSWORD": "Reset password",
+      "REMINDED_PASSWORD": "Reminded password? "
+    },
+    "PASSWORD_RESET_REQUEST": {
+      "EMAIL": "Your Email",
+      "EMAIL_ERROR": "Please enter a valid email adddress",
+      "EMAIL_SEND": "Send email",
+      "EMAIL_TO_SEND_LINK": "Enter email to which we'll send email with link to reset password",
+      "LOG_INTO_ACCOUNT": "Login into your Account",
+      "REMINDED_PASSWORD": "Reminded password?",
+      "RESET_PASSWORD": "Reset password"
+    },
+    "REGISTER": {
+      "ALREADY_HAVE_AN_ACCOUNT": "Already have an account?",
+      "CREATE_ACCOUNT": "Create account",
+      "CREATE_AN_ACCOUNT": "Create an Account",
+      "EMAIL": "Your Email",
+      "EMAIL_ALREADY_USED": "Email already used",
+      "EMAIL_ERROR": "Please enter a valid email adddress",
+      "EMAIL_WITH_LINK_WAS_SENT": "Email with verification link was sent on your email",
+      "ENTER_PERSONAL_DETAIL": "Enter your personal details to create account",
+      "LOGIN": "Log in",
+      "PASSWORD": "Password",
+      "PASSWORD_CONFIRM": "Confirm Password",
+      "PASSWORD_CONFIRM_ERROR": "Please confirm your password!",
+      "PASSWORD_ERROR": "Please enter your password",
+      "USERNAME": "Username",
+      "USERNAME_ALREADY_EXISTS": "Username already exists",
+      "USERNAME_ERROR": "Please enter your username."
+    },
+    "SCROLL_TABLE": {
+      "STATUSES": {
+        "success": "Success",
+        "warning": "Warning",
+        "danger": "Danger",
+        "info": "Info"
+      }
+    },
+    "STATISTICS": {
+      "ACTIVE_USERS": "Active users",
+      "FINANCE_MODULE": "Finance module",
+      "FINANCE_SUBSCRIPTION_TRIAL": "Finances trial subscriptions this month",
+      "FINANCE_SUBSCRIPTION": "Finances subscriptions this month",
+      "FINANCE_SUBSCRIPTION_TRIAL_LAST_MONTH": "Finances trial subscriptions last month",
+      "FINANCE_SUBSCRIPTION_LAST_MONTH": "Finances subscriptions last month",
+      "NOT_ACTIVE_USERS": "Not active users",
+      "LOGGED_IN_USERS": "Users from last 30 days",
+      "SUBSCRIPTIONS_DATA": "Subscriptions data",
+      "USERS_DATA": "Users data"
+    },
+    "SUBSCRIPTIONS": {
+      "CANCEL": "Cancel",
+      "CANCEL_SUBSCRIPTION": "Cancel subscription",
+      "EXPIRES": "Expires",
+      "FINANCES_MODULE": "Finances module",
+      "FINANCES_MODULE_SUBSCRIPTION": "Finances Module Subscription",
+      "FINANCE_MODULE_DESCRIPTION": "Extend existing functionalities of finance module and unlock completly new things",
+      "FINANCE_MODULE_DETAILS": "Purchasing this subscription will extend following functions <ul><li>Managing categories</li><li>Managing accounts</li></ul> and will unlock new functionalities such as <ul><li>Ability to set up budgets</li><li>Easier managment of credits</li><li>Reminders of upcoming credits payments</li><li>Adding and automated creation of reccuring expenses</li><li>Mass changing account of expenses and incomes</li><li>Mass changing category of expenses and incomes</li><li>Access to Summaries</li></ul> If you're not sure you can always try trial subscription. No credit card information is required",
+      "LEARN_MORE": "Learn more",
+      "MODULE": "Module",
+      "STATUS": "Status",
+      "STATUSES": {
+        "active": "Active",
+        "cancelled": "Cancelled",
+        "not activated": "Not activated"
+      },
+      "SUBSCRIBE": "Subscribe",
+      "SUBSCRIPTIONS": "Subscriptions",
+      "SUBSCRIPTION_ACTIVE": "You already have subscription active",
+      "SUBSCRIPTION_CANCELLED_SUCCESSFULLY": "Subscription cancelled successfully",
+      "SUBSCRIPTION_STILL_ACTIVE": "Your subscription is still active. It's gonna expire ",
+      "TRIAL_SUBSCRIBE": "Trial subscription",
+      "TRIAL_SUBSCRIPTION_ACTIVATED": "Trial subscription is now active",
+      "TRIAL_SUBSCRIPTION_ALREADY_USED": "You already used your trial for this subscription",
+      "TYPES": {
+        "finances": "Finances"
+      }
+    },
+    "SUMMARIES": {
+      "ACCOUNTS_EXPENSES_CHART": "Accounts expenses chart",
+      "ACCOUNTS_INCOMES_CHART": "Accounts incomes chart",
+      "CATEGORIES_EXPENSES_CHART": "Categories expenses chart",
+      "CATEGORIES_INCOMES_CHART": "Categories incomes chart",
+      "3_MONTHS": "3 months",
+      "6_MONTHS": "6 months",
+      "9_MONTHS": "9 months",
+      "12_MONTHS": "12 months"
+    },
+    "WIZARD": {
+      "CANCEL": "Cancel",
+      "SAVE": "Save"
+    },
+    "VERIFY_EMAIL": {
+      "EMAIL_VERIFIED": "Email verified",
+      "EMAIL_HAS_BEEN_VERIFIED": "Email has been verified and account is activated. You can log in now.",
+      "LOG_INTO_ACCOUNT": "Login into your Account"
+    },
+    "USER_PROFILE": {
+      "CHANGE": "Change",
+      "CHANGE_PASSWORD": "Change password",
+      "CHANGE_PHOTO": "Change photo",
+      "CLOSE": "Close",
+      "CURRENT_PASSWORD": "Current password",
+      "DARK_MODE_ENABLED": "Dark mode enabled",
+      "DEFAULT_LANGUAGE": "Default language",
+      "DELETE": "Delete",
+      "DELETE_ACCOUNT": "Delete account",
+      "ENABLE_2FA": "Two factor Authorization enabled",
+      "GENERAL_MODULE": "General",
+      "GENERAL_MODULE_CONFIGURATION": "General module configuration",
+      "NOTIFICATIONS": "Notifications",
+      "NEW_PASSWORD": "New password",
+      "PREFRENCES_UPDATED_SUCCESSFULLY": "Preferences updated successfully",
+      "RE_ENTER_NEW_PASSWORD": "Confirm new password",
+      "QR_CODE": "QR Code",
+      "QR_CODE_DESCRIPTION": "Scan this qr code with app like Authy or Google Authenticator to obtain one time code that will be used in each next logging attempt.",
+      "SAVE": "Save",
+      "SECURITY": "Security",
+      "2FA_METHOD": "2FA Method",
+      "SECURITY_SETTINGS": "Security settings",
+      "SELECTED_LANUGAGE_NO_IN_ALLOWED_SCOPE": "Selected language id is not in allowed scope",
+      "TOPT_METHOD": "Authenticator app (Authy, Google authenticator, etc.)",
+      "USERNAME": "Username"
+    },
+    "USER_MODULE_SETTINGS": {
+      "DEFAULT_ACCOUNT": "Default account",
+      "DEFAULT_CATEGORY": "Default category",
+      "FINANCE_MODULE_CONFIGURATION": "Finance module configuration",
+      "PREFRENCES_UPDATED_SUCCESSFULLY": "Preferences updated successfully",
+      "SAVE": "Save"
+    }
+  },
+
+  "__DATAGRIDS__": {
+    "NAMES": {
+      "ACCOUNTS": "Accounts",
+      "ACCOUNTS_TRANSFERS": "Accounts transfers",
+      "BUDGETS": "Budgets",
+      "BUDGET_HISTORY": "Budget history",
+      "CATEGORIES": "Categories",
+      "CREDITS": "Credits",
+      "CREDIT_PAYMENTS": "Credit payments",
+      "EXPENSES": "Expenses",
+      "INCOMES": "Incomes",
+      "NOTIFICATIONS": "Notifications",
+      "RECCURING_EXPENSES": "Reccuring expenses"
+    },
+    "TITLES": {
+      "ACCOUNT": "Account",
+      "ACCOUNT_STATE": "Account state",
+      "AMOUNT": "Amount",
+      "CATEGORY": "Category",
+      "COLOR": "Color",
+      "DATE": "Date",
+      "DATE_OF_TRANSFER": "Date of transfer",
+      "DAY_OF_MONTH": "Day of month",
+      "DESCRIPTION": "Description",
+      "EXCLUDE_FROM_BALANCE": "Exclude from total balance",
+      "FROM_ACCOUNT": "From account",
+      "IS_ACTIVE": "Active",
+      "MESSAGE": "Message",
+      "NAME": "Name",
+      "PAID_FOR_MONTH": "Paid for month",
+      "PAYMENT_AMOUNT": "Payment amount",
+      "PAYMENTS_LEFT": "Payments left",
+      "PROGRESS": "Progress",
+      "TITLE": "Title",
+      "TO_ACCOUNT": "To account",
+      "TYPE": "Type"
+    }
+  },
+  "__DETAILS__": {
+    "ACCOUNT": {
+      "EXPENSES_MONTH": "Expenses this month for account ",
+      "INCOMES_MONTH": "Incomes this month for account ",
+      "STATE": "Account state"
+    },
+    "BUDGET": {
+      "BUDGET_AMOUNT": "Budget for this month",
+      "EXPENSES_MONTH": "Expenses this month"
+    },
+    "CATEGORY": {
+      "EXPENSES_MONTH": "Expenses this month for category ",
+      "INCOMES_MONTH": "Incomes this month for category "
+    },
+    "CREDIT": {
+      "TOTAL_AMOUNT_PAID": "Total amount paid"
+    }
+  },
+  "__EDITS__": {
+    "GENERAL": {
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "LABELS": {
+      "ACCOUNT": "Account",
+      "AMOUNT": "Amount",
+      "CATEGORY": "Category",
+      "COLOR": "Color",
+      "DATE": "Date",
+      "DATE_OF_TRANSFER": "Date of transfer",
+      "DAY_OF_MONTH": "Day of month",
+      "DESCRIPTION": "Description",
+      "EXCLUDE_FROM_BALANCE": "Exclude from total balance",
+      "FROM_ACCOUNT": "From account",
+      "IS_ACTIVE": "Active",
+      "NAME": "Name",
+      "PAYMENTS_LEFT": "Payments left",
+      "TO_ACCOUNT": "To account"
+    },
+    "TITLE": {
+      "FINANCES": {
+        "ACCOUNTS": "Edit account",
+        "ACCOUNTS_TRANSFERS": "Edit accounts transfer",
+        "BUDGETS": "Edit budget",
+        "CATEGORIES": "Edit category",
+        "CREDITS": "Edit credit",
+        "EXPENSES": "Edit expense",
+        "INCOMES": "Edit income",
+        "RECCURING_EXPENSES": "Edit reccuring expense"
+      }
+    }
+  },
+  "__ERRORS__": {
+    "EDIT": {
+      "AMOUNT_NOT_ZERO": "Amount cannot be zero"
+    },
+    "EXPENSES_INCOMES": {
+      "START_DATE_CANNOT_BE_AFTER_END_DATE": "Start date cannot be after date to"
+    },
+    "REGISTER": {
+      "PASSWORDS_DONT_MATCH": "Passwords doesn't match",
+      "PASSWORD_NOT_MEETING_REQUIREMENTS": "Password must have at least one uppercase letter, one lowercase letter, one number and one special character",
+      "PASSWORD_TOO_LONG": "Password is too long. Maximum length is 128 characters",
+      "PASSWORD_TOO_SHORT": "Password is too short. Minimum length is 8 characters",
+      "WRONG_EMAIL": "Wrong email address",
+      "WRONG_USERNAME": "Wrong username. Username can contain uppercase letters, lowercase letters, numbers and characters _, @, +, ., -"
+    },
+    "SUMMARIES": {
+      "START_DATE_CANNOT_BE_AFTER_END_DATE": "Start date cannot be after date to"
+    }
+  },
+  "__LANGUAGES__": {
+    "EN": "English",
+    "PL": "Polish"
+  },
+  "__LEARN_MORE__": {
+    "TITLES": {
+      "FINANCES": {
+        "ACCOUNTS": "Accounts",
+        "BUDGETS": "Budgets",
+        "CATEGORIES": "Categories",
+        "CREDITS": "Credits",
+        "EXPENSES": "Expenses",
+        "INCOMES": "Incomes",
+        "SUMMARIES": "Summaries"
+      },
+      "GENERAL_DASHBOARD": "General dashboard",
+      "SUBSCRIPTIONS": "Subscriptions",
+      "USER_MODULE_SETTINGS": "Module settings",
+      "USER_PROFILE": "User profile"
+    },
+    "MESSAGES": {
+      "FINANCES": {
+        "ACCOUNTS": "Here you can see what accounts you have<br><br>If you have an active subscription to the finance module you can freely modify their name, the color they will appear on the charts down to setting whether to show expenses and income on the general balances",
+        "BUDGETS": "From here you can set budgets that will make it easier to control spending<br><br>When you go over budget you get a notification so you don't miss anything",
+        "CATEGORIES": "Here you can view what categories you have that will help you manage expenses and income<br><br>If you have an active subscription to the finance module you can modify their name and color on the charts",
+        "CREDITS": "To make it easier to keep an eye on your loan payments, you can add them here to easily access a preview of how many installments you have left to make<br><br>One week before the deadline you will get an email notification reminding you which credits have one week left to pay<br><br>If you mark the credit as paid, you will not get a notification and an expense will automatically be created",
+        "EXPENSES": "Here you can quickly add, delete, modify and review expenses",
+        "INCOMES": "Here you can quickly add, delete, modify and view revenues",
+        "SUMMARIES": "Here's a quick preview of last month's expenses and income broken down by account and category"
+      },
+      "GENERAL_DASHBOARD": "You can easily view key statistics from all modules here",
+      "SUBSCRIPTIONS": "You can check here what active subscriptions you have, when they expire, and cancel if you want to opt out.<br><br>There are also descriptions of all available subscriptions to modules",
+      "USER_MODULE_SETTINGS": "Module settings message<br>test<br><br>test",
+      "USER_PROFILE": "It's the control center for your account, from your profile picture to notifications, general settings for your preferences, changing your password, deleting your account and even security"
+    }
+  },
+  "__MENUS_NAMES__": {
+    "FINANCES_MENU": {
+      "ACCOUNTS": "Accounts",
+      "ACCOUNTS_TRANSFERS": "Accounts transfers",
+      "BUDGETS": "Budget",
+      "CATEGORIES": "Categories",
+      "CREDITS": "Credits",
+      "EXPENSES": "Expenses",
+      "INCOMES": "Incomes",
+      "MAIN_TITLE": "Finances",
+      "RECCURING_EXPENSES": "Reccuring expenses",
+      "SETTINGS": "Settings",
+      "SUMMARIES": "Summaries"
+    },
+    "GENERAL": {
+      "PROFILE": "Profile",
+      "REPORT_BUG": "Report bug",
+      "STATISTICS": "Statistics",
+      "SUBSCRIPTIONS": "Subscriptions"
+    }
+  },
+
+  "__NOTIFICATIONS__": {
+    "MESSAGES": {
+      "ADDED_EXPENSE_FROM_CREDIT": "Record was added to expenses based on credit",
+      "CREDIT_HAVE_BEEN_PAID_OFF": "Credit have been paid off",
+      "RECCURING_EXPENSE_CREATED": "Record was added to expenses based on reccuring expense",
+      "SUBSCRIPTION_ACTIVATED": "Congratulations, your subscription is now acitve!"
+    },
+    "TITLE": {
+      "CREDIT_PAID_OFF": "Credit have been paid off",
+      "EXPENSE_CREATED_FROM_CREDIT": "Expense created from credit",
+      "RECCURING_EXPENSE_CREATED": "Expense created from reccuring expense",
+      "SUBSCRIPTION_BOUGHT": "Subscription bought",
+      "SUBSCRIPTION_TRIAL_STARTED": "Subscription trial started"
+    }
+  },
+
+  "__RESPONSES__": {
+    "ERRORS": {
+      "AUTHORIZATION": {
+        "EMAIL_ALREADY_USED": "Email is already used",
+        "GIVEN_PASSWORD_INCORRECT": "Given password is incorrect",
+        "INVALID_OR_EXPIRED_TOKEN": "Invalid or expired token",
+        "INVALID_VERIFICATION_LINK": "Invalid verification link",
+        "NEW_PASSWORD_DOESNT_MATCH": "New password repeat does not match",
+        "NOT_ADMIN": "User is not admin",
+        "PASSWORD_DOES_NOT_MEET_REQUIREMENTS": "Password does not meet requirements",
+        "PASSWORD_TOO_LONG": "Password is too long",
+        "PASSWORD_TOO_SHORT": "Password is too short",
+        "PASSWORDS_DOESNT_MATCH": "Passwords doesn't match",
+        "USERNAME_DOES_NOT_MEET_REQUIREMENTS": "Username does not meet requirements",
+        "USER_DOESNT_EXISTS": "User does not exists",
+        "USER_WITH_MAIL_DOESNT_EXISTS": "User with this email does not exist",
+        "WRONG_EMAIL": "Wrong email address"
+      },
+      "NOT_FOUND": {
+        "ACCOUNT": "Account not found",
+        "ACCOUNT_TRANSFER": "Account transfer not found",
+        "BUDGET": "Budget not found",
+        "CATEGORY": "Category not found",
+        "CREDIT": "Credit not found",
+        "DATA": "Data not found",
+        "EXPENSE": "Expense not found",
+        "INCOME": "Income not found",
+        "RECCURING_EXPENSE": "Reccuring expense not found",
+        "USER": "User not found",
+        "USER_2FA": "User 2FA not found"
+      },
+      "REQUIRED": {
+        "ACCOUNT_ID": "account_id is required",
+        "ACC_CAT_AMOUNT_NAME_PAY_LEFT": "Account, category, amount, name and payments left are required",
+        "ACC_CAT_AMOUNT_NAME_DAY_OF_MONTH": "Account, category, amount, name and day of month are required",
+        "ACC_ID_NAME": "account_id and name are required",
+        "ACC_TRANSFER_ID_DATE_OF_TRANSFER_AMOUNT_FROM_ACC_TO_ACC": "account_transfer_id, date of transfer, amoun, from account and to account are required",
+        "ACCOUNT_TRANSFER_ID": "account_transfer_id is required",
+        "AMOUNT_CATEGORY_ID": "Amount and category_id are required",
+        "AMOUNT_DATE_CAT_ID_DESC_ACC_ID": "Amount, date, category_id, description and account_id are required",
+        "BUDGET_ID": "budget_id is required",
+        "CATEGORY_ID": "category_id is required",
+        "CAT_ID_COLOR_ID_NAME": "category_id, color_id and name are required",
+        "CREDIT_ID": "credit_id is required",
+        "EMAIL": "Email is required",
+        "EXPENSE_ID": "expense_id is required",
+        "INCOME_ID": "income_id is required",
+        "PASSWORD": "Password is required",
+        "SUBSCRIPTION_ID": "Subscription ID is required",
+        "USERNAME": "Username is required",
+        "USER_ID": "user_id is required",
+        "USER_ID_ACC_CAT_AMOUNT_NAME_DAY_OF_MONTH": "user_id, account, category, amount, name and day of month are required",
+        "USER_ID_ACC_CAT_AMOUNT_NAME_PAY_LEFT": "user_id, account, category, amount, name and payments left are required",
+        "USER_ID_CAT_AMOUNT": "user_id, category and amount are required",
+        "USER_ID_CAT_AMOUNT_DESC_ACC_DATE": "user_id, category, amount, description, account and date are required",
+        "USER_ID_DATE_OF_TRANSFER_AMOUNT_FROM_ACC_TO_ACC": "user_id, date of transfer, amount, from account and to account are required",
+        "USER_ID_MESS_TITLE_TYPE": "user_id, message, title and type are required",
+        "USER_ID_NAME": "user_id and name are required",
+        "USER_ID_SUBSCRIPTION": "user_id and subscription type name are required"
+      },
+      "INVALID_JSON": "Invalid JSON",
+      "INVALID_PAYLOAD": "Invalid payload",
+      "INVALID_SIGNATURE": "Invalid signature",
+      "TRIAL_USED": "Trial is already used",
+      "SOMETHING_WENT_WRONG": "Something went wrong"
+    },
+    "FETCHED": {
+      "ACCOUNT": "Account fetched",
+      "ACCOUNTS": "Accounts fetched",
+      "ACCOUNTS_EXPENSES_SUMMARY": "Accounts expenses summary fetched",
+      "ACCOUNTS_INCOMES_SUMMARY": "Accounts incomes summary fetched",
+      "ACCOUNT_TRANSFER": "Accounts transfer fetched",
+      "ACCOUNTS_TRANSFERS": "Accounts transfers fetched",
+      "BUDGET": "Budget fetched",
+      "BUDGETS": "Budgets fetched",
+      "CATEGORY": "Category fetched",
+      "CATEGORIES": "Categories fetched",
+      "CATEGORIES_EXPENSES_SUMMARY": "Categories expenses summary fetched",
+      "CATEGORIES_INCOMES_SUMMARY": "Categories incomes summary fetched",
+      "CREDIT": "Credit fetched",
+      "CREDITS": "Credits fetched",
+      "COLORS": "Colors fetched",
+      "DATA": "Data fetched",
+      "EXPENSE": "Expense fetched",
+      "EXPENSES": "Expenses fetched",
+      "INCOME": "Income fetched",
+      "INCOMES": "Incomes fetched",
+      "IS_ADMIN": "Checked if user is admin",
+      "NOTIFICATIONS": "Notifications fetched",
+      "RECCURING_EXPENSE": "Reccuring expenses fetched",
+      "STATISTICS": "Statistics fetched",
+      "USER_2FA": "User 2FA fetched",
+      "USER_PREFERENCES": "User preferences fetched",
+      "USER_SUBSCRIPTIONS": "User subscriptions fetched",
+      "USER_TRIAL_SUBSCRIPTION": "User trial subscription fetched"
+    },
+    "SUCCESS": {
+      "AUTHORIZATION": {
+        "EMAIL_VERIFIED": "Your email has been verified. You can now log in",
+        "PASSWORD_CHANGED_SUCCESSFULLY": "Password changed successfully",
+        "PASSWORD_RESET_EMAIL_SENT": "Password reset email sent",
+        "PASSWORD_RESETED_SUCCESSFULLY": "Password has been reset successfully",
+        "TOKEN_VALID": "Token valid"
+      },
+      "CREATED": {
+        "GENERAL": "Created successfully",
+        "ACCOUNT": "Account created successfully",
+        "ACCOUNT_TRANSFER": "Account transfer created successfully",
+        "BUDGET": "Budget created successfully",
+        "CATEGORY": "Category created successfully",
+        "COLOR": "Color created successfully",
+        "CREDIT": "Credit created successfully",
+        "EXPENSE": "Expense created successfully",
+        "INCOME": "Income created successfully",
+        "NOTIFICATION": "Notification created successfully",
+        "RECCURING_EXPENSE": "Reccuring expense created successfully",
+        "TRIAL_SUBSCRIPTION": "Trial subscription created",
+        "USER_PREFERENCES": "User preferences created successfully"
+      },
+      "DELETED": {
+        "GENERAL": "Deleted successfully",
+        "ACCOUNT": "Account deleted successfully",
+        "ACCOUNT_TRANSFER": "Accounts transfer deleted successfully",
+        "BUDGET": "Budget deleted successfully",
+        "CATEGORY": "Category deleted successfully",
+        "COLOR": "Color deleted successfully",
+        "CREDIT": "Credit deleted successfully",
+        "EXPENSE": "Expense deleted successfully",
+        "INCOME": "Income deleted successfully",
+        "RECCURING_EXPENSE": "Reccuring expense deleted successfully",
+        "SUBSCRIPTION": "Subscription canceled successfully",
+        "USER": "User deleted",
+        "USER_PREFERENCES": "User preferences deleted successfully"
+      },
+      "UPDATED": {
+        "GENERAL": "Updated successfully",
+        "ACCOUNT": "Account updated successfully",
+        "ACCOUNT_TRANSFER": "Accounts transfer updated successfully",
+        "BUDGET": "Budget updated successfully",
+        "CATEGORY": "Category updated successfully",
+        "COLOR": "Color updated successfully",
+        "CREDIT": "Credit updated successfully",
+        "EXPENSE": "Expense updated successfully",
+        "EXPENSES_ACCOUNT": "Expenses account changed successfully",
+        "EXPENSES_CATEGORY": "Expenses category updated successfully",
+        "INCOME": "Income updated successfully",
+        "INCOMES_ACCOUNT": "Incomes account changed successfully",
+        "INCOMES_CATEGORY": "Incomes category updated successfully",
+        "NOTIFICATIONS": "Notifications marked as read",
+        "RECCURING_EXPENSE": "Reccuring expenses updated successfully",
+        "USER_PREFERENCES": "User preferences updated successfully",
+        "USER_PROFILE_PIC": "User profile picture updated successfully",
+        "USER_2FA": "User 2FA updated successfully"
+      }
+    }
+  },
+
+  "__SCROLL_TABLES__": {
+    "NAMES": {
+      "NOTIFICATIONS": "Notifications"
+    },
+    "TITLES": {
+      "DATE": "Date",
+      "MESSAGE": "Message",
+      "TITLE": "Title",
+      "TYPE": "Type"
+    }
+  },
+
+  "__WIZARDS__": {
+    "TITLES": {
+      "ADD_FINANCES_ACCOUNT": "Add account",
+      "ADD_FINANCES_ACCOUNT_TRANSFER": "Add account transfers",
+      "ADD_FINANCES_BUDGET": "Add budget",
+      "ADD_FINANCES_CATEGORY": "Add category",
+      "ADD_FINANCES_CREDIT": "Add credit",
+      "ADD_FINANCES_EXPENSE": "Add expense",
+      "ADD_FINANCES_INCOME": "Add income",
+      "ADD_FINANCES_RECCURING_EXPENSE": "Add reccuring expense",
+      "SELECT_NEW_CATEGORY": "Select new category",
+      "SELECT_NEW_ACCOUNT": "Select new account"
+    },
+    "LABELS": {
+      "ACCOUNT": "Account",
+      "AMOUNT": "Amount",
+      "CATEGORY": "Category",
+      "COLOR": "Color",
+      "DATE": "Date",
+      "DATE_OF_TRANSFER": "Date of transfer",
+      "DAY_OF_MONTH": "Day of month",
+      "DESCRIPTION": "Description",
+      "EXCLUDE_FROM_BALANCE": "Exclude from total balance",
+      "FROM_ACCOUNT": "From account",
+      "NAME": "Name",
+      "PAYMENTS_LEFT": "Payments left",
+      "TO_ACCOUNT": "To account"
+    }
+  }
+}

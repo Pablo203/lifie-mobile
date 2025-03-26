@@ -1,0 +1,54 @@
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/features/finances/pages/accounts_page.dart';
+import 'package:lifie_mobile/features/finances/pages/accounts_transfers_page.dart';
+import 'package:lifie_mobile/features/finances/pages/budget_page.dart';
+import 'package:lifie_mobile/features/finances/pages/categories_page.dart';
+import 'package:lifie_mobile/features/finances/pages/credits_page.dart';
+import 'package:lifie_mobile/features/finances/pages/expenses_page.dart';
+import 'package:lifie_mobile/features/finances/pages/finances_settings_page.dart';
+import 'package:lifie_mobile/features/finances/pages/incomes_page.dart';
+import 'package:lifie_mobile/features/finances/pages/reccuring_expenses_page.dart';
+import 'package:lifie_mobile/features/finances/pages/summaries_page.dart';
+
+final financesRoutes = [
+  GoRoute(
+    path: '/finances/summmaries',
+    builder: (context, state) => SummariesPage(),
+  ),
+  GoRoute(
+    path: '/finances/expenses',
+    builder: (context, state) => ExpensesPage(),
+  ),
+  GoRoute(
+    path: 'finances/incomes',
+    builder: (context, state) => IncomesPage(),
+  ),
+  GoRoute(
+    path: '/finances/categories',
+    builder: (context, state) => CategoriesPage(),
+  ),
+  GoRoute(
+    path: '/finances/accounts',
+    builder: (context, state) => AccountsPage(),
+  ),
+  GoRoute(
+    path: '/finances/accounts-transfers',
+    builder: (context, state) => AccountsTransfersPage(),
+  ),
+  GoRoute(
+    path: '/finances/budgets',
+    builder: (context, state) => BudgetPage(),
+  ),
+  GoRoute(
+    path: '/finances/reccuring-expenses',
+    builder: (context, state) => ReccuringExpensesPage(),
+  ),
+  GoRoute(
+    path: '/finances/credits',
+    builder: (context, state) => CreditsPage(),
+  ),
+  GoRoute(
+    path: '/finances/settings',
+    builder: (context, state) => FinancesSettingsPage(),
+  ),
+];
