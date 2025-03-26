@@ -17,7 +17,7 @@ class AuthRepository extends ChangeNotifier {
   Future<void> login(BuildContext context, String username, String password,
       String? otp) async {
     try {
-      final response = await _authApi.tokenRequest(username, password, otp);
+      final response = await _authApi.loginRequest(username, password, otp);
 
       if (response.statusCode == 401) {
         var data = json.decode(response.body);

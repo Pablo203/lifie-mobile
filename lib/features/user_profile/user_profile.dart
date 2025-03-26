@@ -107,7 +107,7 @@ class _UserProfilePageState extends State<UserProfilePage>
   }
 
   tabs() {
-    return Container(
+    return SizedBox(
       height: MediaQuery.of(context).size.height * 0.6,
       child: TabBarView(
         controller: _tabController,

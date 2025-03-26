@@ -1,110 +1,52 @@
-import 'dart:convert';
 import 'package:url_launcher/url_launcher.dart';
-
-import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:lifie_mobile/core/utils/jwt.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/api/base_http_client.dart';
 
 class SubscriptionsApi {
+  final BaseHttpClient _client = BaseHttpClient();
+
   Future<Response> getSubscriptionsTableDataRequest() async {
     final url = Uri.parse(URLS.SUBSCRIPTIONS.BASIC);
-    final jwt = await getJWT();
-
-    return http.get(
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $jwt'
-      },
-    );
+    return _client.get(url);
   }
 
   Future<Response> getSubscriptionsRequest() async {
     final url = Uri.parse(URLS.SUBSCRIPTIONS.USER_SUBSCRIPTIONS);
-    final jwt = await getJWT();
-
-    return http.get(
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $jwt'
-      },
-    );
+    return _client.get(url);
   }
 
   Future<Response> cancelSubscriptionRequest(String subscriptionID) async {
     final url = Uri.parse(URLS.SUBSCRIPTIONS.CANCEL_SUBSCRIPTION);
-    final jwt = await getJWT();
-    final body = jsonEncode({'subscription_id': subscriptionID});
-    print(body);
-
-    return http.post(url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $jwt'
-        },
-        body: body);
+    final body = {'subscription_id': subscriptionID};
+    return _client.post(url, body: body);
   }
 
   Future<Response> getNonExpiredSubscriptionForUserByTypeRequest(
       String subscriptionType) async {
     final url =
         Uri.parse(URLS.SUBSCRIPTIONS.USER_SUBSCRIPTION + subscriptionType);
-
-    final jwt = await getJWT();
-
-    return http.get(
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $jwt'
-      },
-    );
+    return _client.get(url);
   }
 
   Future<Response> getUsedTrialSubscriptionForUserByTypeRequest(
       String subscriptionType) async {
     final url = Uri.parse(
         URLS.SUBSCRIPTIONS.USER_SUBSCRIPTION_TRIAL + subscriptionType);
-
-    final jwt = await getJWT();
-
-    return http.get(
-      url,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $jwt'
-      },
-    );
+    return _client.get(url);
   }
 
   Future<Response> startTrialSubscriptionForUserByTypeRequest(
       String subscriptionType) async {
     final url = Uri.parse(URLS.SUBSCRIPTIONS.BASIC);
-    final jwt = await getJWT();
-    final body = jsonEncode({'subscription_type': subscriptionType});
-
-    return http.post(url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $jwt'
-        },
-        body: body);
+    final body = {'subscription_type': subscriptionType};
+    return _client.post(url, body: body);
   }
 
   Future<Response> createCheckoutSessionRequest(String subscriptionType) async {
     final url = Uri.parse(URLS.SUBSCRIPTIONS.CHECKOUT_SESSION);
-    final jwt = await getJWT();
-    final body = jsonEncode(
-        {'subscription_type': subscriptionType, 'platform': 'mobile'});
-
-    return http.post(url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $jwt'
-        },
-        body: body);
+    final body = {'subscription_type': subscriptionType, 'platform': 'mobile'};
+    return _client.post(url, body: body);
   }
 
   Future<void> redirectToCheckout(String url) async {
@@ -117,14 +59,10 @@ class SubscriptionsApi {
 
   Future<Response> cancelAllUserSubscriptionsRequest() async {
     final url = Uri.parse(URLS.SUBSCRIPTIONS.CANCEL_ALL_USER_SUBSCRIPTIONS);
-    final jwt = await getJWT();
-    final body = jsonEncode({});
+    return _client.post(url, body: {});
+  }
 
-    return http.post(url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $jwt'
-        },
-        body: body);
+  void dispose() {
+    _client.dispose();
   }
 }

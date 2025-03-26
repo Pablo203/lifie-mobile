@@ -11,6 +11,11 @@ class Finances {
 class Accounts {
   const Accounts();
 
+  final String BASIC = '$baseApiUrl/finances/accounts/';
+  final String BY_ID = '$baseApiUrl/finances/accounts/by-id/';
+  final String BY_NAME = '$baseApiUrl/finances/accounts/by-name/';
+  final String EXCLUDE_FROM_BALANCE =
+      '$baseApiUrl/finances/accounts/exclude-from-balance/';
   final String GET_TOTAL_STATE =
       '$baseApiUrl/finances/accounts/get_total_state';
 }
