@@ -3,33 +3,43 @@ import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 class Finances {
   const Finances();
 
-  final Accounts ACCOUNTS = const Accounts();
-  final Expenses EXPENSES = const Expenses();
-  final Incomes INCOMES = const Incomes();
+  final Accounts accounts = const Accounts();
+  final Categories categories = const Categories();
+  final Expenses expenses = const Expenses();
+  final Incomes incomes = const Incomes();
 }
 
 class Accounts {
   const Accounts();
 
-  final String BASIC = '$baseApiUrl/finances/accounts/';
-  final String BY_ID = '$baseApiUrl/finances/accounts/by-id/';
-  final String BY_NAME = '$baseApiUrl/finances/accounts/by-name/';
-  final String EXCLUDE_FROM_BALANCE =
+  final String basic = '$baseApiUrl/finances/accounts/';
+  final String byID = '$baseApiUrl/finances/accounts/by-id/';
+  final String byName = '$baseApiUrl/finances/accounts/by-name/';
+  final String excludeFromBalance =
       '$baseApiUrl/finances/accounts/exclude-from-balance/';
-  final String GET_TOTAL_STATE =
-      '$baseApiUrl/finances/accounts/get_total_state';
+  final String getTotalState = '$baseApiUrl/finances/accounts/get_total_state';
+}
+
+class Categories {
+  const Categories();
+
+  final String basic = '$baseApiUrl/finances/categories/';
+  final String byID = '$baseApiUrl/finances/categories/by-id/';
+  final String byName = '$baseApiUrl/finances/categories/by-name/';
+  final String expenses = '$baseApiUrl/finances/categories/expenses/';
+  final String incomes = '$baseApiUrl/finances/categories/incomes/';
 }
 
 class Expenses {
   const Expenses();
 
-  final String GET_TOTAL_FROM_MONTH =
+  final String getTotalFromMonth =
       '$baseApiUrl/finances/expenses/get-total-from-month';
 }
 
 class Incomes {
   const Incomes();
 
-  final String GET_TOTAL_FROM_MONTH =
+  final String getTotalFromMonth =
       '$baseApiUrl/finances/incomes/get-total-from-month';
 }

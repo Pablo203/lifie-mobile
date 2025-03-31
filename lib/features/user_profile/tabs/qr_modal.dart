@@ -2,19 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:lifie_mobile/core/utils/logger.dart';
 
 class TwoFactorSetupModal extends StatefulWidget {
   final String totpSecret;
 
-  TwoFactorSetupModal({
+  const TwoFactorSetupModal({
+    super.key,
     required this.totpSecret,
   });
 
   @override
-  _TwoFactorSetupModalState createState() => _TwoFactorSetupModalState();
+  TwoFactorSetupModalState createState() => TwoFactorSetupModalState();
 }
 
-class _TwoFactorSetupModalState extends State<TwoFactorSetupModal> {
+class TwoFactorSetupModalState extends State<TwoFactorSetupModal> {
+  final _logger = AppLogger();
   bool hasAuthenticatorApp = false;
 
   String get totpString => widget.totpSecret;
@@ -30,11 +33,13 @@ class _TwoFactorSetupModalState extends State<TwoFactorSetupModal> {
   Future<void> _checkForAuthenticatorApps() async {
     try {
       final bool result = await platform.invokeMethod('checkAuthApp');
-      setState(() {
-        hasAuthenticatorApp = result;
-      });
-    } catch (e) {
-      print('Failed to detect apps: $e');
+      if (mounted) {
+        setState(() {
+          hasAuthenticatorApp = result;
+        });
+      }
+    } catch (e, stackTrace) {
+      _logger.error('Failed to detect authenticator apps', e, stackTrace);
     }
   }
 
@@ -48,7 +53,7 @@ class _TwoFactorSetupModalState extends State<TwoFactorSetupModal> {
           Center(
             child: Column(
               children: [
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Container(
                   width: 40,
                   height: 5,
@@ -57,37 +62,51 @@ class _TwoFactorSetupModalState extends State<TwoFactorSetupModal> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-                SizedBox(height: 20),
-                Text(
+                const SizedBox(height: 20),
+                const Text(
                   'Scan with Authenticator app',
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 QrImageView(
                   backgroundColor: Colors.white,
                   data: totpString,
                   version: QrVersions.auto,
                   size: 180.0,
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 if (hasAuthenticatorApp)
                   ElevatedButton.icon(
-                    icon: Icon(Icons.link),
-                    label: Text('Add to Authenticator'),
+                    icon: const Icon(Icons.link),
+                    label: const Text('Add to Authenticator'),
                     onPressed: () async {
-                      if (await canLaunch(totpString)) {
-                        await launch(totpString);
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Could not open link')),
-                        );
+                      try {
+                        if (await canLaunchUrl(Uri.parse(totpString))) {
+                          await launchUrl(Uri.parse(totpString));
+                        } else {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content: Text('Could not open link')),
+                            );
+                          }
+                        }
+                      } catch (e, stackTrace) {
+                        _logger.error('Failed to launch authenticator app', e,
+                            stackTrace);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text('Could not open link')),
+                          );
+                        }
                       }
                     },
                   ),
-                SizedBox(height: 20),
-                Text('Or enter the code manually:'),
-                SizedBox(height: 10),
+                const SizedBox(height: 20),
+                const Text('Or enter the code manually:'),
+                const SizedBox(height: 10),
                 Container(
-                  padding: EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: Theme.of(context).scaffoldBackgroundColor,
                     borderRadius: BorderRadius.circular(8),
@@ -97,28 +116,30 @@ class _TwoFactorSetupModalState extends State<TwoFactorSetupModal> {
                       Expanded(
                         child: Text(
                           totpString,
-                          style: TextStyle(letterSpacing: 1.5),
+                          style: const TextStyle(letterSpacing: 1.5),
                         ),
                       ),
                       IconButton(
-                        icon: Icon(Icons.copy),
+                        icon: const Icon(Icons.copy),
                         onPressed: () {
                           Clipboard.setData(ClipboardData(text: totpString));
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Copied!')),
-                          );
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Copied!')),
+                            );
+                          }
                         },
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 Text(
                   'In your Authenticator app, tap "+" and select "Enter key manually"',
                   style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
               ],
             ),
           ),
@@ -132,7 +153,7 @@ void showTwoFactorModal(BuildContext context, String totpSecret) {
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
-    shape: RoundedRectangleBorder(
+    shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (_) => TwoFactorSetupModal(

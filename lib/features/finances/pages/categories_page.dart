@@ -1,5 +1,10 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
+import 'package:lifie_mobile/core/utils/logger.dart';
 
 class CategoriesPage extends StatefulWidget {
   const CategoriesPage({super.key});
@@ -9,13 +14,28 @@ class CategoriesPage extends StatefulWidget {
 }
 
 class _CategoriesPageState extends State<CategoriesPage> {
+  final _logger = AppLogger();
+
   bool isLoading = true;
   String? error;
+  List<dynamic> categories = [];
 
   @override
   void initState() {
     super.initState();
+    getCategories();
     isLoading = false;
+  }
+
+  Future<void> getCategories() async {
+    final response = await FinancesCategoryRepository().getCategories();
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      setState(() {
+        categories = data['data'];
+      });
+    }
   }
 
   @override
@@ -30,8 +50,145 @@ class _CategoriesPageState extends State<CategoriesPage> {
   }
 
   financesCategories() {
-    return ListView(
-      children: [],
+    return Stack(
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: 88),
+          child: ListView(
+            children: [...categories.map((account) => categoryCard(account))],
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.only(top: 12, left: 12),
+          margin: EdgeInsets.only(top: 45),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.CATEGORIES'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Card(
+            child: Container(
+          padding: EdgeInsets.all(8),
+          child: Row(
+            spacing: 2,
+            children: [
+              ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () {},
+                  child: Text(context
+                      .tr('__ACTIONS_NAMES__.__FINANCES__.ACTN_ADD_CATEGORY'))),
+            ],
+          ),
+        ))
+      ],
+    );
+  }
+
+  Widget categoryCard(category) {
+    final String color = category['color'];
+    final List<String> rgb = color.substring(4, color.length - 1).split(', ');
+
+    final enableDelete = true;
+    final enableDetails = true;
+
+    return Card(
+      margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
+      child: InkWell(
+        onTap: () {
+          // Handle tap here
+          _logger.info('Category tapped: ${category['name']}');
+        },
+        child: Container(
+          padding: EdgeInsets.all(8),
+          child: Row(
+            children: [
+              Container(
+                width: 4,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Color.fromARGB(255, int.parse(rgb[0]),
+                      int.parse(rgb[1]), int.parse(rgb[2])),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      utf8.decode(category['name'].toString().codeUnits),
+                      style: const TextStyle(fontSize: 16),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    )
+                  ],
+                ),
+              ),
+              if (enableDelete || enableDetails)
+                PopupMenuButton<String>(
+                  icon: const Icon(Icons.more_vert),
+                  onSelected: (value) {
+                    switch (value) {
+                      case 'details':
+                        // Handle details action
+                        _logger
+                            .info('Details for account: ${category['name']}');
+                        break;
+                      case 'delete':
+                        // Handle delete action
+                        _logger.info('Delete account: ${category['name']}');
+                        break;
+                    }
+                  },
+                  itemBuilder: (BuildContext context) {
+                    List<PopupMenuItem<String>> items = [];
+
+                    if (enableDetails) {
+                      items.add(
+                        PopupMenuItem<String>(
+                          value: 'details',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.info_outline),
+                              const SizedBox(width: 8),
+                              Text(
+                                  context.tr('__COMPONENTS__.DATAGRID.DETAIL')),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
+                    if (enableDelete) {
+                      items.add(
+                        PopupMenuItem<String>(
+                          value: 'delete',
+                          child: Row(
+                            children: [
+                              const Icon(Icons.delete_outline,
+                                  color: Colors.red),
+                              const SizedBox(width: 8),
+                              Text(
+                                context.tr('__COMPONENTS__.DATAGRID.DELETE'),
+                                style: const TextStyle(color: Colors.red),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
+                    return items;
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

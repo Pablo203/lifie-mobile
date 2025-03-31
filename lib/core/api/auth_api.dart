@@ -7,7 +7,7 @@ class AuthApi {
 
   Future<Response> registerRequest(
       Map<String, String> registerFormData, String timezone) {
-    final url = Uri.parse(URLS.AUTHORIZATION.REGISTER);
+    final url = Uri.parse(URLS.authorization.register);
 
     return _client.post(
       url,
@@ -23,7 +23,7 @@ class AuthApi {
   }
 
   Future<Response> loginRequest(String username, String password, String? otp) {
-    final url = Uri.parse(URLS.AUTHORIZATION.TOKEN);
+    final url = Uri.parse(URLS.authorization.token);
 
     var body = {'username': username, 'password': password};
 
@@ -39,14 +39,14 @@ class AuthApi {
   }
 
   Future<Response> checkUsernameRequest(String username) {
-    final url = Uri.http('127.0.0.1:8000', URLS.AUTHORIZATION.CHECK_USERNAME,
+    final url = Uri.http('127.0.0.1:8000', URLS.authorization.checkUsername,
         {'username': username});
 
     return _client.get(url);
   }
 
   Future<Response> restorePasswordRequest(String email, String timezone) {
-    final url = Uri.parse(URLS.AUTHORIZATION.PASSWORD_RESET);
+    final url = Uri.parse(URLS.authorization.passwordReset);
 
     final body = {'email': email, 'lang': 'pl', 'timezone': timezone};
 

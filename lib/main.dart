@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/router/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
+import 'package:lifie_mobile/core/utils/logger.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +28,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   late final AppLinks _appLinks;
+  final _logger = AppLogger();
 
   @override
   void initState() {
@@ -38,25 +40,25 @@ class _MyAppState extends State<MyApp> {
     _appLinks = AppLinks();
 
     _appLinks.uriLinkStream.listen((Uri uri) {
-      print('Received deep link: $uri');
+      _logger.info('Received deep link: $uri');
 
       if (uri.toString().contains('success')) {
         // Payment successful logic
-        print('Payment success!');
+        _logger.info('Payment success!');
       } else if (uri.toString().contains('cancel')) {
         // Payment cancelled logic
-        print('Payment cancelled.');
+        _logger.info('Payment cancelled.');
       }
     });
 
     // Optional: handle app launch with initial link
     final initialUri = await _appLinks.getInitialLink();
     if (initialUri != null) {
-      print('Initial deep link: $initialUri');
+      _logger.info('Initial deep link: $initialUri');
       if (initialUri.toString().contains('success')) {
-        print('Initial link: Payment success!');
+        _logger.info('Initial link: Payment success!');
       } else if (initialUri.toString().contains('cancel')) {
-        print('Initial link: Payment cancelled.');
+        _logger.info('Initial link: Payment cancelled.');
       }
     }
   }

@@ -492,6 +492,7 @@
   "__NOTIFICATIONS__": {
     "MESSAGES": {
       "ADDED_EXPENSE_FROM_CREDIT": "Do wydatków został dodany wpis na podstawie kredytu",
+      "BUDGET_WAS_CROSSED": "Maksymalny budżet został przekroczony dla kategorii ",
       "CREDIT_HAVE_BEEN_PAID_OFF": "Kredyt został spłacony",
       "RECCURING_EXPENSE_CREATED": "Do wydatków został dodany wpis na podstawie powtarzalnego wydatku",
       "SUBSCRIPTION_ACTIVATED": "Gratulacje, Twoja subskrypcja jest teraz aktywna!"
@@ -521,7 +522,7 @@
         "USERNAME_DOES_NOT_MEET_REQUIREMENTS": "Nazwa użytkownika nie spełnia wymagań",
         "USER_DOESNT_EXISTS": "Użytkownik nie istnieje",
         "USER_WITH_MAIL_DOESNT_EXISTS": "Użytkownik z podanym emailem nie istnieje",
-        "WRONG_EMAIL":"Nieprawidłowy adres email"
+        "WRONG_EMAIL": "Nieprawidłowy adres email"
       },
       "NOT_FOUND": {
         "ACCOUNT": "Nie znaleziono konta",

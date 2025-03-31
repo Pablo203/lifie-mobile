@@ -6,14 +6,14 @@ class UserProfileApi {
   final BaseHttpClient _client = BaseHttpClient();
 
   Future<Response> getUserPreferencesRequest() async {
-    final url = Uri.parse(URLS.USER_PROFILE.USER_PREFRENCES.BASIC);
+    final url = Uri.parse(URLS.userProfile.userPrefrences.basic);
 
     return _client.get(url);
   }
 
   Future<Response> updateUserPrefrencesRequest(
       String language, bool darkModeEnabled) async {
-    final url = Uri.parse(URLS.USER_PROFILE.USER_PREFRENCES.BASIC);
+    final url = Uri.parse(URLS.userProfile.userPrefrences.basic);
 
     return _client.put(url,
         body: {'language': language, 'darkThemeEnabled': darkModeEnabled});
@@ -21,7 +21,7 @@ class UserProfileApi {
 
   Future<Response> changePasswordRequest(String currentPassword,
       String newPassword, String newPasswordRepeat) async {
-    final url = Uri.parse(URLS.AUTHORIZATION.CHANGE_PASSWORD);
+    final url = Uri.parse(URLS.authorization.changePassword);
 
     final body = {
       'currentPassword': currentPassword,
@@ -33,40 +33,40 @@ class UserProfileApi {
   }
 
   Future<Response> deleteUserRequest(String username) async {
-    final url = Uri.parse(URLS.AUTHORIZATION.DELETE_ACCOUNT);
+    final url = Uri.parse(URLS.authorization.deleteAccount);
     final body = {'username': username};
 
     return _client.post(url, body: body);
   }
 
   Future<Response> getNotificationsRequest() async {
-    final url = Uri.parse(URLS.USER_PROFILE.USER_PREFRENCES.NOTIFICATIONS);
+    final url = Uri.parse(URLS.userProfile.userPrefrences.notifications);
 
     return _client.get(url);
   }
 
   Future<Response> get2FAOptionsRequest() async {
-    final url = Uri.parse(DROPDOWNS.AUTHORIZATION.USER_2FA);
+    final url = Uri.parse(DROPDOWNS.authorization.user2FA);
 
     return _client.get(url);
   }
 
   Future<Response> getUser2FARequest() async {
-    final url = Uri.parse(URLS.AUTHORIZATION.USER_2FA);
+    final url = Uri.parse(URLS.authorization.user2FA);
 
     return _client.get(url);
   }
 
   Future<Response> updateUser2FARequest(
       String method2FA, bool enabled2FA) async {
-    final url = Uri.parse(URLS.AUTHORIZATION.USER_2FA);
+    final url = Uri.parse(URLS.authorization.user2FA);
     final body = {'is2faEnabled': enabled2FA, 'option2fa': method2FA};
 
     return _client.put(url, body: body);
   }
 
   Future<Response> getTotpQrCode() async {
-    final url = Uri.parse(URLS.AUTHORIZATION.TOPT);
+    final url = Uri.parse(URLS.authorization.topt);
 
     return _client.get(url);
   }

@@ -492,6 +492,7 @@
   "__NOTIFICATIONS__": {
     "MESSAGES": {
       "ADDED_EXPENSE_FROM_CREDIT": "Record was added to expenses based on credit",
+      "BUDGET_WAS_CROSSED": "Maximum budget was exceeded for category ",
       "CREDIT_HAVE_BEEN_PAID_OFF": "Credit have been paid off",
       "RECCURING_EXPENSE_CREATED": "Record was added to expenses based on reccuring expense",
       "SUBSCRIPTION_ACTIVATED": "Congratulations, your subscription is now acitve!"

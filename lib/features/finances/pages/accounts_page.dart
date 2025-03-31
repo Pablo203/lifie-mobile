@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
+import 'package:lifie_mobile/core/utils/logger.dart';
 
 class AccountsPage extends StatefulWidget {
   const AccountsPage({super.key});
@@ -13,9 +14,12 @@ class AccountsPage extends StatefulWidget {
 }
 
 class _AccountsPageState extends State<AccountsPage> {
+  final _logger = AppLogger();
+
   bool isLoading = true;
   String? error;
   List<dynamic> accounts = [];
+
   @override
   void initState() {
     super.initState();
@@ -90,7 +94,7 @@ class _AccountsPageState extends State<AccountsPage> {
       child: InkWell(
         onTap: () {
           // Handle tap here
-          print('Account tapped: ${account['name']}');
+          _logger.info('Account tapped: ${account['name']}');
         },
         child: Container(
           padding: EdgeInsets.all(8),
@@ -118,7 +122,7 @@ class _AccountsPageState extends State<AccountsPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      account['name'].toString(),
+                      utf8.decode(account['name'].toString().codeUnits),
                       style: const TextStyle(fontSize: 16),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -139,11 +143,11 @@ class _AccountsPageState extends State<AccountsPage> {
                     switch (value) {
                       case 'details':
                         // Handle details action
-                        print('Details for account: ${account['name']}');
+                        _logger.info('Details for account: ${account['name']}');
                         break;
                       case 'delete':
                         // Handle delete action
-                        print('Delete account: ${account['name']}');
+                        _logger.info('Delete account: ${account['name']}');
                         break;
                     }
                   },

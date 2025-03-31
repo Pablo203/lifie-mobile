@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/auth_api.dart';
 import 'package:lifie_mobile/core/utils/jwt.dart';
+import 'package:lifie_mobile/core/utils/logger.dart';
 import 'package:lifie_mobile/data/services/auth_service.dart';
 import 'package:lifie_mobile/features/auth/presentation/login.dart';
 import 'dart:convert';
@@ -13,16 +14,19 @@ import 'package:lifie_mobile/core/utils/user_notification.dart';
 class AuthRepository extends ChangeNotifier {
   final ValueNotifier<bool> otpRequired = ValueNotifier(false);
   final AuthApi _authApi = AuthApi();
+  final _logger = AppLogger();
 
   Future<void> login(BuildContext context, String username, String password,
       String? otp) async {
     try {
+      _logger.info('Attempting login for user: $username');
       final response = await _authApi.loginRequest(username, password, otp);
 
       if (response.statusCode == 401) {
         var data = json.decode(response.body);
         if (context.mounted) {
           String errorMessage = data['error'];
+          _logger.warning('Login failed: $errorMessage');
           showSnackbar(context, errorMessage.tr(), 'error');
         }
         return;
@@ -32,6 +36,7 @@ class AuthRepository extends ChangeNotifier {
         var data = json.decode(response.body);
 
         if (data['refresh'] == null && data['message'] == 'OTP required') {
+          _logger.info('OTP required for user: $username');
           otpRequired.value = true;
           notifyListeners();
 
@@ -46,6 +51,7 @@ class AuthRepository extends ChangeNotifier {
             }
           }
         } else {
+          _logger.info('Login successful for user: $username');
           storeJWT(data['access']);
           AuthService().storeUsername(data['username']);
           if (context.mounted) {
@@ -53,30 +59,36 @@ class AuthRepository extends ChangeNotifier {
           }
         }
       }
-    } catch (e) {
-      print('Error: $e');
+    } catch (e, stackTrace) {
+      _logger.error('Login error occurred', e, stackTrace);
     }
   }
 
   Future<void> register(
       BuildContext context, Map<String, String> registerFormData) async {
-    final usernameAvailable = await checkUsername(registerFormData['username']);
-    if (!usernameAvailable) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Username is taken'),
-          backgroundColor: Colors.red,
-        ));
-      }
-      return;
-    }
-
     try {
+      _logger.info(
+          'Attempting registration for user: ${registerFormData['username']}');
+      final usernameAvailable =
+          await checkUsername(registerFormData['username']);
+      if (!usernameAvailable) {
+        _logger.warning('Username taken: ${registerFormData['username']}');
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Username is taken'),
+            backgroundColor: Colors.red,
+          ));
+        }
+        return;
+      }
+
       final String timeZone = await FlutterTimezone.getLocalTimezone();
       final response =
           await _authApi.registerRequest(registerFormData, timeZone);
 
       if (response.statusCode == 200) {
+        _logger.info(
+            'Registration successful for user: ${registerFormData['username']}');
         if (context.mounted) {
           Navigator.push(
             context,
@@ -86,45 +98,53 @@ class AuthRepository extends ChangeNotifier {
               'Email with verification link was sent to your email');
         }
       }
-    } catch (e) {
-      print('Error: $e');
+    } catch (e, stackTrace) {
+      _logger.error('Registration error occurred', e, stackTrace);
     }
   }
 
   Future<bool> checkUsername(String? username) async {
     try {
+      _logger.debug('Checking username availability: $username');
       final response = await _authApi.checkUsernameRequest(username!);
       var data = json.decode(response.body);
       return data['is_available'];
-    } catch (e) {
-      print('Error: $e');
+    } catch (e, stackTrace) {
+      _logger.error('Username check error occurred', e, stackTrace);
       return false;
     }
   }
 
   Future<void> restorePassword(BuildContext context, String email) async {
     try {
+      _logger.info('Attempting password restore for email: $email');
       final String timezone = await FlutterTimezone.getLocalTimezone();
 
       final response = await _authApi.restorePasswordRequest(email, timezone);
 
       if (response.statusCode == 200) {
+        _logger.info('Password restore email sent successfully');
         if (context.mounted) {
           showPopupDialog(context, Icons.check_circle_outline_outlined,
               'Email with reset link was sent to your email');
         }
       }
-    } catch (e) {
-      print('Error: $e');
+    } catch (e, stackTrace) {
+      _logger.error('Password restore error occurred', e, stackTrace);
     }
   }
 
   Future<bool> logout(BuildContext context) async {
-    var sharedPreferences = await SharedPreferences.getInstance();
-    SharedPreferences prefs = sharedPreferences;
-    if (context.mounted) {
-      context.go('/');
+    try {
+      _logger.info('Attempting logout');
+      var sharedPreferences = await SharedPreferences.getInstance();
+      if (context.mounted) {
+        context.go('/');
+      }
+      return await sharedPreferences.clear();
+    } catch (e, stackTrace) {
+      _logger.error('Logout error occurred', e, stackTrace);
+      return false;
     }
-    return prefs.clear();
   }
 }

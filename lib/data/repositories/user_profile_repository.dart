@@ -153,16 +153,17 @@ class UserProfileRepository {
 
     var data = json.decode(response.body);
 
-    if (enabled2FA && insideContext.mounted) {
+    if (!enabled2FA && insideContext.mounted) {
       showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
           'Prefrences updated successfully');
       return;
     }
 
-    if (data['user_2fa_type'] == '__COMPONENTS__.USER_PROFILE.TOPT_METHOD' &&
-        !data['user_has_topt_secret']) {
+    if (data['user_2fa_type'] == '__COMPONENTS__.USER_PROFILE.TOPT_METHOD') {
       final qrCodeResponse = await _userProfileApi.getTotpQrCode();
+
       var qrData = json.decode(qrCodeResponse.body);
+
       if (insideContext.mounted) {
         showTwoFactorModal(insideContext, qrData['qr_code_data']);
       }
