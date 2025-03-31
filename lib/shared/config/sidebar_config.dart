@@ -1,5 +1,5 @@
 class SubscriptionsTypes {
-  static const String FINANCES = 'finances';
+  static const String finances = 'finances';
 }
 
 const sidebarConfig = {
@@ -8,7 +8,7 @@ const sidebarConfig = {
       'name': '__MENUS_NAMES__.FINANCES_MENU.SUMMARIES',
       'path': '/finances/summmaries',
       'requiresSubscription': true,
-      'subscriptionTypeRequired': SubscriptionsTypes.FINANCES,
+      'subscriptionTypeRequired': SubscriptionsTypes.finances,
     },
     'expenses': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.EXPENSES',
@@ -38,25 +38,25 @@ const sidebarConfig = {
       'name': '__MENUS_NAMES__.FINANCES_MENU.ACCOUNTS_TRANSFERS',
       'path': '/finances/accounts-transfers',
       'requiresSubscription': true,
-      'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
+      'subscriptionTypeRequired': SubscriptionsTypes.finances
     },
     'budgets': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.BUDGETS',
       'path': 'finances/budgets',
       'requiresSubscription': true,
-      'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
+      'subscriptionTypeRequired': SubscriptionsTypes.finances
     },
     'reccuring_expenses': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.RECCURING_EXPENSES',
       'path': '/finances/reccuring-expenses',
       'requiresSubscription': true,
-      'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
+      'subscriptionTypeRequired': SubscriptionsTypes.finances
     },
     'credits': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.CREDITS',
       'path': '/finances/credits',
       'requiresSubscription': true,
-      'subscriptionTypeRequired': SubscriptionsTypes.FINANCES
+      'subscriptionTypeRequired': SubscriptionsTypes.finances
     },
     'settings': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.SETTINGS',

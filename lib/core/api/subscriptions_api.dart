@@ -7,17 +7,17 @@ class SubscriptionsApi {
   final BaseHttpClient _client = BaseHttpClient();
 
   Future<Response> getSubscriptionsTableDataRequest() async {
-    final url = Uri.parse(URLS.SUBSCRIPTIONS.BASIC);
+    final url = Uri.parse(URLS.subscriptions.basic);
     return _client.get(url);
   }
 
   Future<Response> getSubscriptionsRequest() async {
-    final url = Uri.parse(URLS.SUBSCRIPTIONS.USER_SUBSCRIPTIONS);
+    final url = Uri.parse(URLS.subscriptions.userSubscriptions);
     return _client.get(url);
   }
 
   Future<Response> cancelSubscriptionRequest(String subscriptionID) async {
-    final url = Uri.parse(URLS.SUBSCRIPTIONS.CANCEL_SUBSCRIPTION);
+    final url = Uri.parse(URLS.subscriptions.cancelSubscription);
     final body = {'subscription_id': subscriptionID};
     return _client.post(url, body: body);
   }
@@ -25,26 +25,26 @@ class SubscriptionsApi {
   Future<Response> getNonExpiredSubscriptionForUserByTypeRequest(
       String subscriptionType) async {
     final url =
-        Uri.parse(URLS.SUBSCRIPTIONS.USER_SUBSCRIPTION + subscriptionType);
+        Uri.parse(URLS.subscriptions.userSubscription + subscriptionType);
     return _client.get(url);
   }
 
   Future<Response> getUsedTrialSubscriptionForUserByTypeRequest(
       String subscriptionType) async {
-    final url = Uri.parse(
-        URLS.SUBSCRIPTIONS.USER_SUBSCRIPTION_TRIAL + subscriptionType);
+    final url =
+        Uri.parse(URLS.subscriptions.userSubscriptionTrial + subscriptionType);
     return _client.get(url);
   }
 
   Future<Response> startTrialSubscriptionForUserByTypeRequest(
       String subscriptionType) async {
-    final url = Uri.parse(URLS.SUBSCRIPTIONS.BASIC);
+    final url = Uri.parse(URLS.subscriptions.basic);
     final body = {'subscription_type': subscriptionType};
     return _client.post(url, body: body);
   }
 
   Future<Response> createCheckoutSessionRequest(String subscriptionType) async {
-    final url = Uri.parse(URLS.SUBSCRIPTIONS.CHECKOUT_SESSION);
+    final url = Uri.parse(URLS.subscriptions.checkoutSession);
     final body = {'subscription_type': subscriptionType, 'platform': 'mobile'};
     return _client.post(url, body: body);
   }
@@ -58,7 +58,7 @@ class SubscriptionsApi {
   }
 
   Future<Response> cancelAllUserSubscriptionsRequest() async {
-    final url = Uri.parse(URLS.SUBSCRIPTIONS.CANCEL_ALL_USER_SUBSCRIPTIONS);
+    final url = Uri.parse(URLS.subscriptions.cancelAllUserSubscriptions);
     return _client.post(url, body: {});
   }
 

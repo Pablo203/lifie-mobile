@@ -6,29 +6,29 @@ class AccountApi {
   final BaseHttpClient _client = BaseHttpClient();
 
   Future<Response> getAccountsStateRequest() async {
-    final url = Uri.parse(URLS.FINANCES.ACCOUNTS.GET_TOTAL_STATE);
+    final url = Uri.parse(URLS.finances.accounts.getTotalState);
     return _client.get(url);
   }
 
   Future<Response> getAccountByNameRequest(String accountName) async {
-    final url = Uri.parse(URLS.FINANCES.ACCOUNTS.BY_NAME + accountName);
+    final url = Uri.parse(URLS.finances.accounts.byName + accountName);
     return _client.get(url);
   }
 
   Future<Response> getAccountsDropdownRequest() async {
-    final url = Uri.parse(DROPDOWNS.FINANCES.ACCOUNTS);
+    final url = Uri.parse(DROPDOWNS.finances.accounts);
     return _client.get(url);
   }
 
   Future<Response> markAccountAsExcludedFromTotalBalanceRequest(
       List<String> accountsIds) async {
-    final url = Uri.parse(URLS.FINANCES.ACCOUNTS.EXCLUDE_FROM_BALANCE);
+    final url = Uri.parse(URLS.finances.accounts.excludeFromBalance);
     final body = {'accountsIds': accountsIds};
     return _client.put(url, body: body);
   }
 
   Future<Response> getAccountsRequest() async {
-    final url = Uri.parse(URLS.FINANCES.ACCOUNTS.BASIC);
+    final url = Uri.parse(URLS.finances.accounts.basic);
     return _client.get(url);
   }
 }

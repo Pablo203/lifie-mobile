@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
+import 'package:lifie_mobile/core/utils/logger.dart';
 
 class SecurityTab extends StatefulWidget {
   const SecurityTab({super.key});
@@ -11,8 +12,9 @@ class SecurityTab extends StatefulWidget {
 
 class _SecurityTabState extends State<SecurityTab> {
   final _securityFormKey = GlobalKey<FormState>();
+  final _logger = AppLogger();
   List<Map<String, String>> security2FAMethods = [];
-  String method2FA = '';
+  String? method2FA;
   bool enabled2FACheckboxValue = false;
 
   T? cast<T>(x) => x is T ? x : null;
@@ -20,39 +22,62 @@ class _SecurityTabState extends State<SecurityTab> {
   @override
   void initState() {
     super.initState();
-    fetch2FAOptions(context);
-    fetchUser2FA();
+    _initializeData();
+  }
+
+  Future<void> _initializeData() async {
+    await Future.wait([
+      fetch2FAOptions(context),
+      fetchUser2FA(),
+    ]);
   }
 
   Future<void> fetch2FAOptions(BuildContext context) async {
-    final List<Map<String, String>> fetchedMethods = [];
-    final methods2FA = await UserProfileRepository().get2FAOptions();
+    try {
+      final List<Map<String, String>> fetchedMethods = [];
+      final methods2FA = await UserProfileRepository().get2FAOptions();
 
-    for (final method in methods2FA) {
-      final optionName = cast<String>(method['name']);
-      if (optionName != null) {
-        fetchedMethods.add({'id': method['id'], 'name': optionName});
+      for (final method in methods2FA) {
+        final optionName = cast<String>(method['name']);
+        final optionId = cast<String>(method['id']);
+        if (optionName != null && optionId != null) {
+          fetchedMethods.add({'id': optionId, 'name': optionName});
+        }
       }
-    }
 
-    setState(() {
-      security2FAMethods = fetchedMethods;
-    });
+      if (mounted) {
+        setState(() {
+          security2FAMethods = fetchedMethods;
+          if (method2FA != null &&
+              !fetchedMethods.any((m) => m['id'] == method2FA)) {
+            method2FA = null;
+          }
+        });
+      }
+    } catch (e, stackTrace) {
+      _logger.error('Failed to fetch 2FA options', e, stackTrace);
+    }
   }
 
   Future<void> fetchUser2FA() async {
-    final user2FAResponse = await UserProfileRepository().getUser2FA();
+    try {
+      final user2FAResponse = await UserProfileRepository().getUser2FA();
 
-    setState(() {
-      method2FA = user2FAResponse['option_2fa'];
-      enabled2FACheckboxValue = user2FAResponse['is_2fa_enabled'];
-    });
+      if (mounted) {
+        setState(() {
+          method2FA = user2FAResponse['option_2fa'];
+          enabled2FACheckboxValue = user2FAResponse['is_2fa_enabled'] ?? false;
+        });
+      }
+    } catch (e, stackTrace) {
+      _logger.error('Failed to fetch user 2FA settings', e, stackTrace);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-        margin: EdgeInsets.only(left: 8, right: 8, bottom: 8),
+        margin: const EdgeInsets.only(left: 8, right: 8, bottom: 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -60,7 +85,7 @@ class _SecurityTabState extends State<SecurityTab> {
               context.tr('__COMPONENTS__.USER_PROFILE.SECURITY_SETTINGS'),
             ),
             Container(
-              margin: EdgeInsets.only(top: 12),
+              margin: const EdgeInsets.only(top: 12),
               child: Form(
                   key: _securityFormKey,
                   child: Column(
@@ -73,22 +98,22 @@ class _SecurityTabState extends State<SecurityTab> {
                           decoration: InputDecoration(
                             labelText: context
                                 .tr('__COMPONENTS__.USER_PROFILE.2FA_METHOD'),
-                            contentPadding: EdgeInsets.symmetric(
+                            contentPadding: const EdgeInsets.symmetric(
                                 vertical: 26, horizontal: 12),
-                            enabledBorder: OutlineInputBorder(
+                            enabledBorder: const OutlineInputBorder(
                               borderSide: BorderSide(
                                   color: Color.fromARGB(255, 215, 215, 215)),
                             ),
-                            focusedBorder: OutlineInputBorder(
+                            focusedBorder: const OutlineInputBorder(
                               borderSide: BorderSide(
                                   color: Color.fromARGB(255, 165, 165, 165),
                                   width: 2),
                             ),
-                            errorBorder: OutlineInputBorder(
+                            errorBorder: const OutlineInputBorder(
                               borderSide:
                                   BorderSide(color: Colors.red, width: 2),
                             ),
-                            focusedErrorBorder: OutlineInputBorder(
+                            focusedErrorBorder: const OutlineInputBorder(
                               borderSide:
                                   BorderSide(color: Colors.red, width: 2),
                             ),
@@ -105,7 +130,7 @@ class _SecurityTabState extends State<SecurityTab> {
                               .toList(),
                           onChanged: (String? value) {
                             setState(() {
-                              method2FA = value!;
+                              method2FA = value;
                             });
                           },
                         ),
@@ -144,8 +169,10 @@ class _SecurityTabState extends State<SecurityTab> {
             ),
             ElevatedButton(
               onPressed: () {
-                UserProfileRepository().saveSecurityForm(
-                    context, method2FA, enabled2FACheckboxValue);
+                if (method2FA != null) {
+                  UserProfileRepository().saveSecurityForm(
+                      context, method2FA!, enabled2FACheckboxValue);
+                }
               },
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue, foregroundColor: Colors.white),

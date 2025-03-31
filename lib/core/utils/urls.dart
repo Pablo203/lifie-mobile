@@ -6,13 +6,13 @@ import 'package:lifie_mobile/core/utils/urls/subscriptions_urls.dart';
 import 'package:lifie_mobile/core/utils/urls/user_profile_urls.dart';
 
 class URLS {
-  static const AUTHORIZATION = Authorization();
-  static const FINANCES = Finances();
-  static const SUBSCRIPTIONS = Subscriptions();
-  static const USER_PROFILE = UserProfile();
+  static const authorization = Authorization();
+  static const finances = Finances();
+  static const subscriptions = Subscriptions();
+  static const userProfile = UserProfile();
 }
 
 class DROPDOWNS {
-  static const AUTHORIZATION = AuthorizationDropdown();
-  static const FINANCES = FinancesDropdowns();
+  static const authorization = AuthorizationDropdown();
+  static const finances = FinancesDropdowns();
 }

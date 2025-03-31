@@ -3,12 +3,12 @@ import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 class Authorization {
   const Authorization();
 
-  final String REGISTER = '$baseApiUrl/register/';
-  final String TOKEN = '$baseApiUrl/token/';
-  final String CHECK_USERNAME = '$apiPart/check-username/';
-  final String PASSWORD_RESET = '$baseApiUrl/password-reset/';
-  final String CHANGE_PASSWORD = '$baseApiUrl/change-password/';
-  final String DELETE_ACCOUNT = '$baseApiUrl/delete-user/';
-  final String USER_2FA = '$baseApiUrl/user-2fa/';
-  final String TOPT = '$baseApiUrl/topt/';
+  final String changePassword = '$baseApiUrl/change-password/';
+  final String checkUsername = '$apiPart/check-username/';
+  final String deleteAccount = '$baseApiUrl/delete-user/';
+  final String passwordReset = '$baseApiUrl/password-reset/';
+  final String register = '$baseApiUrl/register/';
+  final String token = '$baseApiUrl/token/';
+  final String topt = '$baseApiUrl/topt/';
+  final String user2FA = '$baseApiUrl/user-2fa/';
 }

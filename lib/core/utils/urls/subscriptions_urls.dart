@@ -3,16 +3,16 @@ import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 class Subscriptions {
   const Subscriptions();
 
-  final String BASIC = '$baseApiUrl/subscriptions/';
-  final String CHECKOUT_SESSION = '$baseApiUrl/subscriptions/checkout-session/';
-  final String CANCEL_SUBSCRIPTION =
+  final String basic = '$baseApiUrl/subscriptions/';
+  final String checkoutSession = '$baseApiUrl/subscriptions/checkout-session/';
+  final String cancelSubscription =
       '$baseApiUrl/subscriptions/cancel-subscription/';
-  final String CANCEL_ALL_USER_SUBSCRIPTIONS =
+  final String cancelAllUserSubscriptions =
       '$baseApiUrl/subscriptions/user-subscriptions/cancel-all/';
-  final String USER_SUBSCRIPTION =
+  final String userSubscription =
       '$baseApiUrl/subscriptions/user-subscription/';
-  final String USER_SUBSCRIPTION_TRIAL =
+  final String userSubscriptionTrial =
       '$baseApiUrl/subscriptions/user-subscription/trial/';
-  final String USER_SUBSCRIPTIONS =
+  final String userSubscriptions =
       '$baseApiUrl/subscriptions/user-subscriptions/';
 }

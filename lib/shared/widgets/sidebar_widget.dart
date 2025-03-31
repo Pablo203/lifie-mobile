@@ -51,7 +51,7 @@ class _AppDrawerState extends State<AppDrawer> {
             },
           ));
         } else {
-          if (subscriptionType == SubscriptionsTypes.FINANCES &&
+          if (subscriptionType == SubscriptionsTypes.finances &&
               financesSubscription) {
             financesMenus.add(ListTile(
               title: Text(context.tr(name)),
