@@ -1,0 +1,43 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:lifie_mobile/core/api/auth_api.dart';
+import 'package:lifie_mobile/core/api/base_http_client.dart';
+import 'package:lifie_mobile/core/api/dashboard_api.dart';
+import 'package:lifie_mobile/core/api/financesApi/finances_api.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
+import 'package:lifie_mobile/core/api/user_profile_api.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
+
+class Api {
+  final BaseHttpClient _client = BaseHttpClient();
+
+  final AuthApi auth = AuthApi();
+  final DashboardApi dashboard = DashboardApi();
+  final FinancesApi finances = FinancesApi();
+  final SubscriptionsApi subscription = SubscriptionsApi();
+  final UserProfileApi userProfile = UserProfileApi();
+
+  Future<dynamic> deleteRecord(BuildContext context, String url,
+      String objectID, String paramName) async {
+    final formatedUrl = url.replaceAll('http://127.0.0.1:8000/', '');
+    final uri = Uri.http('127.0.0.1:8000', formatedUrl, {paramName: objectID});
+
+    final response = await _client.delete(uri);
+
+    final responseBody = json.decode(response.body);
+    if (response.statusCode == 200) {
+      if (context.mounted) {
+        String message = '';
+        if (responseBody['message'] == null) {
+          message = '__RESPONSES__.SUCCESS.DELETED.GENERAL';
+        } else {
+          message = responseBody['message'];
+        }
+        showSnackbar(context, context.tr(message), 'success');
+      }
+    }
+    return responseBody;
+  }
+}

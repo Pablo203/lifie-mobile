@@ -2,18 +2,18 @@ import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/core/api/subscriptions_api.dart';
+import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class SubscriptionRepository {
-  final _subscriptionApi = SubscriptionsApi();
+  final Api _api = Api();
 
   startTrialSubscription(BuildContext context, String subscriptionType) async {
     final insideContext = context;
-    final nonExpiredSubscriptionResponse = await _subscriptionApi
+    final nonExpiredSubscriptionResponse = await _api.subscription
         .getNonExpiredSubscriptionForUserByTypeRequest(subscriptionType);
-    final trialSubscriptionResponse = await _subscriptionApi
+    final trialSubscriptionResponse = await _api.subscription
         .getUsedTrialSubscriptionForUserByTypeRequest(subscriptionType);
 
     final nonExpiredSubscriptionData =
@@ -42,7 +42,7 @@ class SubscriptionRepository {
       return;
     }
 
-    await _subscriptionApi
+    await _api.subscription
         .startTrialSubscriptionForUserByTypeRequest(subscriptionType);
 
     if (insideContext.mounted) {
@@ -57,7 +57,7 @@ class SubscriptionRepository {
   startSubscription(BuildContext context, String subscriptionType) async {
     final insideContext = context;
 
-    final nonExpiredSubscriptionResponse = await _subscriptionApi
+    final nonExpiredSubscriptionResponse = await _api.subscription
         .getNonExpiredSubscriptionForUserByTypeRequest(subscriptionType);
 
     final nonExpiredSubscriptionData =
@@ -75,12 +75,12 @@ class SubscriptionRepository {
     }
 
     final checkoutSessionResponse =
-        await _subscriptionApi.createCheckoutSessionRequest(subscriptionType);
+        await _api.subscription.createCheckoutSessionRequest(subscriptionType);
 
     final checkoutSessionData = jsonDecode(checkoutSessionResponse.body);
     final checkoutUrl = checkoutSessionData['url'];
 
-    await _subscriptionApi.redirectToCheckout(checkoutUrl);
+    await _api.subscription.redirectToCheckout(checkoutUrl);
   }
 
   cancelSubscription(BuildContext context, String subscriptionID) async {
@@ -98,7 +98,7 @@ class SubscriptionRepository {
       return;
     }
 
-    await _subscriptionApi.cancelSubscriptionRequest(subscriptionID);
+    await _api.subscription.cancelSubscriptionRequest(subscriptionID);
 
     if (insideContext.mounted) {
       showSnackbar(

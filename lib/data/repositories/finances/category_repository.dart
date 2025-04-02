@@ -1,11 +1,11 @@
 import 'package:http/http.dart';
-import 'package:lifie_mobile/core/api/financesApi/category_api.dart';
+import 'package:lifie_mobile/core/api/api.dart';
 
 class FinancesCategoryRepository {
-  final CategoryApi _categoryApi = CategoryApi();
+  final Api _api = Api();
 
   Future<Response> getCategories() async {
-    final response = await _categoryApi.getCategoriesRequest();
+    final response = await _api.finances.category.getCategoriesRequest();
     return response;
   }
 }

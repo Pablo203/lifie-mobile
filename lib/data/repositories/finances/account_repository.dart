@@ -1,23 +1,162 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
 import 'package:http/http.dart';
-import 'package:lifie_mobile/core/api/financesApi/account_api.dart';
+import 'package:lifie_mobile/core/api/api.dart';
+import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/services/wizard_service.dart';
+import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class FinancesAccountRepository {
-  final AccountApi _accountApi = AccountApi();
+  final Api _api = Api();
+  final WizardService _wizardService = WizardService();
 
   Future<Response> getAccounts() async {
-    final response = await _accountApi.getAccountsRequest();
+    final response = await _api.finances.account.getAccountsRequest();
     return response;
   }
 
   Future<Response> getAccountsDropdown() async {
-    final response = await _accountApi.getAccountsDropdownRequest();
+    final response = await _api.finances.account.getAccountsDropdownRequest();
     return response;
   }
 
   Future<Response> markAccountAsExcludedFromTotalBalance(
       List<String> accountsIds) async {
-    final response = await _accountApi
+    final response = await _api.finances.account
         .markAccountAsExcludedFromTotalBalanceRequest(accountsIds);
     return response;
+  }
+
+  Future<bool> deleteAccount(BuildContext context, String accountID) async {
+    final prefrences = await _api.finances.getUserPrefrences();
+    final prefrencesData = json.decode(prefrences.body);
+    final defaultFinanceAccount = prefrencesData['data'][0]['finance_account'];
+
+    if (defaultFinanceAccount == accountID) {
+      if (context.mounted) {
+        showSnackbar(
+            context,
+            context
+                .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.ACCOUNT_SET_AS_DEFAULT'),
+            'warning');
+      }
+
+      return false;
+    }
+
+    if (context.mounted) {
+      final response = await showConfirmationDialog(
+          context: context,
+          title: context
+              .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.DELETE_ACCOUNT_QUESTION'),
+          message:
+              context.tr('__ACTION_TEXT__.GENERAL.OPERATION_CANNOT_BE_UNDONE'),
+          confirmButton: context.tr('__ACTION_TEXT__.GENERAL.DELETE'),
+          cancelButton: context.tr('__ACTION_TEXT__.GENERAL.CANCEL'));
+
+      if (!response) {
+        return response;
+      }
+    } else {
+      return false;
+    }
+
+    final accountsDropdown =
+        await _api.finances.account.getAccountsDropdownRequest();
+    final accounts = json.decode(accountsDropdown.body)['data'].length;
+
+    if (accounts == 1 || accounts == 0) {
+      if (context.mounted) {
+        showSnackbar(
+            context,
+            context
+                .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.ONLY_ONE_ACCOUNT_LEFT'),
+            'warning');
+      } else {
+        return false;
+      }
+    }
+
+    final expensesResponse =
+        await _api.finances.expense.getExpensesByAccountIdRequest(accountID);
+    final incomesResponse =
+        await _api.finances.income.getIncomesByAccountIdRequest(accountID);
+
+    final expenses = json.decode(expensesResponse.body)['data'];
+    final incomes = json.decode(incomesResponse.body)['data'];
+
+    String questionTitle = '';
+    String questionMessage = '';
+
+    if (expenses.length > 0) {
+      questionTitle =
+          '__ACTION_TEXT__.FINANCES.ACCOUNT.CONNECTED_EXPENSES_WARNING';
+      questionMessage = '__ACTION_TEXT__.FINANCES.ACCOUNT.CONNECTED_EXPENSES';
+    }
+    if (incomes.length > 0) {
+      if (questionMessage == '') {
+        questionTitle =
+            '__ACTION_TEXT__.FINANCES.ACCOUNT.CONNECTED_INCOMES_WARNING';
+        questionMessage = '__ACTION_TEXT__.FINANCES.ACCOUNT.CONNECTED_INCOMES';
+      } else {
+        questionTitle =
+            '__ACTION_TEXT__.FINANCES.ACCOUNT.CONNECTED_EXPENSES_INCOMES_WARNING';
+        questionMessage =
+            '__ACTION_TEXT__.FINANCES.ACCOUNT.CONNECTED_EXPENSES_AND_INCOMES';
+      }
+    }
+
+    if (questionMessage == '' && context.mounted) {
+      await _api.deleteRecord(
+          context, URLS.finances.accounts.basic, accountID, 'account_id');
+      return true;
+    }
+
+    if (context.mounted) {
+      final response = await showConfirmationDialog(
+          context: context,
+          title: context.tr(questionTitle),
+          message: context.tr(questionMessage),
+          confirmButton: context.tr('__ACTION_TEXT__.FINANCES.ACCOUNT.DELETE'),
+          cancelButton:
+              context.tr('__ACTION_TEXT__.FINANCES.ACCOUNT.CHANGE_ACCOUNT'));
+
+      if (response && context.mounted) {
+        await _api.deleteRecord(
+            context, URLS.finances.accounts.basic, accountID, 'account_id');
+        return true;
+      }
+    }
+
+    if (context.mounted) {
+      await _wizardService.create(context, 'changeExpensesIncomesAccount',
+          excludeId: accountID);
+    }
+
+    final wizardDestroyed = await _wizardService.destroy();
+
+    if (!wizardDestroyed.save) {
+      return false;
+    }
+
+    final String newAccountID = wizardDestroyed.savedFields['account'];
+
+    if (expenses.length > 0) {
+      await _api.finances.expense
+          .changeExpensesAccountOnDeleteRequest(accountID, newAccountID);
+    }
+    if (incomes.length > 0) {
+      await _api.finances.income
+          .changeExpensesAccountOnDeleteRequest(accountID, newAccountID);
+    }
+    if (context.mounted) {
+      await _api.deleteRecord(
+          context, URLS.finances.accounts.basic, accountID, 'account_id');
+    }
+
+    return true;
   }
 }

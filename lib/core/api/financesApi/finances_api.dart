@@ -1,0 +1,21 @@
+import 'package:http/http.dart';
+import 'package:lifie_mobile/core/api/base_http_client.dart';
+import 'package:lifie_mobile/core/api/financesApi/account_api.dart';
+import 'package:lifie_mobile/core/api/financesApi/category_api.dart';
+import 'package:lifie_mobile/core/api/financesApi/expense_api.dart';
+import 'package:lifie_mobile/core/api/financesApi/income_api.dart';
+import 'package:lifie_mobile/core/utils/urls.dart';
+
+class FinancesApi {
+  final BaseHttpClient _client = BaseHttpClient();
+
+  AccountApi account = AccountApi();
+  CategoryApi category = CategoryApi();
+  ExpenseApi expense = ExpenseApi();
+  IncomeApi income = IncomeApi();
+
+  Future<Response> getUserPrefrences() async {
+    final url = Uri.parse(URLS.finances.userPrefrences);
+    return _client.get(url);
+  }
+}

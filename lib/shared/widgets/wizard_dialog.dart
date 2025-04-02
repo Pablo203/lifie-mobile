@@ -1,0 +1,230 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/models/wizard.dart';
+
+class WizardDialog extends StatefulWidget {
+  final String title;
+  final List<WizardField> fields;
+  final Map<String, dynamic> formData;
+  final Function(Map<String, dynamic>) onSave;
+  final VoidCallback onCancel;
+
+  const WizardDialog({
+    Key? key,
+    required this.title,
+    required this.fields,
+    required this.formData,
+    required this.onSave,
+    required this.onCancel,
+  }) : super(key: key);
+
+  @override
+  State<WizardDialog> createState() => _WizardDialogState();
+}
+
+class _WizardDialogState extends State<WizardDialog> {
+  late Map<String, dynamic> _formData;
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _formData = Map.from(widget.formData);
+  }
+
+  void _changeCheckboxValue(String fieldName) {
+    setState(() {
+      _formData[fieldName] = !(_formData[fieldName] ?? false);
+    });
+  }
+
+  void _onInput(String fieldName, String value) {
+    if (value.isEmpty) {
+      setState(() {
+        _formData[fieldName] = '';
+      });
+      return;
+    }
+
+    final valid = RegExp(r'^(\d+([.,]\d{0,2})?|[.,]?\d{1,2})$').hasMatch(value);
+    if (!valid) {
+      if ((double.tryParse(value) ?? 0) < 0) {
+        setState(() {
+          _formData[fieldName] = '0';
+        });
+      } else {
+        setState(() {
+          _formData[fieldName] = value.substring(0, value.length - 1);
+        });
+      }
+    } else {
+      setState(() {
+        _formData[fieldName] = value;
+      });
+    }
+  }
+
+  void _onBlur(String fieldName) {
+    final value = _formData[fieldName];
+    if (value != null && value.isNotEmpty) {
+      setState(() {
+        _formData[fieldName] = double.parse(value).toStringAsFixed(2);
+      });
+    }
+  }
+
+  bool _checkRequiredFields() {
+    final emptyTypeValues = {
+      'text': '',
+      'number': 0,
+      'color': '',
+    };
+
+    for (var field in widget.fields) {
+      if (!field.isRequired) continue;
+
+      final fieldValue = _formData[field.name];
+      final typeKey = field.type;
+
+      if (!field.isClass) {
+        if (fieldValue != emptyTypeValues[typeKey]) continue;
+        final String fieldName = field.name.toUpperCase();
+
+        showSnackbar(context,
+            context.tr('__ACTION_TEXT__.FILL_FIELD.$fieldName'), 'warning');
+        return false;
+      } else if (field.isClass) {
+        if (fieldValue != null && fieldValue != '') continue;
+        final String fieldName = field.name.toUpperCase();
+
+        showSnackbar(context,
+            context.tr('__ACTION_TEXT__.FILL_FIELD.$fieldName'), 'warning');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  void _save() {
+    if (_checkRequiredFields()) {
+      widget.onSave(_formData);
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _cancel() {
+    widget.onCancel();
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              widget.title,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 16),
+            Form(
+              key: _formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: widget.fields.map((field) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: _buildField(field),
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: _cancel,
+                  child: const Text('Cancel'),
+                ),
+                const SizedBox(width: 8),
+                ElevatedButton(
+                  onPressed: _save,
+                  child: const Text('Save'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildField(WizardField field) {
+    if (field.isClass) {
+      return DropdownButtonFormField<String>(
+        value: _formData[field.name],
+        isExpanded: true,
+        decoration: InputDecoration(
+          labelText: field.isRequired ? '${field.label}*' : field.label,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        ),
+        items: field.options?.map((option) {
+          return DropdownMenuItem(
+            value: option.id,
+            child: Text(
+              option.name,
+              overflow: TextOverflow.ellipsis,
+            ),
+          );
+        }).toList(),
+        onChanged: (value) {
+          setState(() {
+            _formData[field.name] = value;
+          });
+        },
+      );
+    }
+
+    switch (field.type) {
+      case 'checkbox':
+        return CheckboxListTile(
+          title: Text(
+            field.isRequired ? '${field.label}*' : field.label,
+            overflow: TextOverflow.ellipsis,
+          ),
+          value: _formData[field.name] ?? false,
+          onChanged: (value) => _changeCheckboxValue(field.name),
+        );
+      case 'number':
+        return TextFormField(
+          initialValue: _formData[field.name]?.toString() ?? '',
+          decoration: InputDecoration(
+            labelText: field.isRequired ? '${field.label}*' : field.label,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+          ),
+          keyboardType: TextInputType.number,
+          onChanged: (value) => _onInput(field.name, value),
+          onEditingComplete: () => _onBlur(field.name),
+        );
+      default:
+        return TextFormField(
+          initialValue: _formData[field.name]?.toString() ?? '',
+          decoration: InputDecoration(
+            labelText: field.isRequired ? '${field.label}*' : field.label,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+          ),
+          onChanged: (value) {
+            setState(() {
+              _formData[field.name] = value;
+            });
+          },
+        );
+    }
+  }
+}

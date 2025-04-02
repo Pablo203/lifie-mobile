@@ -139,7 +139,7 @@ class _AccountsPageState extends State<AccountsPage> {
                   !account['exclude_from_total_balance'])
                 PopupMenuButton<String>(
                   icon: const Icon(Icons.more_vert),
-                  onSelected: (value) {
+                  onSelected: (value) async {
                     switch (value) {
                       case 'details':
                         // Handle details action
@@ -148,6 +148,11 @@ class _AccountsPageState extends State<AccountsPage> {
                       case 'delete':
                         // Handle delete action
                         _logger.info('Delete account: ${account['name']}');
+                        final response = await FinancesAccountRepository()
+                            .deleteAccount(context, account['id']);
+                        if (response) {
+                          await getAccounts();
+                        }
                         break;
                     }
                   },

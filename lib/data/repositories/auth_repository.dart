@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lifie_mobile/core/api/auth_api.dart';
+import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/jwt.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
 import 'package:lifie_mobile/data/services/auth_service.dart';
@@ -12,15 +12,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 
 class AuthRepository extends ChangeNotifier {
-  final ValueNotifier<bool> otpRequired = ValueNotifier(false);
-  final AuthApi _authApi = AuthApi();
+  final Api _api = Api();
   final _logger = AppLogger();
+
+  final ValueNotifier<bool> otpRequired = ValueNotifier(false);
 
   Future<void> login(BuildContext context, String username, String password,
       String? otp) async {
     try {
       _logger.info('Attempting login for user: $username');
-      final response = await _authApi.loginRequest(username, password, otp);
+      final response = await _api.auth.loginRequest(username, password, otp);
 
       if (response.statusCode == 401) {
         var data = json.decode(response.body);
@@ -84,7 +85,7 @@ class AuthRepository extends ChangeNotifier {
 
       final String timeZone = await FlutterTimezone.getLocalTimezone();
       final response =
-          await _authApi.registerRequest(registerFormData, timeZone);
+          await _api.auth.registerRequest(registerFormData, timeZone);
 
       if (response.statusCode == 200) {
         _logger.info(
@@ -106,7 +107,7 @@ class AuthRepository extends ChangeNotifier {
   Future<bool> checkUsername(String? username) async {
     try {
       _logger.debug('Checking username availability: $username');
-      final response = await _authApi.checkUsernameRequest(username!);
+      final response = await _api.auth.checkUsernameRequest(username!);
       var data = json.decode(response.body);
       return data['is_available'];
     } catch (e, stackTrace) {
@@ -120,7 +121,7 @@ class AuthRepository extends ChangeNotifier {
       _logger.info('Attempting password restore for email: $email');
       final String timezone = await FlutterTimezone.getLocalTimezone();
 
-      final response = await _authApi.restorePasswordRequest(email, timezone);
+      final response = await _api.auth.restorePasswordRequest(email, timezone);
 
       if (response.statusCode == 200) {
         _logger.info('Password restore email sent successfully');
