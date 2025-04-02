@@ -56,7 +56,7 @@ class _DeleteAccountTabState extends State<DeleteAccountTab> {
           ),
           ElevatedButton(
             onPressed: () {
-              UserProfileRepository()
+              UserProfileRepository(context)
                   .deleteUser(context, _usernameControler.text);
             },
             style: ElevatedButton.styleFrom(

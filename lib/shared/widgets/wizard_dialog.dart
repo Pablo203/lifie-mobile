@@ -11,13 +11,13 @@ class WizardDialog extends StatefulWidget {
   final VoidCallback onCancel;
 
   const WizardDialog({
-    Key? key,
+    super.key,
     required this.title,
     required this.fields,
     required this.formData,
     required this.onSave,
     required this.onCancel,
-  }) : super(key: key);
+  });
 
   @override
   State<WizardDialog> createState() => _WizardDialogState();
@@ -88,7 +88,10 @@ class _WizardDialogState extends State<WizardDialog> {
       final typeKey = field.type;
 
       if (!field.isClass) {
-        if (fieldValue != emptyTypeValues[typeKey]) continue;
+        if (fieldValue != emptyTypeValues[typeKey] && fieldValue != null) {
+          continue;
+        }
+
         final String fieldName = field.name.toUpperCase();
 
         showSnackbar(context,
@@ -108,6 +111,9 @@ class _WizardDialogState extends State<WizardDialog> {
 
   void _save() {
     if (_checkRequiredFields()) {
+      if (_formData.containsKey('color')) {
+        _formData['color'] = hexToRgb(_formData['color']);
+      }
       widget.onSave(_formData);
       Navigator.of(context).pop();
     }
@@ -226,5 +232,13 @@ class _WizardDialogState extends State<WizardDialog> {
           },
         );
     }
+  }
+
+  String hexToRgb(String hex) {
+    hex = hex.replaceAll('#', '');
+    final r = int.parse(hex.substring(0, 2), radix: 16);
+    final g = int.parse(hex.substring(2, 4), radix: 16);
+    final b = int.parse(hex.substring(4, 6), radix: 16);
+    return 'rgb($r, $g, $b)';
   }
 }

@@ -12,8 +12,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 
 class AuthRepository extends ChangeNotifier {
-  final Api _api = Api();
+  BuildContext repoContext;
+  late final Api _api;
   final _logger = AppLogger();
+
+  AuthRepository(this.repoContext) {
+    _api = Api(context: repoContext);
+  }
 
   final ValueNotifier<bool> otpRequired = ValueNotifier(false);
 

@@ -28,7 +28,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
   }
 
   Future<void> getCategories() async {
-    final response = await FinancesCategoryRepository().getCategories();
+    final response = await FinancesCategoryRepository(context).getCategories();
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
 

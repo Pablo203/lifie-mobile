@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
-import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/shared/config/wizard_config.dart';
 import 'package:lifie_mobile/shared/models/wizard.dart';
 import '../widgets/wizard_dialog.dart';
 
@@ -55,87 +55,6 @@ class WizardService {
 
   Future<WizardConfig> getWizardConfig(
       BuildContext context, String wizardId) async {
-    final configs = {
-      'addFinancesCategory': {
-        'title': 'Add Finances Category',
-        'fields': [
-          {
-            'fieldLabel': 'Name',
-            'fieldType': 'text',
-            'fieldName': 'name',
-            'isClass': false,
-            'isRequired': true,
-          },
-          {
-            'fieldLabel': 'Color',
-            'fieldType': 'color',
-            'fieldName': 'color',
-            'isClass': false,
-            'isRequired': true,
-          },
-        ],
-      },
-      'addFinancesIncome': {
-        'title': 'Add Finances Income',
-        'fields': [
-          {
-            'fieldLabel': 'Description',
-            'fieldType': 'text',
-            'fieldName': 'description',
-            'isClass': false,
-            'isRequired': true,
-          },
-          {
-            'fieldLabel': 'Amount',
-            'fieldType': 'number',
-            'fieldName': 'amount',
-            'isClass': false,
-            'isRequired': true,
-          },
-          {
-            'fieldLabel': 'Date',
-            'fieldType': 'date',
-            'fieldName': 'date',
-            'isClass': false,
-            'isRequired': true,
-          },
-          {
-            'fieldLabel': 'Account',
-            'fieldType': 'text',
-            'fieldName': 'account',
-            'isClass': true,
-            'isRequired': true,
-          },
-          {
-            'fieldLabel': 'Category',
-            'fieldType': 'text',
-            'fieldName': 'category',
-            'isClass': true,
-            'isRequired': true,
-          },
-        ],
-      },
-      'changeExpensesIncomesAccount': {
-        'title': '__WIZARDS__.TITLES.SELECT_NEW_ACCOUNT',
-        'fields': [
-          {
-            'fieldLabel': '__WIZARDS__.LABELS.ACCOUNT',
-            'fieldType': 'text',
-            'fieldName': 'account',
-            'isClass': true,
-            'isRequired': true,
-            'classDataUrl': DROPDOWNS.finances.accounts,
-          },
-        ],
-        'formBuilderGroupFields': [
-          {
-            'fieldKey': 'account',
-            'fieldValue': '',
-          },
-        ],
-      },
-    };
-
     final config = configs[wizardId];
     if (config == null) {
       throw Exception('Wizard configuration not found for ID: $wizardId');
@@ -152,7 +71,8 @@ class WizardService {
               isRequired: field['isRequired'] as bool,
               isInteger:
                   field['fieldType'] == 'number' && field['isInteger'] == true,
-              classDataUrl: field['classDataUrl'] as String))
+              classDataUrl: field['classDataUrl'] as String,
+              value: field['fieldValue']))
           .toList(),
     );
 
@@ -199,18 +119,21 @@ class WizardService {
         }
       }
 
+      if (!field.isClass) {
+        formData[field.name] = field.value;
+      }
+
       fields.add(WizardField(
-        label: field.label,
-        type: field.type,
-        name: field.name,
-        isClass: field.isClass,
-        isRequired: field.isRequired,
-        options: field.isClass ? options : null,
-        isInteger: field.isInteger,
-      ));
+          label: field.label,
+          type: field.type,
+          name: field.name,
+          isClass: field.isClass,
+          isRequired: field.isRequired,
+          options: field.isClass ? options : null,
+          isInteger: field.isInteger,
+          value: field.value));
     }
 
-    // Show dialog
     if (context.mounted) {
       await showDialog(
         context: context,
@@ -229,13 +152,5 @@ class WizardService {
         ),
       );
     }
-  }
-
-  String hexToRgb(String hex) {
-    hex = hex.replaceAll('#', '');
-    final r = int.parse(hex.substring(0, 2), radix: 16);
-    final g = int.parse(hex.substring(2, 4), radix: 16);
-    final b = int.parse(hex.substring(4, 6), radix: 16);
-    return 'rgb($r, $g, $b)';
   }
 }

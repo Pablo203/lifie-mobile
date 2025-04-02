@@ -28,7 +28,7 @@ class _AccountsPageState extends State<AccountsPage> {
   }
 
   Future<void> getAccounts() async {
-    final response = await FinancesAccountRepository().getAccounts();
+    final response = await FinancesAccountRepository(context).getAccounts();
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
 
@@ -75,7 +75,13 @@ class _AccountsPageState extends State<AccountsPage> {
                     backgroundColor: Colors.green,
                     foregroundColor: Colors.white,
                   ),
-                  onPressed: () {},
+                  onPressed: () async {
+                    final response =
+                        await FinancesAccountRepository(context).addAccount();
+                    if (response) {
+                      await getAccounts();
+                    }
+                  },
                   child: Text(context
                       .tr('__ACTIONS_NAMES__.__FINANCES__.ACTN_ADD_ACCOUNT'))),
             ],
@@ -148,8 +154,9 @@ class _AccountsPageState extends State<AccountsPage> {
                       case 'delete':
                         // Handle delete action
                         _logger.info('Delete account: ${account['name']}');
-                        final response = await FinancesAccountRepository()
-                            .deleteAccount(context, account['id']);
+                        final response =
+                            await FinancesAccountRepository(context)
+                                .deleteAccount(context, account['id']);
                         if (response) {
                           await getAccounts();
                         }

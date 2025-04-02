@@ -9,8 +9,13 @@ import 'package:lifie_mobile/core/api/financesApi/finances_api.dart';
 import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/core/api/user_profile_api.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:http/http.dart' as http;
 
 class Api {
+  final BuildContext context;
+
+  Api({required this.context});
+
   final BaseHttpClient _client = BaseHttpClient();
 
   final AuthApi auth = AuthApi();
@@ -39,5 +44,68 @@ class Api {
       }
     }
     return responseBody;
+  }
+
+  Future<http.Response> saveRecord({
+    required String url,
+    required Map<String, dynamic> body,
+    String? objectId,
+    Map<String, String>? params,
+  }) async {
+    final queryParams = params ?? {};
+
+    try {
+      http.Response response;
+      if (objectId != null) {
+        final uri = Uri.parse(url).replace(queryParameters: queryParams);
+        response = await _client.put(uri, body: body);
+
+        if (response.statusCode == 201) {
+          final responseBody = jsonDecode(response.body);
+          if (context.mounted) {
+            String message = '';
+            if (responseBody == null) {
+              message = '__RESPONSES__.SUCCESS.CREATED.GENERAL';
+            } else {
+              message = responseBody['detail'];
+            }
+            showSnackbar(context, context.tr(message), 'success');
+          }
+        }
+      } else {
+        final uri = Uri.parse(url).replace(queryParameters: queryParams);
+        response = await _client.post(uri, body: body);
+
+        if (response.statusCode == 201) {
+          final responseBody = jsonDecode(response.body);
+          if (context.mounted) {
+            String message = '';
+            if (responseBody == null) {
+              message = '__RESPONSES__.SUCCESS.CREATED.GENERAL';
+            } else {
+              message = responseBody['detail'];
+            }
+            showSnackbar(context, context.tr(message), 'success');
+          }
+        }
+      }
+
+      if (response.statusCode != 201) {
+        final errorBody = jsonDecode(response.body);
+        if (context.mounted) {
+          showSnackbar(context, errorBody['detail'], 'error');
+        }
+
+        return http.Response('', response.statusCode);
+      }
+
+      return response;
+    } catch (e) {
+      if (context.mounted) {
+        showSnackbar(context, e.toString(), 'error');
+      }
+
+      return http.Response('', 500);
+    }
   }
 }

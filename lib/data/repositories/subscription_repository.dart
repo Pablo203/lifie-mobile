@@ -7,7 +7,12 @@ import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class SubscriptionRepository {
-  final Api _api = Api();
+  BuildContext repoContext;
+  late final Api _api;
+
+  SubscriptionRepository(this.repoContext) {
+    _api = Api(context: repoContext);
+  }
 
   startTrialSubscription(BuildContext context, String subscriptionType) async {
     final insideContext = context;

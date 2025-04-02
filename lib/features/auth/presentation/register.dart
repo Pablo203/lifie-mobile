@@ -253,7 +253,7 @@ class _RegisterPageState extends State<RegisterPage> {
           'password2': _passwordConfirmController.text,
           'email': _emailController.text,
         };
-        AuthRepository().register(context, registerForm);
+        AuthRepository(context).register(context, registerForm);
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(

@@ -23,7 +23,8 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
   }
 
   Future<void> fetchUserPreferences() async {
-    final userPreferences = await UserProfileRepository().getUserPreferences();
+    final userPreferences =
+        await UserProfileRepository(context).getUserPreferences();
 
     setState(() {
       if (userPreferences != null) {
@@ -47,7 +48,7 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
             position: PopupMenuPosition.under,
             onSelected: (String action) {
               if (action == 'logout') {
-                AuthRepository().logout(context);
+                AuthRepository(context).logout(context);
               }
               if (action == 'my-profile') {
                 context.go('/user-profile');

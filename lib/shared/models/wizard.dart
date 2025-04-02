@@ -7,6 +7,7 @@ class WizardField {
   final List<WizardOption>? options;
   final bool isInteger;
   final String classDataUrl;
+  final dynamic value;
 
   WizardField(
       {required this.label,
@@ -16,7 +17,8 @@ class WizardField {
       required this.isRequired,
       this.options,
       this.isInteger = false,
-      this.classDataUrl = ''});
+      this.classDataUrl = '',
+      this.value});
 }
 
 class WizardConfig {

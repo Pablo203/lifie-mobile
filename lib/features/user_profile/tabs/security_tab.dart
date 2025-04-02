@@ -35,7 +35,7 @@ class _SecurityTabState extends State<SecurityTab> {
   Future<void> fetch2FAOptions(BuildContext context) async {
     try {
       final List<Map<String, String>> fetchedMethods = [];
-      final methods2FA = await UserProfileRepository().get2FAOptions();
+      final methods2FA = await UserProfileRepository(context).get2FAOptions();
 
       for (final method in methods2FA) {
         final optionName = cast<String>(method['name']);
@@ -61,7 +61,7 @@ class _SecurityTabState extends State<SecurityTab> {
 
   Future<void> fetchUser2FA() async {
     try {
-      final user2FAResponse = await UserProfileRepository().getUser2FA();
+      final user2FAResponse = await UserProfileRepository(context).getUser2FA();
 
       if (mounted) {
         setState(() {
@@ -170,7 +170,7 @@ class _SecurityTabState extends State<SecurityTab> {
             ElevatedButton(
               onPressed: () {
                 if (method2FA != null) {
-                  UserProfileRepository().saveSecurityForm(
+                  UserProfileRepository(context).saveSecurityForm(
                       context, method2FA!, enabled2FACheckboxValue);
                 }
               },

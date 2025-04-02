@@ -11,7 +11,12 @@ import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class UserProfileRepository {
-  final Api _api = Api();
+  BuildContext repoContext;
+  late final Api _api;
+
+  UserProfileRepository(this.repoContext) {
+    _api = Api(context: repoContext);
+  }
 
   Future<dynamic> getUserPreferences() async {
     final response = await _api.userProfile.getUserPreferencesRequest();
@@ -63,7 +68,7 @@ class UserProfileRepository {
       themeModeNotifier.setTheme(ThemeMode.light);
     }
     final insideContext = context;
-    final updated = await UserProfileRepository()
+    final updated = await UserProfileRepository(repoContext)
         .updateUserPrefrences(language, darkModeEnabled);
     if (updated && insideContext.mounted) {
       showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
@@ -80,7 +85,7 @@ class UserProfileRepository {
       return;
     }
 
-    final updated = await UserProfileRepository()
+    final updated = await UserProfileRepository(repoContext)
         .changePassword(password, newPassword, confirmNewPassword);
     if (updated && insideContext.mounted) {
       showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
@@ -133,7 +138,7 @@ class UserProfileRepository {
         await _api.userProfile.deleteUserRequest(username);
     if (deleteUserResponse.statusCode == 200) {
       if (insideContext.mounted) {
-        AuthRepository().logout(insideContext);
+        AuthRepository(repoContext).logout(insideContext);
       }
     }
   }

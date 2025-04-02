@@ -14,7 +14,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final authRepository = AuthRepository();
+  late final AuthRepository authRepository;
+
   bool _isObscured = true;
   final _loginController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -25,6 +26,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
+    authRepository = AuthRepository(context);
     authRepository.otpRequired.addListener(() {
       setState(() {
         showOtpField = authRepository.otpRequired.value;
