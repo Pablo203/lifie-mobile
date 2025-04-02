@@ -6,16 +6,18 @@ import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
 class DashboardRepository {
   BuildContext repoContext;
-  final Api _api = Api();
+  late final Api _api;
 
-  DashboardRepository(this.repoContext);
+  DashboardRepository(this.repoContext) {
+    _api = Api(context: repoContext);
+  }
 
   Future<double> getAccountsState() async {
     final response = await _api.dashboard.getAccountsStateRequest();
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
-        AuthRepository().logout(repoContext);
+        AuthRepository(repoContext).logout(repoContext);
       }
     }
 
@@ -31,7 +33,7 @@ class DashboardRepository {
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
-        AuthRepository().logout(repoContext);
+        AuthRepository(repoContext).logout(repoContext);
       }
     }
 
@@ -47,7 +49,7 @@ class DashboardRepository {
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
-        AuthRepository().logout(repoContext);
+        AuthRepository(repoContext).logout(repoContext);
       }
     }
 
@@ -64,7 +66,7 @@ class DashboardRepository {
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
-        AuthRepository().logout(repoContext);
+        AuthRepository(repoContext).logout(repoContext);
       }
     }
 

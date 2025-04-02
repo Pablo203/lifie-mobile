@@ -116,7 +116,7 @@ class _ChangePasswordTabState extends State<ChangePasswordTab> {
           ),
           ElevatedButton(
             onPressed: () {
-              UserProfileRepository().saveChangePassword(
+              UserProfileRepository(context).saveChangePassword(
                   context,
                   _passwordController.text,
                   _newPasswordController.text,

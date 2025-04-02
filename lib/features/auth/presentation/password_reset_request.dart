@@ -139,7 +139,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
 
   void _restorePassword() {
     if (_formKey.currentState!.validate()) {
-      AuthRepository().restorePassword(context, _emailController.text);
+      AuthRepository(context).restorePassword(context, _emailController.text);
     }
   }
 

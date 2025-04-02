@@ -85,7 +85,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   onPressed: status == 'cancelled'
                       ? null
                       : () {
-                          SubscriptionRepository()
+                          SubscriptionRepository(context)
                               .cancelSubscription(context, subscriptionID);
                         },
                   style: ElevatedButton.styleFrom(
@@ -208,7 +208,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.all(10)),
               onPressed: () {
-                SubscriptionRepository()
+                SubscriptionRepository(context)
                     .startTrialSubscription(context, 'finances');
                 Navigator.of(context).pop();
               },
@@ -221,7 +221,8 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.all(10)),
               onPressed: () {
-                SubscriptionRepository().startSubscription(context, 'finances');
+                SubscriptionRepository(context)
+                    .startSubscription(context, 'finances');
                 Navigator.of(context).pop();
               },
               child: Text(context.tr('__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIBE')),

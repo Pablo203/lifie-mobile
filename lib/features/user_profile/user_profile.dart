@@ -38,7 +38,8 @@ class _UserProfilePageState extends State<UserProfilePage>
   }
 
   Future<void> fetchUserPreferences() async {
-    final userPreferences = await UserProfileRepository().getUserPreferences();
+    final userPreferences =
+        await UserProfileRepository(context).getUserPreferences();
     final storedUsername = await AuthService().getUsername();
 
     setState(() {

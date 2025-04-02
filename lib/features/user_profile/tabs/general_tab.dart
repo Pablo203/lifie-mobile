@@ -120,7 +120,7 @@ class _GeneralTabState extends State<GeneralTab> {
             ),
             ElevatedButton(
               onPressed: () {
-                UserProfileRepository().saveGeneralForm(
+                UserProfileRepository(context).saveGeneralForm(
                     context, selectedLanguage, darkModeEnabled);
               },
               style: ElevatedButton.styleFrom(

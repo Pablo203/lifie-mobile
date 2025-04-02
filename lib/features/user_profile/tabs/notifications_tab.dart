@@ -25,7 +25,8 @@ class _NotificationsTabState extends State<NotificationsTab> {
   }
 
   Future<void> fetchNotifications(BuildContext context) async {
-    final notifications = await UserProfileRepository().getNotifications();
+    final notifications =
+        await UserProfileRepository(context).getNotifications();
     final List<Widget> fetchedNotifications = [];
     if (context.mounted) {
       for (final notification in notifications) {

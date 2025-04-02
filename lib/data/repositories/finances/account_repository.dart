@@ -10,8 +10,13 @@ import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class FinancesAccountRepository {
-  final Api _api = Api();
+  BuildContext repoContext;
+  late final Api _api;
   final WizardService _wizardService = WizardService();
+
+  FinancesAccountRepository(this.repoContext) {
+    _api = Api(context: repoContext);
+  }
 
   Future<Response> getAccounts() async {
     final response = await _api.finances.account.getAccountsRequest();
@@ -28,6 +33,39 @@ class FinancesAccountRepository {
     final response = await _api.finances.account
         .markAccountAsExcludedFromTotalBalanceRequest(accountsIds);
     return response;
+  }
+
+  Future<bool> addAccount() async {
+    await _wizardService.create(repoContext, 'addFinancesAccount');
+
+    final wizardDestroyed = await _wizardService.destroy();
+    print(wizardDestroyed.savedFields);
+
+    if (!wizardDestroyed.save) {
+      return false;
+    }
+
+    final wizardFields = wizardDestroyed.savedFields;
+    final response = await _api.finances.account
+        .getAccountByNameRequest(wizardFields['name']);
+
+    final data = json.decode(response.body)['data'];
+
+    if (data.length > 0) {
+      if (repoContext.mounted) {
+        showSnackbar(
+            repoContext,
+            repoContext.tr('__ACTION_TEXT__.FINANCES.ACCOUNT.ALREADY_EXISTS'),
+            'warning');
+      }
+
+      return false;
+    }
+
+    await _api.saveRecord(
+        url: URLS.finances.accounts.basic, body: wizardFields);
+
+    return true;
   }
 
   Future<bool> deleteAccount(BuildContext context, String accountID) async {

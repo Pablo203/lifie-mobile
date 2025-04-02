@@ -64,12 +64,14 @@ class _LanguageWidgetState extends State<LanguageWidget> {
       }
       return;
     }
-
-    final userPrefrences = await UserProfileRepository().getUserPreferences();
-    if (userPrefrences != null && !isSet) {
-      if (insideContext.mounted) {
-        insideContext.setLocale(Locale(userPrefrences['language']));
-        storeLanguage(userPrefrences['language']);
+    if (insideContext.mounted) {
+      final userPrefrences =
+          await UserProfileRepository(insideContext).getUserPreferences();
+      if (userPrefrences != null && !isSet) {
+        if (insideContext.mounted) {
+          insideContext.setLocale(Locale(userPrefrences['language']));
+          storeLanguage(userPrefrences['language']);
+        }
       }
     }
   }
