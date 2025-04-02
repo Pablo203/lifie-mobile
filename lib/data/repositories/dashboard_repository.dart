@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/core/api/dashboard_api.dart';
+import 'package:lifie_mobile/core/api/api.dart';
 import 'dart:convert';
 
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
 class DashboardRepository {
   BuildContext repoContext;
-  final DashboardApi _dashboardApi = DashboardApi();
+  final Api _api = Api();
 
   DashboardRepository(this.repoContext);
 
   Future<double> getAccountsState() async {
-    final response = await _dashboardApi.getAccountsStateRequest();
+    final response = await _api.dashboard.getAccountsStateRequest();
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
@@ -21,13 +21,13 @@ class DashboardRepository {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      return data['data'];
+      return data['data'] == 0 ? 0.0 : data['data'];
     }
     return 0;
   }
 
   Future<double> getTotalExpensesForMonth() async {
-    final response = await _dashboardApi.getTotalExpensesForMonthRequest();
+    final response = await _api.dashboard.getTotalExpensesForMonthRequest();
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
@@ -37,13 +37,13 @@ class DashboardRepository {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      return data['data'];
+      return data['data'] == 0 ? 0.0 : data['data'];
     }
     return 0;
   }
 
   Future<double> getTotalIncomessForMonth() async {
-    final response = await _dashboardApi.getTotalIncomesForMonthRequest();
+    final response = await _api.dashboard.getTotalIncomesForMonthRequest();
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
@@ -53,13 +53,14 @@ class DashboardRepository {
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
-      return data['data'];
+
+      return data['data'] == 0 ? 0.0 : data['data'];
     }
-    return 0;
+    return 0.0;
   }
 
   Future<dynamic> getDashboardChartData() async {
-    final response = await _dashboardApi.getDashboardChartDataRequest();
+    final response = await _api.dashboard.getDashboardChartDataRequest();
 
     if (response.statusCode == 401) {
       if (repoContext.mounted) {

@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:lifie_mobile/core/api/subscriptions_api.dart';
-import 'package:lifie_mobile/core/api/user_profile_api.dart';
+import 'package:lifie_mobile/core/api/api.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -12,11 +11,10 @@ import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class UserProfileRepository {
-  final UserProfileApi _userProfileApi = UserProfileApi();
-  final SubscriptionsApi _subscriptionsApi = SubscriptionsApi();
+  final Api _api = Api();
 
   Future<dynamic> getUserPreferences() async {
-    final response = await _userProfileApi.getUserPreferencesRequest();
+    final response = await _api.userProfile.getUserPreferencesRequest();
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
@@ -26,7 +24,7 @@ class UserProfileRepository {
   }
 
   Future<dynamic> getUser2FA() async {
-    final response = await _userProfileApi.getUser2FARequest();
+    final response = await _api.userProfile.getUser2FARequest();
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
@@ -37,8 +35,8 @@ class UserProfileRepository {
 
   Future<bool> updateUserPrefrences(
       String language, bool darkModeEnabled) async {
-    final response = await _userProfileApi.updateUserPrefrencesRequest(
-        language, darkModeEnabled);
+    final response = await _api.userProfile
+        .updateUserPrefrencesRequest(language, darkModeEnabled);
 
     if (response.statusCode == 200) {
       return true;
@@ -48,8 +46,8 @@ class UserProfileRepository {
 
   Future<bool> changePassword(String currentPassword, String newPassword,
       String newPasswordRepeat) async {
-    final response = await _userProfileApi.changePasswordRequest(
-        currentPassword, newPassword, newPasswordRepeat);
+    final response = await _api.userProfile
+        .changePasswordRequest(currentPassword, newPassword, newPasswordRepeat);
 
     if (response.statusCode == 200) {
       return true;
@@ -126,13 +124,13 @@ class UserProfileRepository {
     }
 
     final cancelSubscriptions =
-        await _subscriptionsApi.cancelAllUserSubscriptionsRequest();
+        await _api.subscription.cancelAllUserSubscriptionsRequest();
     if (cancelSubscriptions.statusCode != 200) {
       return;
     }
 
     final deleteUserResponse =
-        await _userProfileApi.deleteUserRequest(username);
+        await _api.userProfile.deleteUserRequest(username);
     if (deleteUserResponse.statusCode == 200) {
       if (insideContext.mounted) {
         AuthRepository().logout(insideContext);
@@ -145,7 +143,7 @@ class UserProfileRepository {
     final insideContext = context;
 
     final response =
-        await _userProfileApi.updateUser2FARequest(method2FA, enabled2FA);
+        await _api.userProfile.updateUser2FARequest(method2FA, enabled2FA);
 
     if (response.statusCode != 200) {
       return;
@@ -160,7 +158,7 @@ class UserProfileRepository {
     }
 
     if (data['user_2fa_type'] == '__COMPONENTS__.USER_PROFILE.TOPT_METHOD') {
-      final qrCodeResponse = await _userProfileApi.getTotpQrCode();
+      final qrCodeResponse = await _api.userProfile.getTotpQrCode();
 
       var qrData = json.decode(qrCodeResponse.body);
 
@@ -176,7 +174,7 @@ class UserProfileRepository {
   }
 
   getNotifications() async {
-    final response = await _userProfileApi.getNotificationsRequest();
+    final response = await _api.userProfile.getNotificationsRequest();
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       return data['data'];
@@ -185,7 +183,7 @@ class UserProfileRepository {
   }
 
   get2FAOptions() async {
-    final response = await _userProfileApi.get2FAOptionsRequest();
+    final response = await _api.userProfile.get2FAOptionsRequest();
 
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
