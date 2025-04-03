@@ -27,6 +27,7 @@ class _NotificationsTabState extends State<NotificationsTab> {
   Future<void> fetchNotifications(BuildContext context) async {
     final notifications =
         await UserProfileRepository(context).getNotifications();
+
     final List<Widget> fetchedNotifications = [];
     if (context.mounted) {
       for (final notification in notifications) {
@@ -53,7 +54,8 @@ class _NotificationsTabState extends State<NotificationsTab> {
                 Expanded(
                   flex: 3,
                   child: Text(
-                    context.tr(notification['message']),
+                    context.tr(notification['message']) +
+                        notification['extra_info'],
                     softWrap: true,
                   ),
                 ),
