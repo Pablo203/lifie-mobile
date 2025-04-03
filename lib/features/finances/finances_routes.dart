@@ -9,6 +9,7 @@ import 'package:lifie_mobile/features/finances/pages/finances_settings_page.dart
 import 'package:lifie_mobile/features/finances/pages/incomes_page.dart';
 import 'package:lifie_mobile/features/finances/pages/reccuring_expenses_page.dart';
 import 'package:lifie_mobile/features/finances/pages/summaries_page.dart';
+import 'package:lifie_mobile/shared/widgets/edit_widget.dart';
 
 final financesRoutes = [
   GoRoute(
@@ -50,5 +51,12 @@ final financesRoutes = [
   GoRoute(
     path: '/finances/settings',
     builder: (context, state) => FinancesSettingsPage(),
+  ),
+  GoRoute(
+    path: '/finances/accounts/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesAccounts');
+    },
   ),
 ];

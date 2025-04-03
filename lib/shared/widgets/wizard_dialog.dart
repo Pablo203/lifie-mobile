@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/models/wizard.dart';
+import 'package:lifie_mobile/utils/color_utils.dart';
 
 class WizardDialog extends StatefulWidget {
   final String title;
@@ -112,7 +113,7 @@ class _WizardDialogState extends State<WizardDialog> {
   void _save() {
     if (_checkRequiredFields()) {
       if (_formData.containsKey('color')) {
-        _formData['color'] = hexToRgb(_formData['color']);
+        _formData['color'] = ColorUtils().hexToRgb(_formData['color']);
       }
       widget.onSave(_formData);
       Navigator.of(context).pop();
@@ -232,13 +233,5 @@ class _WizardDialogState extends State<WizardDialog> {
           },
         );
     }
-  }
-
-  String hexToRgb(String hex) {
-    hex = hex.replaceAll('#', '');
-    final r = int.parse(hex.substring(0, 2), radix: 16);
-    final g = int.parse(hex.substring(2, 4), radix: 16);
-    final b = int.parse(hex.substring(4, 6), radix: 16);
-    return 'rgb($r, $g, $b)';
   }
 }

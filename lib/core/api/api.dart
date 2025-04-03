@@ -9,7 +9,7 @@ import 'package:lifie_mobile/core/api/financesApi/finances_api.dart';
 import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/core/api/user_profile_api.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
-import 'package:http/http.dart' as http;
+import 'package:http/http.dart';
 
 class Api {
   final BuildContext context;
@@ -46,7 +46,7 @@ class Api {
     return responseBody;
   }
 
-  Future<http.Response> saveRecord({
+  Future<Response> saveRecord({
     required String url,
     required Map<String, dynamic> body,
     String? objectId,
@@ -55,12 +55,12 @@ class Api {
     final queryParams = params ?? {};
 
     try {
-      http.Response response;
+      Response response;
       if (objectId != null) {
         final uri = Uri.parse(url).replace(queryParameters: queryParams);
         response = await _client.put(uri, body: body);
 
-        if (response.statusCode == 201) {
+        if (response.statusCode == 200) {
           final responseBody = jsonDecode(response.body);
           if (context.mounted) {
             String message = '';
@@ -90,13 +90,13 @@ class Api {
         }
       }
 
-      if (response.statusCode != 201) {
+      if (response.statusCode != 201 && response.statusCode != 200) {
         final errorBody = jsonDecode(response.body);
         if (context.mounted) {
           showSnackbar(context, errorBody['detail'], 'error');
         }
 
-        return http.Response('', response.statusCode);
+        return Response('', response.statusCode);
       }
 
       return response;
@@ -105,7 +105,12 @@ class Api {
         showSnackbar(context, e.toString(), 'error');
       }
 
-      return http.Response('', 500);
+      return Response('', 500);
     }
+  }
+
+  Future<Response> getEditObjectByID(String url, String? objectId) async {
+    final uri = Uri.parse(objectId == null ? url : '$url$objectId');
+    return _client.get(uri);
   }
 }

@@ -1,7 +1,7 @@
 import 'dart:convert';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
@@ -99,8 +99,8 @@ class _AccountsPageState extends State<AccountsPage> {
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          // Handle tap here
-          _logger.info('Account tapped: ${account['name']}');
+          final accountID = account['id'];
+          context.go('/finances/accounts/$accountID');
         },
         child: Container(
           padding: EdgeInsets.all(8),

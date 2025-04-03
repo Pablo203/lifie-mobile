@@ -4,10 +4,14 @@ class Finances {
   const Finances();
 
   final Accounts accounts = const Accounts();
+  final String accountsTransfers = '$baseApiUrl/finances/accounts-transfers/';
+  final String budgets = '$baseApiUrl/finances/budgets/';
   final Categories categories = const Categories();
+  final Credits credits = const Credits();
   final Expenses expenses = const Expenses();
   final Incomes incomes = const Incomes();
-
+  final String reccuringExpenses = '$baseApiUrl/finances/reccuring-expenses/';
+  final Summaries summaries = const Summaries();
   final String userPrefrences = '$baseApiUrl/finances/user-preferences/';
 }
 
@@ -30,6 +34,15 @@ class Categories {
   final String byName = '$baseApiUrl/finances/categories/by-name/';
   final String expenses = '$baseApiUrl/finances/categories/expenses/';
   final String incomes = '$baseApiUrl/finances/categories/incomes/';
+}
+
+class Credits {
+  const Credits();
+
+  final String basic = '$baseApiUrl/finances/credits/';
+  final String details = '$baseApiUrl/finances/credits/details/';
+  final String markAsPaid = '$baseApiUrl/finances/credits/paid-for-month/mark/';
+  final String payments = '$baseApiUrl/finances/credits/payments/';
 }
 
 class Expenses {
@@ -65,4 +78,17 @@ class Incomes {
 
   final String getTotalFromMonth =
       '$baseApiUrl/finances/incomes/get-total-from-month';
+}
+
+class Summaries {
+  const Summaries();
+
+  final String accountsExpenses =
+      '$baseApiUrl/finances/summaries/accounts-expenses/';
+  final String accountsIncomes =
+      '$baseApiUrl/finances/summaries/accounts-incomes/';
+  final String categoriesExpenses =
+      '$baseApiUrl/finances/summaries/categories-expenses/';
+  final String categoriesIncomes =
+      '$baseApiUrl/finances/summaries/categories-incomes/';
 }

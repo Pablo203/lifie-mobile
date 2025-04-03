@@ -1,0 +1,329 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/core/api/api.dart';
+import 'package:lifie_mobile/shared/models/edit.dart';
+import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
+import 'package:lifie_mobile/shared/config/edit_config.dart';
+import 'dart:convert';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
+import 'package:lifie_mobile/utils/color_utils.dart';
+
+class EditWidget extends StatefulWidget {
+  final String? objectID;
+  final String? editConfigID;
+
+  const EditWidget({
+    Key? key,
+    this.objectID,
+    this.editConfigID,
+  }) : super(key: key);
+
+  @override
+  State<EditWidget> createState() => _EditWidgetState();
+}
+
+class _EditWidgetState extends State<EditWidget> {
+  late Api _api;
+  late EditConfig editConfig;
+  bool isLoading = true;
+  String? error;
+  final _formKey = GlobalKey<FormState>();
+  final Map<String, TextEditingController> _controllers = {};
+  final Map<String, bool> _booleanValues = {};
+  final Map<String, Color> _colorValues = {};
+  Map<String, dynamic>? _initialValues;
+
+  @override
+  void initState() {
+    super.initState();
+    _api = Api(context: context);
+  }
+
+  Future<void> _setInitialValues() async {
+    if (widget.objectID != null) {
+      try {
+        final response =
+            await _api.getEditObjectByID(editConfig.baseUrl, widget.objectID);
+        if (response.statusCode == 200) {
+          final data = json.decode(response.body)['data'][0];
+          setState(() {
+            _initialValues = data;
+            for (var field in editConfig.fields) {
+              if (_initialValues?.containsKey(field.name) ?? false) {
+                if (field.type == 'text') {
+                  _controllers[field.name]?.text =
+                      _initialValues![field.name].toString();
+                } else if (field.type == 'checkbox') {
+                  _booleanValues[field.name] =
+                      _initialValues![field.name] as bool;
+                } else if (field.type == 'color') {
+                  final colorStr = _initialValues![field.name].toString();
+                  if (colorStr.startsWith('rgb(')) {
+                    final rgb = colorStr
+                        .substring(4, colorStr.length - 1)
+                        .split(',')
+                        .map(int.parse)
+                        .toList();
+                    _colorValues[field.name] =
+                        Color.fromRGBO(rgb[0], rgb[1], rgb[2], 1);
+                  } else {
+                    _colorValues[field.name] =
+                        Color(int.parse('0xFF$colorStr'));
+                  }
+                }
+              }
+            }
+          });
+        } else {
+          setState(() => error = 'Failed to load initial values');
+        }
+      } catch (e) {
+        setState(() => error = e.toString());
+      }
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.editConfigID != null) {
+      getEditConfig(widget.editConfigID!).then((config) {
+        if (mounted) {
+          setState(() {
+            editConfig = config;
+            isLoading = false;
+          });
+          _setInitialValues();
+        }
+      }).catchError((error) {
+        if (mounted) {
+          setState(() {
+            this.error = error.toString();
+            isLoading = false;
+          });
+        }
+      });
+    } else {
+      setState(() {
+        error = 'Edit configuration ID is required';
+        isLoading = false;
+      });
+    }
+  }
+
+  Future<EditConfig> getEditConfig(String editConfigID) async {
+    final config = editConfigs[widget.editConfigID];
+    if (config == null) {
+      throw Exception('Edit configuration not found for ID: $editConfigID');
+    }
+
+    final editConfig = EditConfig(
+        baseUrl: config['baseUrl'] as String,
+        goBackPath: config['goBackPath'] as String,
+        rerouteOnCancel: config['rerouteOnCancel'] as String,
+        modalTitle: config['modalTitle'] as String,
+        checkNameUrl: config['checkNameUrl'] as String,
+        fields: (config['fields'] as List)
+            .map((field) => EditField(
+                label: context.tr(field['fieldLabel'] as String),
+                type: field['fieldType'] as String,
+                name: field['fieldName'] as String,
+                isClass: field['isClass'] as bool,
+                isRequired: field['isRequired'] as bool,
+                classDataUrl: field['classDataUrl'] as String))
+            .toList());
+
+    return editConfig;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseLoggedWidget(
+        body: Center(
+            child: isLoading
+                ? const CircularProgressIndicator()
+                : error != null
+                    ? Text(error!)
+                    : editView()));
+  }
+
+  editView() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextButton(
+          onPressed: () {
+            context.go(editConfig.goBackPath);
+          },
+          child: Icon(Icons.arrow_back),
+        ),
+        editFields(),
+        Container(
+          margin: EdgeInsets.all(16),
+          child: ElevatedButton(
+            onPressed: isLoading ? null : _handleSubmit,
+            child: Text('Submit'),
+          ),
+        ),
+      ],
+    );
+  }
+
+  editFields() {
+    return Container(
+        margin: EdgeInsets.only(top: 16, left: 16, right: 16),
+        child: Form(
+            key: _formKey,
+            child: Column(
+              spacing: 16,
+              children: editConfig.fields.map<Widget>((field) {
+                if (field.type == 'text') {
+                  return textField(field);
+                } else if (field.type == 'checkbox') {
+                  return booleanField(field);
+                } else if (field.type == 'color') {
+                  return colorField(field);
+                }
+                return Container();
+              }).toList(),
+            )));
+  }
+
+  void _showColorPicker(EditField field) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(field.label),
+        content: SingleChildScrollView(
+          child: ColorPicker(
+            pickerColor: _colorValues[field.name] ?? Colors.white,
+            onColorChanged: (color) {
+              setState(() {
+                _colorValues[field.name] = color;
+              });
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  colorField(EditField field) {
+    return InkWell(
+      onTap: () => _showColorPicker(field),
+      child: Container(
+        padding: EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: Row(
+          children: [
+            Text(field.isRequired ? '${field.label}*' : field.label),
+            Spacer(),
+            Container(
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                color: _colorValues[field.name] ?? Colors.white,
+                border: Border.all(color: Colors.grey),
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  booleanField(EditField field) {
+    return CheckboxListTile(
+      title: Text(
+        field.isRequired ? '${field.label}*' : field.label,
+        overflow: TextOverflow.ellipsis,
+      ),
+      value: _booleanValues[field.name] ?? false,
+      onChanged: (value) => _changeCheckboxValue(field.name),
+    );
+  }
+
+  textField(EditField field) {
+    if (!_controllers.containsKey(field.name)) {
+      _controllers[field.name] = TextEditingController();
+    }
+    return TextFormField(
+      controller: _controllers[field.name],
+      decoration: InputDecoration(
+        labelText: field.label,
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _handleSubmit() async {
+    final insideContext = context;
+    if (_formKey.currentState?.validate() ?? false) {
+      setState(() => isLoading = true);
+      try {
+        final formData = <String, dynamic>{};
+        for (var field in editConfig.fields) {
+          if (field.type == 'text') {
+            formData[field.name] = _controllers[field.name]?.text;
+          } else if (field.type == 'checkbox') {
+            formData[field.name] = _booleanValues[field.name] ?? false;
+          } else if (field.type == 'color') {
+            final color = _colorValues[field.name]
+                    ?.value
+                    .toRadixString(16)
+                    .substring(2) ??
+                'ffffff';
+            formData[field.name] = ColorUtils().hexToRgb(color);
+          }
+        }
+        formData['id'] = widget.objectID;
+        await _api.saveRecord(
+            url: editConfig.rerouteOnCancel,
+            body: formData,
+            objectId: widget.objectID);
+        if (insideContext.mounted) {
+          insideContext.go(editConfig.goBackPath);
+        }
+      } catch (e) {
+        setState(() => error = e.toString());
+      } finally {
+        setState(() => isLoading = false);
+      }
+    }
+  }
+
+  void _changeCheckboxValue(String fieldName) {
+    setState(() {
+      _booleanValues[fieldName] = !(_booleanValues[fieldName] ?? false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _controllers.values.forEach((controller) => controller.dispose());
+    super.dispose();
+  }
+}
