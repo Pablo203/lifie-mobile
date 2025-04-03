@@ -1,0 +1,475 @@
+import 'package:lifie_mobile/core/utils/urls.dart';
+
+final editConfigs = {
+  'financesCategories': {
+    'baseUrl': URLS.finances.categories.byID,
+    'rerouteOnCancel': URLS.finances.categories.basic,
+    'modalTitle': '__EDITS__.TITLE.FINANCES.CATEGORIES',
+    'checkNameUrl': URLS.finances.categories.byName,
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.NAME',
+        'fieldType': 'text',
+        'fieldName': 'name',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.COLOR',
+        'fieldType': 'color',
+        'fieldName': 'color',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'name',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'color',
+        'fieldValue': '',
+      },
+    ],
+  },
+  'financesIncomes': {
+    'baseUrl': URLS.finances.incomes.basic,
+    'rerouteOnCancel': URLS.finances.incomes.basic,
+    'modalTitle': '__EDITS__.TITLE.finances.incomes',
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.DESCRIPTION',
+        'fieldType': 'text',
+        'fieldName': 'description',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.DATE',
+        'fieldType': 'date',
+        'fieldName': 'date',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.ACCOUNT',
+        'fieldType': 'text',
+        'fieldName': 'account',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.accounts,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.CATEGORY',
+        'fieldType': 'text',
+        'fieldName': 'category',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.categories,
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'description',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'amount',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'date',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'account',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'category',
+        'fieldValue': '',
+      },
+    ],
+  },
+  'financesExpenses': {
+    'baseUrl': URLS.finances.expenses.basic,
+    'rerouteOnCancel': URLS.finances.expenses.basic,
+    'modalTitle': '__EDITS__.TITLE.finances.EXPENSES',
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.DESCRIPTION',
+        'fieldType': 'text',
+        'fieldName': 'description',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.DATE',
+        'fieldType': 'date',
+        'fieldName': 'date',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.ACCOUNT',
+        'fieldType': 'text',
+        'fieldName': 'account',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.accounts,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.CATEGORY',
+        'fieldType': 'text',
+        'fieldName': 'category',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.categories,
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'description',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'amount',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'date',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'account',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'category',
+        'fieldValue': '',
+      },
+    ],
+  },
+  'financesAccounts': {
+    'baseUrl': URLS.finances.accounts.byID,
+    'goBackPath': '/finances/accounts/',
+    'rerouteOnCancel': URLS.finances.accounts.basic,
+    'modalTitle': '__EDITS__.TITLE.finances.accounts',
+    'checkNameUrl': URLS.finances.accounts.byName,
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.NAME',
+        'fieldType': 'text',
+        'fieldName': 'name',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.EXCLUDE_FROM_BALANCE',
+        'fieldType': 'checkbox',
+        'fieldName': 'exclude_from_total_balance',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.COLOR',
+        'fieldType': 'color',
+        'fieldName': 'color',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'name',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'exclude_from_total_balance',
+        'fieldValue': false,
+      },
+      {
+        'fieldKey': 'color',
+        'fieldValue': '',
+      },
+    ],
+  },
+  'financesBudgets': {
+    'baseUrl': URLS.finances.budgets,
+    'rerouteOnCancel': URLS.finances.budgets,
+    'modalTitle': '__EDITS__.TITLE.finances.BUDGETS',
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.CATEGORY',
+        'fieldType': 'text',
+        'fieldName': 'category',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.categories,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'category',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'amount',
+        'fieldValue': '',
+      },
+    ],
+  },
+  'financesCredits': {
+    'baseUrl': URLS.finances.credits.basic,
+    'rerouteOnCancel': URLS.finances.credits.basic,
+    'modalTitle': '__EDITS__.TITLE.finances.CREDITS',
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.NAME',
+        'fieldType': 'text',
+        'fieldName': 'name',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.PAYMENTS_LEFT',
+        'fieldType': 'number',
+        'fieldName': 'payments_left',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.ACCOUNT',
+        'fieldType': 'text',
+        'fieldName': 'account',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.accounts,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.CATEGORY',
+        'fieldType': 'text',
+        'fieldName': 'category',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.categories,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.DAY_OF_MONTH',
+        'fieldType': 'text',
+        'fieldName': 'day_of_month_to_charge',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.daysOfMonth,
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'amount',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'name',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'payments_left',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'account',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'category',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'day_of_month_to_charge',
+        'fieldValue': '',
+      },
+    ],
+  },
+  'financesReccuringExpenses': {
+    'baseUrl': URLS.finances.reccuringExpenses,
+    'rerouteOnCancel': URLS.finances.reccuringExpenses,
+    'modalTitle': '__EDITS__.TITLE.finances.RECCURING_EXPENSES',
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.NAME',
+        'fieldType': 'text',
+        'fieldName': 'name',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.ACCOUNT',
+        'fieldType': 'text',
+        'fieldName': 'account',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.accounts,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.CATEGORY',
+        'fieldType': 'text',
+        'fieldName': 'category',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.categories,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.DAY_OF_MONTH',
+        'fieldType': 'text',
+        'fieldName': 'day_of_month_to_charge',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.daysOfMonth,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.IS_ACTIVE',
+        'fieldType': 'checkbox',
+        'fieldName': 'is_active',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'amount',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'name',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'account',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'category',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'day_of_month_to_charge',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'is_active',
+        'fieldValue': false,
+      },
+    ],
+  },
+  'financesAccountsTransfers': {
+    'baseUrl': URLS.finances.accountsTransfers,
+    'rerouteOnCancel': URLS.finances.accountsTransfers,
+    'modalTitle': '__EDITS__.TITLE.finances.accounts_TRANSFERS',
+    'fields': [
+      {
+        'fieldLabel': '__EDITS__.LABELS.FROM_ACCOUNT',
+        'fieldType': 'text',
+        'fieldName': 'from_account',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.accounts,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.TO_ACCOUNT',
+        'fieldType': 'text',
+        'fieldName': 'to_account',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.accounts,
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.DATE_OF_TRANSFER',
+        'fieldType': 'date',
+        'fieldName': 'date_of_transfer',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+    ],
+    'formBuilderGroupFields': [
+      {
+        'fieldKey': 'from_account',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'to_account',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'amount',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'date_of_transfer',
+        'fieldValue': '',
+      },
+    ],
+  },
+};
