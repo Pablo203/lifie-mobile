@@ -20,8 +20,8 @@ class _AppDrawerState extends State<AppDrawer> {
 
   @override
   void initState() {
-    checkSubscriptions();
     super.initState();
+    checkSubscriptions();
   }
 
   checkSubscriptions() async {

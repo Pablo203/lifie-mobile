@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
@@ -17,6 +18,10 @@ class CategoriesPage extends StatefulWidget {
 class _CategoriesPageState extends State<CategoriesPage> {
   final _logger = AppLogger();
 
+  bool enableDelete = false;
+  bool enableDetails = false;
+  bool enableEdit = false;
+
   bool isLoading = true;
   String? error;
   List<dynamic> categories = [];
@@ -24,8 +29,24 @@ class _CategoriesPageState extends State<CategoriesPage> {
   @override
   void initState() {
     super.initState();
+
+    checkSubscriptions();
     getCategories();
+
     isLoading = false;
+  }
+
+  Future<void> checkSubscriptions() async {
+    final response = await SubscriptionsApi().getSubscriptionsRequest();
+    var data = json.decode(response.body);
+    var subscriptionsData = data['data'][0];
+    final bool isFinanceSubscription = subscriptionsData['finances'];
+
+    setState(() {
+      enableDelete = isFinanceSubscription;
+      enableDetails = isFinanceSubscription;
+      enableEdit = isFinanceSubscription;
+    });
   }
 
   Future<void> getCategories() async {
@@ -96,15 +117,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
     final String color = category['color'];
     final List<String> rgb = color.substring(4, color.length - 1).split(', ');
 
-    final enableDelete = true;
-    final enableDetails = true;
-
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
           final categoryID = category['id'];
-          context.go('/finances/categories/$categoryID');
+          if (enableEdit) {
+            context.go('/finances/categories/$categoryID');
+          }
         },
         child: Container(
           padding: EdgeInsets.all(8),
@@ -141,7 +161,6 @@ class _CategoriesPageState extends State<CategoriesPage> {
                   onSelected: (value) async {
                     switch (value) {
                       case 'details':
-                        // Handle details action
                         _logger
                             .info('Details for account: ${category['name']}');
                         break;
