@@ -32,7 +32,10 @@
       "OPERATION_CANNOT_BE_UNDONE": "Ta operacja nie może być cofnięta",
       "DELETE_RECORD": "Usunąć rekord?",
       "DELETE": "Usuń",
-      "CANCEL": "Anuluj"
+      "CANCEL": "Anuluj",
+      "SAVE": "Zapisz",
+      "DONE": "Gotowe",
+      "PICK_COLOR": "Wybierz kolor"
     },
     "FINANCES": {
       "ACCOUNT": {

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/models/wizard.dart';
 import 'package:lifie_mobile/utils/color_utils.dart';
@@ -157,12 +158,12 @@ class _WizardDialogState extends State<WizardDialog> {
               children: [
                 TextButton(
                   onPressed: _cancel,
-                  child: const Text('Cancel'),
+                  child: Text(context.tr('__ACTION_TEXT__.GENERAL.CANCEL')),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
                   onPressed: _save,
-                  child: const Text('Save'),
+                  child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
                 ),
               ],
             ),
@@ -218,6 +219,62 @@ class _WizardDialogState extends State<WizardDialog> {
           keyboardType: TextInputType.number,
           onChanged: (value) => _onInput(field.name, value),
           onEditingComplete: () => _onBlur(field.name),
+        );
+      case 'color':
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              field.isRequired ? '${field.label}*' : field.label,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            GestureDetector(
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: Text(
+                          context.tr('__ACTION_TEXT__.GENERAL.PICK_COLOR')),
+                      content: SingleChildScrollView(
+                        child: ColorPicker(
+                          pickerColor: ColorUtils()
+                              .hexToColor(_formData[field.name] ?? '#000000'),
+                          onColorChanged: (color) {
+                            setState(() {
+                              _formData[field.name] =
+                                  color.value.toRadixString(16).substring(2);
+                            });
+                          },
+                          pickerAreaHeightPercent: 0.8,
+                        ),
+                      ),
+                      actions: <Widget>[
+                        TextButton(
+                          child:
+                              Text(context.tr('__ACTION_TEXT__.GENERAL.DONE')),
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          },
+                        ),
+                      ],
+                    );
+                  },
+                );
+              },
+              child: Container(
+                width: double.infinity,
+                height: 50,
+                decoration: BoxDecoration(
+                  color: ColorUtils()
+                      .hexToColor(_formData[field.name] ?? '#000000'),
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: Colors.grey),
+                ),
+              ),
+            ),
+          ],
         );
       default:
         return TextFormField(

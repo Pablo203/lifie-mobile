@@ -32,7 +32,10 @@
       "OPERATION_CANNOT_BE_UNDONE": "This operation can't be undone",
       "DELETE_RECORD": "Delete record?",
       "DELETE": "Delete",
-      "CANCEL": "Cancel"
+      "CANCEL": "Cancel",
+      "SAVE": "Save",
+      "DONE": "Done",
+      "PICK_COLOR": "Pick a color"
     },
     "FINANCES": {
       "ACCOUNT": {
