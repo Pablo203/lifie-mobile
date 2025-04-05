@@ -3,6 +3,7 @@ import 'package:lifie_mobile/core/utils/urls.dart';
 final editConfigs = {
   'financesCategories': {
     'baseUrl': URLS.finances.categories.byID,
+    'goBackPath': '/finances/categories/',
     'rerouteOnCancel': URLS.finances.categories.basic,
     'modalTitle': '__EDITS__.TITLE.FINANCES.CATEGORIES',
     'checkNameUrl': URLS.finances.categories.byName,
@@ -177,7 +178,7 @@ final editConfigs = {
     'baseUrl': URLS.finances.accounts.byID,
     'goBackPath': '/finances/accounts/',
     'rerouteOnCancel': URLS.finances.accounts.basic,
-    'modalTitle': '__EDITS__.TITLE.finances.accounts',
+    'modalTitle': '__EDITS__.TITLE.FINANCES.ACCOUNTS',
     'checkNameUrl': URLS.finances.accounts.byName,
     'fields': [
       {
