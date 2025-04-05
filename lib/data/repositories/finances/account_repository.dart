@@ -39,7 +39,6 @@ class FinancesAccountRepository {
     await _wizardService.create(repoContext, 'addFinancesAccount');
 
     final wizardDestroyed = await _wizardService.destroy();
-    print(wizardDestroyed.savedFields);
 
     if (!wizardDestroyed.save) {
       return false;
@@ -68,16 +67,16 @@ class FinancesAccountRepository {
     return true;
   }
 
-  Future<bool> deleteAccount(BuildContext context, String accountID) async {
+  Future<bool> deleteAccount(String accountID) async {
     final prefrences = await _api.finances.getUserPrefrences();
     final prefrencesData = json.decode(prefrences.body);
     final defaultFinanceAccount = prefrencesData['data'][0]['finance_account'];
 
     if (defaultFinanceAccount == accountID) {
-      if (context.mounted) {
+      if (repoContext.mounted) {
         showSnackbar(
-            context,
-            context
+            repoContext,
+            repoContext
                 .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.ACCOUNT_SET_AS_DEFAULT'),
             'warning');
       }
@@ -85,15 +84,15 @@ class FinancesAccountRepository {
       return false;
     }
 
-    if (context.mounted) {
+    if (repoContext.mounted) {
       final response = await showConfirmationDialog(
-          context: context,
-          title: context
+          context: repoContext,
+          title: repoContext
               .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.DELETE_ACCOUNT_QUESTION'),
-          message:
-              context.tr('__ACTION_TEXT__.GENERAL.OPERATION_CANNOT_BE_UNDONE'),
-          confirmButton: context.tr('__ACTION_TEXT__.GENERAL.DELETE'),
-          cancelButton: context.tr('__ACTION_TEXT__.GENERAL.CANCEL'));
+          message: repoContext
+              .tr('__ACTION_TEXT__.GENERAL.OPERATION_CANNOT_BE_UNDONE'),
+          confirmButton: repoContext.tr('__ACTION_TEXT__.GENERAL.DELETE'),
+          cancelButton: repoContext.tr('__ACTION_TEXT__.GENERAL.CANCEL'));
 
       if (!response) {
         return response;
@@ -107,10 +106,10 @@ class FinancesAccountRepository {
     final accounts = json.decode(accountsDropdown.body)['data'].length;
 
     if (accounts == 1 || accounts == 0) {
-      if (context.mounted) {
+      if (repoContext.mounted) {
         showSnackbar(
-            context,
-            context
+            repoContext,
+            repoContext
                 .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.ONLY_ONE_ACCOUNT_LEFT'),
             'warning');
       } else {
@@ -147,30 +146,31 @@ class FinancesAccountRepository {
       }
     }
 
-    if (questionMessage == '' && context.mounted) {
+    if (questionMessage == '' && repoContext.mounted) {
       await _api.deleteRecord(
-          context, URLS.finances.accounts.basic, accountID, 'account_id');
+          repoContext, URLS.finances.accounts.basic, accountID, 'account_id');
       return true;
     }
 
-    if (context.mounted) {
+    if (repoContext.mounted) {
       final response = await showConfirmationDialog(
-          context: context,
-          title: context.tr(questionTitle),
-          message: context.tr(questionMessage),
-          confirmButton: context.tr('__ACTION_TEXT__.FINANCES.ACCOUNT.DELETE'),
-          cancelButton:
-              context.tr('__ACTION_TEXT__.FINANCES.ACCOUNT.CHANGE_ACCOUNT'));
+          context: repoContext,
+          title: repoContext.tr(questionTitle),
+          message: repoContext.tr(questionMessage),
+          confirmButton:
+              repoContext.tr('__ACTION_TEXT__.FINANCES.ACCOUNT.DELETE'),
+          cancelButton: repoContext
+              .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.CHANGE_ACCOUNT'));
 
-      if (response && context.mounted) {
+      if (response && repoContext.mounted) {
         await _api.deleteRecord(
-            context, URLS.finances.accounts.basic, accountID, 'account_id');
+            repoContext, URLS.finances.accounts.basic, accountID, 'account_id');
         return true;
       }
     }
 
-    if (context.mounted) {
-      await _wizardService.create(context, 'changeExpensesIncomesAccount',
+    if (repoContext.mounted) {
+      await _wizardService.create(repoContext, 'changeExpensesIncomesAccount',
           excludeId: accountID);
     }
 
@@ -188,11 +188,11 @@ class FinancesAccountRepository {
     }
     if (incomes.length > 0) {
       await _api.finances.income
-          .changeExpensesAccountOnDeleteRequest(accountID, newAccountID);
+          .changeIncomesAccountOnDeleteRequest(accountID, newAccountID);
     }
-    if (context.mounted) {
+    if (repoContext.mounted) {
       await _api.deleteRecord(
-          context, URLS.finances.accounts.basic, accountID, 'account_id');
+          repoContext, URLS.finances.accounts.basic, accountID, 'account_id');
     }
 
     return true;

@@ -152,11 +152,9 @@ class _AccountsPageState extends State<AccountsPage> {
                         _logger.info('Details for account: ${account['name']}');
                         break;
                       case 'delete':
-                        // Handle delete action
-                        _logger.info('Delete account: ${account['name']}');
                         final response =
                             await FinancesAccountRepository(context)
-                                .deleteAccount(context, account['id']);
+                                .deleteAccount(account['id']);
                         if (response) {
                           await getAccounts();
                         }

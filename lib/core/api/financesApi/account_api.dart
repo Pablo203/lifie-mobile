@@ -31,9 +31,4 @@ class AccountApi {
     final url = Uri.parse(URLS.finances.accounts.basic);
     return _client.get(url);
   }
-
-  Future<Response> deleteAccountRequest(String accountId) async {
-    final url = Uri.parse('${URLS.finances.accounts.basic}$accountId');
-    return _client.delete(url);
-  }
 }

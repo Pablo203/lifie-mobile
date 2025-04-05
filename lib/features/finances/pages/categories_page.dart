@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
@@ -75,7 +76,13 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     backgroundColor: Colors.green,
                     foregroundColor: Colors.white,
                   ),
-                  onPressed: () {},
+                  onPressed: () async {
+                    final response =
+                        await FinancesCategoryRepository(context).addCategory();
+                    if (response) {
+                      await getCategories();
+                    }
+                  },
                   child: Text(context
                       .tr('__ACTIONS_NAMES__.__FINANCES__.ACTN_ADD_CATEGORY'))),
             ],
@@ -96,8 +103,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          // Handle tap here
-          _logger.info('Category tapped: ${category['name']}');
+          final categoryID = category['id'];
+          context.go('/finances/categories/$categoryID');
         },
         child: Container(
           padding: EdgeInsets.all(8),
@@ -131,7 +138,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
               if (enableDelete || enableDetails)
                 PopupMenuButton<String>(
                   icon: const Icon(Icons.more_vert),
-                  onSelected: (value) {
+                  onSelected: (value) async {
                     switch (value) {
                       case 'details':
                         // Handle details action
@@ -139,8 +146,12 @@ class _CategoriesPageState extends State<CategoriesPage> {
                             .info('Details for account: ${category['name']}');
                         break;
                       case 'delete':
-                        // Handle delete action
-                        _logger.info('Delete account: ${category['name']}');
+                        final response =
+                            await FinancesCategoryRepository(context)
+                                .deleteCategory(category['id']);
+                        if (response) {
+                          await getCategories();
+                        }
                         break;
                     }
                   },

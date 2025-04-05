@@ -29,8 +29,22 @@ final financesRoutes = [
     builder: (context, state) => CategoriesPage(),
   ),
   GoRoute(
+    path: '/finances/categories/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesCategories');
+    },
+  ),
+  GoRoute(
     path: '/finances/accounts',
     builder: (context, state) => AccountsPage(),
+  ),
+  GoRoute(
+    path: '/finances/accounts/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesAccounts');
+    },
   ),
   GoRoute(
     path: '/finances/accounts-transfers',
@@ -51,12 +65,5 @@ final financesRoutes = [
   GoRoute(
     path: '/finances/settings',
     builder: (context, state) => FinancesSettingsPage(),
-  ),
-  GoRoute(
-    path: '/finances/accounts/:id',
-    builder: (context, state) {
-      final id = state.pathParameters['id']!;
-      return EditWidget(objectID: id, editConfigID: 'financesAccounts');
-    },
   ),
 ];
