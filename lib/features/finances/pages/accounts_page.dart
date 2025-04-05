@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
@@ -16,6 +17,10 @@ class AccountsPage extends StatefulWidget {
 class _AccountsPageState extends State<AccountsPage> {
   final _logger = AppLogger();
 
+  bool enableDelete = false;
+  bool enableDetails = false;
+  bool enableEdit = false;
+
   bool isLoading = true;
   String? error;
   List<dynamic> accounts = [];
@@ -23,8 +28,24 @@ class _AccountsPageState extends State<AccountsPage> {
   @override
   void initState() {
     super.initState();
+
+    checkSubscriptions();
     getAccounts();
+
     isLoading = false;
+  }
+
+  Future<void> checkSubscriptions() async {
+    final response = await SubscriptionsApi().getSubscriptionsRequest();
+    var data = json.decode(response.body);
+    var subscriptionsData = data['data'][0];
+    final bool isFinanceSubscription = subscriptionsData['finances'];
+
+    setState(() {
+      enableDelete = isFinanceSubscription;
+      enableDetails = isFinanceSubscription;
+      enableEdit = isFinanceSubscription;
+    });
   }
 
   Future<void> getAccounts() async {
@@ -100,7 +121,9 @@ class _AccountsPageState extends State<AccountsPage> {
       child: InkWell(
         onTap: () {
           final accountID = account['id'];
-          context.go('/finances/accounts/$accountID');
+          if (enableEdit) {
+            context.go('/finances/accounts/$accountID');
+          }
         },
         child: Container(
           padding: EdgeInsets.all(8),
@@ -141,8 +164,7 @@ class _AccountsPageState extends State<AccountsPage> {
                   ],
                 ),
               ),
-              if (account['state'] != 0 ||
-                  !account['exclude_from_total_balance'])
+              if (enableDelete || enableDetails)
                 PopupMenuButton<String>(
                   icon: const Icon(Icons.more_vert),
                   onSelected: (value) async {
@@ -164,7 +186,7 @@ class _AccountsPageState extends State<AccountsPage> {
                   itemBuilder: (BuildContext context) {
                     List<PopupMenuItem<String>> items = [];
 
-                    if (account['state'] != 0) {
+                    if (enableDetails) {
                       items.add(
                         PopupMenuItem<String>(
                           value: 'details',
@@ -180,7 +202,7 @@ class _AccountsPageState extends State<AccountsPage> {
                       );
                     }
 
-                    if (!account['exclude_from_total_balance']) {
+                    if (enableDelete) {
                       items.add(
                         PopupMenuItem<String>(
                           value: 'delete',
