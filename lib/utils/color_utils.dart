@@ -32,4 +32,14 @@ class ColorUtils {
     final b = int.parse(hex.substring(4, 6), radix: 16);
     return 'rgb($r, $g, $b)';
   }
+
+  Color hexToColor(String hex) {
+    hex = hex.replaceAll('#', '');
+    if (hex.length == 6) {
+      return Color(int.parse('0xFF$hex'));
+    } else if (hex.length == 8) {
+      return Color(int.parse('0x$hex'));
+    }
+    return Colors.black;
+  }
 }
