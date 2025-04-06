@@ -170,7 +170,6 @@ class _AccountsPageState extends State<AccountsPage> {
                   onSelected: (value) async {
                     switch (value) {
                       case 'details':
-                        // Handle details action
                         _logger.info('Details for account: ${account['name']}');
                         break;
                       case 'delete':

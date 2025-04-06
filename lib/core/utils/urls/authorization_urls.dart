@@ -9,6 +9,7 @@ class Authorization {
   final String passwordReset = '$baseApiUrl/password-reset/';
   final String register = '$baseApiUrl/register/';
   final String token = '$baseApiUrl/token/';
+  final String tokenRefresh = '$baseApiUrl/token/refresh/';
   final String topt = '$baseApiUrl/topt/';
   final String user2FA = '$baseApiUrl/user-2fa/';
 }

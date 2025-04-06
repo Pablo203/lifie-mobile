@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 import 'package:lifie_mobile/features/dashboard/dashboard.dart';
 import 'package:lifie_mobile/features/auth/presentation/login.dart';
 import 'package:lifie_mobile/features/auth/presentation/password_reset_request.dart';
@@ -17,9 +18,15 @@ final GoRouter appRouter = GoRouter(
     final loginGuardPaths = ['/', '/register', '/password-reset-request'];
     // final financesPaths = [];
 
+    final isAccessTokenExpired =
+        await AuthRepository(context).isAccessTokenExpired();
     final isLoggedIn = await AuthService().getIsLogged();
 
-    if (loginGuardPaths.contains(loc) && isLoggedIn) {
+    if (loginGuardPaths.contains(loc) && isLoggedIn && !isAccessTokenExpired) {
+      if (context.mounted) {
+        await AuthRepository(context).refreshToken();
+      }
+
       return '/dashboard';
     }
 
