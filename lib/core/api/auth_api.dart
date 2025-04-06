@@ -52,4 +52,11 @@ class AuthApi {
 
     return _client.post(url, body: body);
   }
+
+  Future<Response> refreshAccessTokenRequest(String refreshToken) async {
+    final url = Uri.parse(URLS.authorization.tokenRefresh);
+    final body = {'refresh': refreshToken};
+
+    return _client.post(url, body: body);
+  }
 }

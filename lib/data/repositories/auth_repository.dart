@@ -58,8 +58,10 @@ class AuthRepository extends ChangeNotifier {
           }
         } else {
           _logger.info('Login successful for user: $username');
-          storeJWT(data['access']);
           AuthService().storeUsername(data['username']);
+          storeJWT(data['access']);
+          AuthService().storeAuthTokens(data);
+
           if (context.mounted) {
             context.go('/dashboard');
           }
@@ -151,6 +153,37 @@ class AuthRepository extends ChangeNotifier {
     } catch (e, stackTrace) {
       _logger.error('Logout error occurred', e, stackTrace);
       return false;
+    }
+  }
+
+  Future<bool> isAccessTokenExpired() async {
+    final accessTokenExpiration =
+        await AuthService().getAccessTokenExpiration();
+    if (accessTokenExpiration == null) return true;
+
+    final expirationDate = DateTime.parse(accessTokenExpiration);
+    return DateTime.now().isAfter(expirationDate);
+  }
+
+  Future<bool> isRefreshTokenExpired() async {
+    final refreshTokenExpiration =
+        await AuthService().getRefreshTokenExpiration();
+    if (refreshTokenExpiration == null) return true;
+
+    final expirationDate = DateTime.parse(refreshTokenExpiration);
+    return DateTime.now().isAfter(expirationDate);
+  }
+
+  Future<void> refreshToken() async {
+    final refreshToken = await AuthService().getRefreshToken();
+    if (refreshToken == null) {
+      return;
+    }
+
+    if (!await isRefreshTokenExpired()) {
+      final response = await _api.auth.refreshAccessTokenRequest(refreshToken);
+      final data = json.decode(response.body);
+      await AuthService().setPrefrencesItem('access', data['access']);
     }
   }
 }
