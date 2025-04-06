@@ -8,17 +8,22 @@ class WizardField {
   final bool isInteger;
   final String classDataUrl;
   final dynamic value;
+  final int?
+      decimalPlaces; // Number of decimal places for floating-point numbers
 
-  WizardField(
-      {required this.label,
-      required this.type,
-      required this.name,
-      required this.isClass,
-      required this.isRequired,
-      this.options,
-      this.isInteger = false,
-      this.classDataUrl = '',
-      this.value});
+  WizardField({
+    required this.label,
+    required this.type,
+    required this.name,
+    required this.isClass,
+    required this.isRequired,
+    this.options,
+    this.isInteger = false,
+    this.classDataUrl = '',
+    this.value,
+    this.decimalPlaces =
+        2, // Default to 2 decimal places for floating-point numbers
+  });
 }
 
 class WizardConfig {
