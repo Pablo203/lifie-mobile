@@ -1,0 +1,66 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:lifie_mobile/shared/config/action_config.dart';
+import 'package:lifie_mobile/shared/models/action.dart';
+import 'package:lifie_mobile/shared/services/action_service.dart';
+
+class ActionBarWidget extends StatefulWidget {
+  final String viewName;
+  final Function()? onStateChanged;
+
+  const ActionBarWidget(
+      {super.key, required this.viewName, this.onStateChanged});
+
+  @override
+  State<ActionBarWidget> createState() => _ActionBarWidgetState();
+}
+
+class _ActionBarWidgetState extends State<ActionBarWidget> {
+  List<ViewAction> actions = [];
+  late ActionService actionService;
+
+  @override
+  void initState() {
+    super.initState();
+    actionService =
+        ActionService(context, onStateChanged: widget.onStateChanged);
+    getActions();
+  }
+
+  Future<void> getActions() async {
+    final config = actionConfig[widget.viewName];
+    for (final action in config!['actions']!) {
+      actions.add(ViewAction(
+          displayName: action['displayName'] as String,
+          actionName: action['actionName'] as String));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (actions.isEmpty) return Container();
+
+    return Card(
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(8),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: actions.map((action) {
+            return ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                onPressed: () async {
+                  await actionService.runAction(action.actionName);
+                },
+                child: Text(context.tr(action.displayName)));
+          }).toList(),
+        ),
+      ),
+    );
+  }
+}

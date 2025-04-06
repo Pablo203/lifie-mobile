@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
+
+class ActionService {
+  final BuildContext context;
+  final Function()? onStateChanged;
+
+  ActionService(this.context, {this.onStateChanged});
+
+  Future<void> runAction(String actionName) async {
+    switch (actionName) {
+      case 'addAccount':
+        final response = await FinancesAccountRepository(context).addAccount();
+        if (response && onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
+      case 'addCategory':
+        final response =
+            await FinancesCategoryRepository(context).addCategory();
+        if (response && onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
+    }
+  }
+}
