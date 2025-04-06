@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
+import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
 
@@ -75,8 +76,11 @@ class _AccountsPageState extends State<AccountsPage> {
       children: [
         Container(
           margin: EdgeInsets.only(top: 88),
-          child: ListView(
-            children: [...accounts.map((account) => accountCard(account))],
+          child: RefreshIndicator(
+            onRefresh: getAccounts,
+            child: ListView(
+              children: [...accounts.map((account) => accountCard(account))],
+            ),
           ),
         ),
         Container(
@@ -85,29 +89,8 @@ class _AccountsPageState extends State<AccountsPage> {
           child: Text(context.tr('__DATAGRIDS__.NAMES.ACCOUNTS'),
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         ),
-        Card(
-            child: Container(
-          padding: EdgeInsets.all(8),
-          child: Row(
-            spacing: 2,
-            children: [
-              ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () async {
-                    final response =
-                        await FinancesAccountRepository(context).addAccount();
-                    if (response) {
-                      await getAccounts();
-                    }
-                  },
-                  child: Text(context
-                      .tr('__ACTIONS_NAMES__.__FINANCES__.ACTN_ADD_ACCOUNT'))),
-            ],
-          ),
-        ))
+        ActionBarWidget(
+            viewName: 'financesAccounts', onStateChanged: getAccounts),
       ],
     );
   }

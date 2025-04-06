@@ -13,7 +13,7 @@
       "ACTN_DELETE_EXPENSE": "Usuń wydatek",
       "ACTN_ADD_ACCOUNT": "Dodaj konto",
       "ACTN_DELETE_ACCOUNT": "Usuń konto",
-      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Zmień wyłączenie z całkowitego balansu",
+      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Wyłącz z ogólnego balansu",
       "ACTN_ADD_BUDGET": "Dodaj budżet",
       "ACTN_DELETE_BUDGET": "Usuń budżet",
       "ACTN_ADD_CREDIT": "Dodaj kredyt",
