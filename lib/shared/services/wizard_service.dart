@@ -71,6 +71,10 @@ class WizardService {
               isRequired: field['isRequired'] as bool,
               isInteger:
                   field['fieldType'] == 'number' && field['isInteger'] == true,
+              decimalPlaces:
+                  field['fieldType'] == 'number' && field['isInteger'] == false
+                      ? (field['decimalPlaces'] as int?) ?? 2
+                      : null,
               classDataUrl: field['classDataUrl'] as String,
               value: field['fieldValue']))
           .toList(),

@@ -1,4 +1,10 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/repositories/finances/reccuring_expenses_repository.dart';
+import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
 class ReccuringExpensesPage extends StatefulWidget {
@@ -9,13 +15,29 @@ class ReccuringExpensesPage extends StatefulWidget {
 }
 
 class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
+  List<dynamic> reccuringExpenses = [];
+
   bool isLoading = true;
   String? error;
 
   @override
   void initState() {
     super.initState();
+    getReccuringExpenses();
     isLoading = false;
+  }
+
+  Future<void> getReccuringExpenses() async {
+    final response = await FinancesReccuringExpensesRepository(context)
+        .getReccuringExpenses();
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      setState(() {
+        reccuringExpenses = data['data'];
+      });
+    }
   }
 
   @override
@@ -30,8 +52,100 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
   }
 
   financesReccuringExpenses() {
-    return ListView(
-      children: [],
+    return Stack(
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: 88),
+          child: RefreshIndicator(
+            onRefresh: getReccuringExpenses,
+            child: ListView(
+              children: [
+                ...reccuringExpenses.map((reccuringExpense) =>
+                    reccuringExpenseCard(reccuringExpense))
+              ],
+            ),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.only(top: 12, left: 12),
+          margin: EdgeInsets.only(top: 45),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.RECCURING_EXPENSES'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        ActionBarWidget(
+            viewName: 'financesReccuringExpenses',
+            onStateChanged: getReccuringExpenses),
+      ],
+    );
+  }
+
+  Widget reccuringExpenseCard(reccuringExpense) {
+    final name = utf8.decode(reccuringExpense['name'].toString().codeUnits);
+    final amount =
+        double.parse(reccuringExpense['amount'].toString()).toStringAsFixed(2);
+    final category =
+        utf8.decode(reccuringExpense['category'].toString().codeUnits);
+    return Card(
+      margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
+      child: InkWell(
+        onTap: () {
+          final reccuringExpenseID = reccuringExpense['id'];
+          context.go('/finances/reccuring-expenses/$reccuringExpenseID');
+        },
+        child: Container(
+          padding: EdgeInsets.all(8),
+          child: Row(
+            children: [
+              Container(
+                decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(50))),
+                child: Icon(
+                  reccuringExpense['is_active'] ? Icons.check : Icons.close,
+                  size: 40,
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$name - $category',
+                      style: const TextStyle(fontSize: 16),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      amount,
+                      style: const TextStyle(fontSize: 14),
+                    )
+                  ],
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () async {
+                  final response =
+                      await FinancesReccuringExpensesRepository(context)
+                          .deleteReccuringExpense(reccuringExpense['id']);
+
+                  if (response) {
+                    await getReccuringExpenses();
+                  }
+                },
+                child: Row(
+                  children: [
+                    const Icon(Icons.delete_outline, color: Colors.red),
+                    const SizedBox(width: 8),
+                    Text(
+                      context.tr('__COMPONENTS__.DATAGRID.DELETE'),
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -337,8 +337,10 @@ final editConfigs = {
   },
   'financesReccuringExpenses': {
     'baseUrl': URLS.finances.reccuringExpenses,
+    'goBackPath': '/finances/reccuring-expenses/',
     'rerouteOnCancel': URLS.finances.reccuringExpenses,
     'modalTitle': '__EDITS__.TITLE.finances.RECCURING_EXPENSES',
+    'checkNameUrl': '',
     'fields': [
       {
         'fieldLabel': '__EDITS__.LABELS.AMOUNT',

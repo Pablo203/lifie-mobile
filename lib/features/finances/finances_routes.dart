@@ -59,6 +59,14 @@ final financesRoutes = [
     builder: (context, state) => ReccuringExpensesPage(),
   ),
   GoRoute(
+    path: '/finances/reccuring-expenses/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(
+          objectID: id, editConfigID: 'financesReccuringExpenses');
+    },
+  ),
+  GoRoute(
     path: '/finances/credits',
     builder: (context, state) => CreditsPage(),
   ),

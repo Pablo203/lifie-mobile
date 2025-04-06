@@ -49,29 +49,62 @@ class _WizardDialogState extends State<WizardDialog> {
       return;
     }
 
-    final valid = RegExp(r'^(\d+([.,]\d{0,2})?|[.,]?\d{1,2})$').hasMatch(value);
-    if (!valid) {
-      if ((double.tryParse(value) ?? 0) < 0) {
-        setState(() {
-          _formData[fieldName] = '0';
-        });
-      } else {
+    final field = widget.fields.firstWhere((f) => f.name == fieldName);
+    final isInteger = field.isInteger;
+    final decimalPlaces = field.decimalPlaces ?? 2;
+
+    if (isInteger) {
+      // Integer validation
+      final valid = RegExp(r'^\d+$').hasMatch(value);
+      if (!valid) {
         setState(() {
           _formData[fieldName] = value.substring(0, value.length - 1);
         });
+      } else {
+        setState(() {
+          _formData[fieldName] = value;
+        });
       }
     } else {
-      setState(() {
-        _formData[fieldName] = value;
-      });
+      // Floating-point validation
+      final pattern = r'^(\d+([.,]\d{0,' +
+          decimalPlaces.toString() +
+          r'})?|[.,]?\d{1,' +
+          decimalPlaces.toString() +
+          r'})$';
+      final valid = RegExp(pattern).hasMatch(value);
+      if (!valid) {
+        if ((double.tryParse(value) ?? 0) < 0) {
+          setState(() {
+            _formData[fieldName] = '0';
+          });
+        } else {
+          setState(() {
+            _formData[fieldName] = value.substring(0, value.length - 1);
+          });
+        }
+      } else {
+        setState(() {
+          _formData[fieldName] = value;
+        });
+      }
     }
   }
 
   void _onBlur(String fieldName) {
     final value = _formData[fieldName];
     if (value != null && value.isNotEmpty) {
+      final field = widget.fields.firstWhere((f) => f.name == fieldName);
+      final isInteger = field.isInteger;
+      final decimalPlaces = field.decimalPlaces ?? 2;
+
       setState(() {
-        _formData[fieldName] = double.parse(value).toStringAsFixed(2);
+        if (isInteger) {
+          _formData[fieldName] = int.parse(value).toString();
+        } else {
+          _formData[fieldName] =
+              double.parse(value).toStringAsFixed(decimalPlaces);
+        }
       });
     }
   }
@@ -210,13 +243,17 @@ class _WizardDialogState extends State<WizardDialog> {
           onChanged: (value) => _changeCheckboxValue(field.name),
         );
       case 'number':
+        final currentField =
+            widget.fields.firstWhere((f) => f.name == field.name);
         return TextFormField(
           initialValue: _formData[field.name]?.toString() ?? '',
           decoration: InputDecoration(
             labelText: field.isRequired ? '${field.label}*' : field.label,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12),
           ),
-          keyboardType: TextInputType.number,
+          keyboardType: currentField.isInteger
+              ? TextInputType.number
+              : TextInputType.numberWithOptions(decimal: true),
           onChanged: (value) => _onInput(field.name, value),
           onEditingComplete: () => _onBlur(field.name),
         );
