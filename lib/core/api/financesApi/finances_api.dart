@@ -20,4 +20,9 @@ class FinancesApi {
     final url = Uri.parse(URLS.finances.userPrefrences);
     return _client.get(url);
   }
+
+  Future<Response> updateUserPrefrences(Map<String, dynamic> body) async {
+    final url = Uri.parse(URLS.finances.userPrefrences);
+    return _client.put(url, body: body);
+  }
 }

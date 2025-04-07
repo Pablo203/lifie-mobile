@@ -1,4 +1,9 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/core/api/api.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
 class FinancesSettingsPage extends StatefulWidget {
@@ -9,13 +14,63 @@ class FinancesSettingsPage extends StatefulWidget {
 }
 
 class _FinancesSettingsPageState extends State<FinancesSettingsPage> {
+  Map<String, dynamic> _formData = {};
+  List<Map<String, String>> categories = [];
+  List<Map<String, String>> accounts = [];
+  final _formKey = GlobalKey<FormState>();
+  late Api _api;
+
+  String accountID = '';
+  String categoryID = '';
   bool isLoading = true;
   String? error;
 
   @override
   void initState() {
     super.initState();
+    _api = Api(context: context);
+    fetchDefaultCategoryAndAccount();
+    fetchCategories();
+    fetchAccounts();
     isLoading = false;
+  }
+
+  Future<void> fetchDefaultCategoryAndAccount() async {
+    final response = await _api.finances.getUserPrefrences();
+    final data = json.decode(response.body)['data'][0];
+    categoryID = data['finance_category'];
+    accountID = data['finance_account'];
+    setState(() {
+      _formData = {'financeAccount': accountID, 'financeCategory': categoryID};
+    });
+  }
+
+  Future<void> fetchCategories() async {
+    final response =
+        await _api.finances.category.getCategoriesDropdownRequest();
+    final data = json.decode(response.body)['data'];
+    final List<Map<String, String>> categoriesOptions = [];
+
+    for (final row in data) {
+      categoriesOptions.add({'id': row['id'], 'name': row['name']});
+    }
+
+    setState(() {
+      categories = categoriesOptions;
+    });
+  }
+
+  Future<void> fetchAccounts() async {
+    final response = await _api.finances.account.getAccountsDropdownRequest();
+    final data = json.decode(response.body)['data'];
+    final List<Map<String, String>> accountsOptions = [];
+
+    for (final row in data) {
+      accountsOptions.add({'id': row['id'], 'name': row['name']});
+    }
+    setState(() {
+      accounts = accountsOptions;
+    });
   }
 
   @override
@@ -31,7 +86,112 @@ class _FinancesSettingsPageState extends State<FinancesSettingsPage> {
 
   financesSettings() {
     return ListView(
-      children: [],
+      children: [
+        Container(
+          margin: const EdgeInsets.only(left: 15, right: 15, top: 16),
+          child: Form(
+              key: _formKey,
+              child: Column(
+                spacing: 16,
+                children: [
+                  DropdownButtonFormField(
+                    decoration: InputDecoration(
+                      labelText: context.tr(
+                          '__COMPONENTS__.USER_MODULE_SETTINGS.DEFAULT_ACCOUNT'),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                            color: Color.fromARGB(255, 215, 215, 215)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                            color: Color.fromARGB(255, 165, 165, 165),
+                            width: 2),
+                      ),
+                      errorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.red, width: 2),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.red, width: 2),
+                      ),
+                    ),
+                    value: _formData['financeAccount'],
+                    items: accounts.map((account) {
+                      return DropdownMenuItem(
+                          value: account['id'],
+                          child: Text(
+                            account['name']!,
+                            overflow: TextOverflow.ellipsis,
+                          ));
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _formData['financeAccount'] = value;
+                      });
+                    },
+                  ),
+                  DropdownButtonFormField(
+                    decoration: InputDecoration(
+                      labelText: context.tr(
+                          '__COMPONENTS__.USER_MODULE_SETTINGS.DEFAULT_CATEGORY'),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                            color: Color.fromARGB(255, 215, 215, 215)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                            color: Color.fromARGB(255, 165, 165, 165),
+                            width: 2),
+                      ),
+                      errorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.red, width: 2),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.red, width: 2),
+                      ),
+                    ),
+                    value: _formData['financeCategory'],
+                    items: categories.map((category) {
+                      return DropdownMenuItem(
+                          value: category['id'],
+                          child: Text(
+                            category['name']!,
+                            overflow: TextOverflow.ellipsis,
+                          ));
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _formData['financeCategory'] = value;
+                      });
+                    },
+                  )
+                ],
+              )),
+        ),
+        const SizedBox(height: 16),
+        Container(
+          margin: EdgeInsets.only(left: 8, right: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(width: 8),
+              ElevatedButton(
+                onPressed: () async {
+                  final response =
+                      await _api.finances.updateUserPrefrences(_formData);
+                  if (response.statusCode == 200 && context.mounted) {
+                    showSnackbar(
+                        context,
+                        context.tr(
+                            '__COMPONENTS__.USER_MODULE_SETTINGS.PREFRENCES_UPDATED_SUCCESSFULLY'),
+                        'success');
+                  }
+                },
+                child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
