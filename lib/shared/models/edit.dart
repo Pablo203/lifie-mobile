@@ -4,15 +4,34 @@ class EditField {
   final String name;
   final bool isClass;
   final bool isRequired;
+  final List<EditOption>? options;
+  final bool isInteger;
   final String classDataUrl;
+  final int? decimalPlaces;
 
-  EditField(
-      {required this.label,
-      required this.type,
-      required this.name,
-      required this.isClass,
-      required this.isRequired,
-      required this.classDataUrl});
+  EditField({
+    required this.label,
+    required this.type,
+    required this.name,
+    required this.isClass,
+    required this.isRequired,
+    this.options,
+    this.isInteger = false,
+    required this.classDataUrl,
+    this.decimalPlaces = 2,
+  });
+}
+
+class EditOption {
+  final String id;
+  final String name;
+  bool selected;
+
+  EditOption({
+    required this.id,
+    required this.name,
+    this.selected = false,
+  });
 }
 
 class EditConfig {
