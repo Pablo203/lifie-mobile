@@ -343,17 +343,17 @@ final editConfigs = {
     'checkNameUrl': '',
     'fields': [
       {
-        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
-        'fieldType': 'number',
-        'fieldName': 'amount',
+        'fieldLabel': '__EDITS__.LABELS.NAME',
+        'fieldType': 'text',
+        'fieldName': 'name',
         'isClass': false,
         'isRequired': true,
         'classDataUrl': '',
       },
       {
-        'fieldLabel': '__EDITS__.LABELS.NAME',
-        'fieldType': 'text',
-        'fieldName': 'name',
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldType': 'number',
+        'fieldName': 'amount',
         'isClass': false,
         'isRequired': true,
         'classDataUrl': '',

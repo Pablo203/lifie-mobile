@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
+import 'package:lifie_mobile/core/api/base_http_client.dart';
 import 'package:lifie_mobile/shared/models/edit.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/shared/config/edit_config.dart';
@@ -25,11 +26,15 @@ class EditWidget extends StatefulWidget {
 
 class _EditWidgetState extends State<EditWidget> {
   late Api _api;
+
+  final BaseHttpClient _client = BaseHttpClient();
   late EditConfig editConfig;
   bool isLoading = true;
   String? error;
   final _formKey = GlobalKey<FormState>();
   final Map<String, TextEditingController> _controllers = {};
+  final Map<String, dynamic> _numberValues = {};
+  final Map<String, String> _dropdownValues = {};
   final Map<String, bool> _booleanValues = {};
   final Map<String, Color> _colorValues = {};
   Map<String, dynamic>? _initialValues;
@@ -38,50 +43,6 @@ class _EditWidgetState extends State<EditWidget> {
   void initState() {
     super.initState();
     _api = Api(context: context);
-  }
-
-  Future<void> _setInitialValues() async {
-    if (widget.objectID != null) {
-      try {
-        final response =
-            await _api.getEditObjectByID(editConfig.baseUrl, widget.objectID);
-        if (response.statusCode == 200) {
-          final data = json.decode(response.body)['data'][0];
-          setState(() {
-            _initialValues = data;
-            for (var field in editConfig.fields) {
-              if (_initialValues?.containsKey(field.name) ?? false) {
-                if (field.type == 'text') {
-                  _controllers[field.name]?.text =
-                      _initialValues![field.name].toString();
-                } else if (field.type == 'checkbox') {
-                  _booleanValues[field.name] =
-                      _initialValues![field.name] as bool;
-                } else if (field.type == 'color') {
-                  final colorStr = _initialValues![field.name].toString();
-                  if (colorStr.startsWith('rgb(')) {
-                    final rgb = colorStr
-                        .substring(4, colorStr.length - 1)
-                        .split(',')
-                        .map(int.parse)
-                        .toList();
-                    _colorValues[field.name] =
-                        Color.fromRGBO(rgb[0], rgb[1], rgb[2], 1);
-                  } else {
-                    _colorValues[field.name] =
-                        Color(int.parse('0xFF$colorStr'));
-                  }
-                }
-              }
-            }
-          });
-        } else {
-          setState(() => error = 'Failed to load initial values');
-        }
-      } catch (e) {
-        setState(() => error = e.toString());
-      }
-    }
   }
 
   @override
@@ -112,6 +73,58 @@ class _EditWidgetState extends State<EditWidget> {
     }
   }
 
+  Future<void> _setInitialValues() async {
+    if (widget.objectID != null) {
+      try {
+        final response =
+            await _api.getEditObjectByID(editConfig.baseUrl, widget.objectID);
+        if (response.statusCode == 200) {
+          final data = json.decode(response.body)['data'][0];
+          setState(() {
+            _initialValues = data;
+
+            for (var field in editConfig.fields) {
+              if (_initialValues?.containsKey(field.name) ?? false) {
+                if (field.type == 'text') {
+                  if (!field.isClass) {
+                    _controllers[field.name]?.text =
+                        _initialValues![field.name].toString();
+                  } else {
+                    _dropdownValues[field.name] =
+                        _initialValues![field.name].toString();
+                  }
+                } else if (field.type == 'checkbox') {
+                  _booleanValues[field.name] =
+                      _initialValues![field.name] as bool;
+                } else if (field.type == 'color') {
+                  final colorStr = _initialValues![field.name].toString();
+                  if (colorStr.startsWith('rgb(')) {
+                    final rgb = colorStr
+                        .substring(4, colorStr.length - 1)
+                        .split(',')
+                        .map(int.parse)
+                        .toList();
+                    _colorValues[field.name] =
+                        Color.fromRGBO(rgb[0], rgb[1], rgb[2], 1);
+                  } else {
+                    _colorValues[field.name] =
+                        Color(int.parse('0xFF$colorStr'));
+                  }
+                } else if (field.type == 'number') {
+                  _controllers[field.name]?.text = _initialValues![field.name];
+                }
+              }
+            }
+          });
+        } else {
+          setState(() => error = 'Failed to load initial values');
+        }
+      } catch (e) {
+        setState(() => error = e.toString());
+      }
+    }
+  }
+
   Future<EditConfig> getEditConfig(String editConfigID) async {
     final config = editConfigs[widget.editConfigID];
     if (config == null) {
@@ -124,17 +137,49 @@ class _EditWidgetState extends State<EditWidget> {
         rerouteOnCancel: config['rerouteOnCancel'] as String,
         modalTitle: config['modalTitle'] as String,
         checkNameUrl: config['checkNameUrl'] as String,
-        fields: (config['fields'] as List)
-            .map((field) => EditField(
-                label: context.tr(field['fieldLabel'] as String),
-                type: field['fieldType'] as String,
-                name: field['fieldName'] as String,
-                isClass: field['isClass'] as bool,
-                isRequired: field['isRequired'] as bool,
-                classDataUrl: field['classDataUrl'] as String))
-            .toList());
+        fields: await _getFields(config['fields']));
 
     return editConfig;
+  }
+
+  Future<List<EditField>> _getFields(Object? configFields) async {
+    List<EditField> fields = [];
+
+    for (final field in configFields as List) {
+      if (!field['isClass']) {
+        fields.add(EditField(
+            label: context.tr(field['fieldLabel'] as String),
+            type: field['fieldType'] as String,
+            name: field['fieldName'] as String,
+            isClass: field['isClass'] as bool,
+            isRequired: field['isRequired'] as bool,
+            classDataUrl: field['classDataUrl'] as String));
+        continue;
+      }
+
+      final classDataUrl = field['classDataUrl'];
+      final url = Uri.parse(classDataUrl);
+      final response = await _client.get(url);
+
+      final values = json.decode(response.body)['data'];
+
+      List<EditOption> options = [];
+
+      for (final value in values) {
+        options.add(EditOption(id: value['id'], name: value['name']));
+      }
+
+      fields.add(EditField(
+          label: context.tr(field['fieldLabel'] as String),
+          type: field['fieldType'] as String,
+          name: field['fieldName'] as String,
+          isClass: field['isClass'] as bool,
+          isRequired: field['isRequired'] as bool,
+          options: options,
+          classDataUrl: field['classDataUrl'] as String));
+    }
+
+    return fields;
   }
 
   @override
@@ -179,11 +224,17 @@ class _EditWidgetState extends State<EditWidget> {
               spacing: 16,
               children: editConfig.fields.map<Widget>((field) {
                 if (field.type == 'text') {
-                  return textField(field);
+                  if (!field.isClass) {
+                    return textField(field);
+                  } else {
+                    return dropdownField(field);
+                  }
                 } else if (field.type == 'checkbox') {
                   return booleanField(field);
                 } else if (field.type == 'color') {
                   return colorField(field);
+                } else if (field.type == 'number') {
+                  return numberField(field);
                 }
                 return Container();
               }).toList(),
@@ -212,6 +263,76 @@ class _EditWidgetState extends State<EditWidget> {
           ),
         ],
       ),
+    );
+  }
+
+  numberField(EditField field) {
+    if (!_controllers.containsKey(field.name)) {
+      _controllers[field.name] = TextEditingController();
+    }
+
+    return TextFormField(
+      controller: _controllers[field.name],
+      keyboardType: TextInputType.number,
+      decoration: InputDecoration(
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+      ),
+      validator: (value) {
+        if (field.isRequired && (value == null || value.isEmpty)) {
+          return 'This field is required';
+        }
+        if (value != null && value.isNotEmpty) {
+          final number = num.tryParse(value);
+          if (number == null) {
+            return 'Please enter a valid number';
+          }
+        }
+        return null;
+      },
+      onChanged: (value) {
+        if (value.isNotEmpty &&
+            value != _numberValues[field.name]?.toString()) {
+          _numberValues[field.name] = num.tryParse(value);
+        }
+      },
+    );
+  }
+
+  dropdownField(EditField field) {
+    return DropdownButtonFormField<String>(
+      value: _dropdownValues[field.name],
+      isExpanded: true,
+      decoration: InputDecoration(
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      items: field.options?.map((option) {
+        return DropdownMenuItem(
+          value: option.id,
+          child: Text(
+            option.name,
+            overflow: TextOverflow.ellipsis,
+          ),
+        );
+      }).toList(),
+      onChanged: (value) {
+        setState(() {
+          _dropdownValues[field.name] = value!;
+        });
+      },
     );
   }
 
@@ -287,7 +408,11 @@ class _EditWidgetState extends State<EditWidget> {
         final formData = <String, dynamic>{};
         for (var field in editConfig.fields) {
           if (field.type == 'text') {
-            formData[field.name] = _controllers[field.name]?.text;
+            if (!field.isClass) {
+              formData[field.name] = _controllers[field.name]?.text;
+            } else {
+              formData[field.name] = _dropdownValues[field.name];
+            }
           } else if (field.type == 'checkbox') {
             formData[field.name] = _booleanValues[field.name] ?? false;
           } else if (field.type == 'color') {
@@ -297,9 +422,12 @@ class _EditWidgetState extends State<EditWidget> {
                     .substring(2) ??
                 'ffffff';
             formData[field.name] = ColorUtils().hexToRgb(color);
+          } else if (field.type == 'number') {
+            formData[field.name] = _controllers[field.name]?.text;
           }
         }
         formData['id'] = widget.objectID;
+
         await _api.saveRecord(
             url: editConfig.rerouteOnCancel,
             body: formData,
