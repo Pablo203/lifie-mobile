@@ -42,7 +42,7 @@ const sidebarConfig = {
     },
     'budgets': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.BUDGETS',
-      'path': 'finances/budgets',
+      'path': '/finances/budgets',
       'requiresSubscription': true,
       'subscriptionTypeRequired': SubscriptionsTypes.finances
     },

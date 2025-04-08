@@ -1,5 +1,12 @@
+import 'dart:convert';
+
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/repositories/finances/budget_repository.dart';
+import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 
 class BudgetPage extends StatefulWidget {
   const BudgetPage({super.key});
@@ -12,10 +19,25 @@ class _BudgetPageState extends State<BudgetPage> {
   bool isLoading = true;
   String? error;
 
+  List<dynamic> budgets = [];
+
   @override
   void initState() {
     super.initState();
     isLoading = false;
+    getBudgets();
+  }
+
+  Future<void> getBudgets() async {
+    final response = await FinancesBudgetRepository(context).getBudgets();
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      setState(() {
+        budgets = data['data'];
+      });
+    }
   }
 
   @override
@@ -30,8 +52,139 @@ class _BudgetPageState extends State<BudgetPage> {
   }
 
   financesBudget() {
-    return ListView(
-      children: [],
+    return Stack(
+      children: [
+        Container(
+          margin: EdgeInsets.only(top: 88),
+          child: RefreshIndicator(
+            onRefresh: getBudgets,
+            child: ListView(
+              children: [...budgets.map((budget) => budgetCard(budget))],
+            ),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.only(top: 12, left: 12),
+          margin: EdgeInsets.only(top: 45),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.BUDGETS'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        ActionBarWidget(
+            viewName: 'financesBudgets', onStateChanged: getBudgets),
+      ],
+    );
+  }
+
+  Widget budgetCard(budget) {
+    final percent = budget['progress'] / 100;
+    MaterialColor color;
+
+    if (percent >= 1.0) {
+      color = Colors.red;
+    } else if (percent >= 0.66) {
+      color = Colors.amber;
+    } else if (percent >= 0.33) {
+      color = Colors.blue;
+    } else {
+      color = Colors.green;
+    }
+
+    return Card(
+      margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
+      child: InkWell(
+        onTap: () {
+          final budgetID = budget['id'];
+          context.go('/finances/budgets/$budgetID');
+        },
+        child: Container(
+          padding: EdgeInsets.all(8),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 60,
+                child: CircularPercentIndicator(
+                  radius: 30.0,
+                  lineWidth: 5.0,
+                  percent: percent > 1.0 ? 1.0 : percent,
+                  center: Text(budget['progress'].toString()),
+                  progressColor: color,
+                ),
+              ),
+              SizedBox(
+                width: 10,
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      utf8.decode(budget['category'].toString().codeUnits),
+                      style: const TextStyle(fontSize: 16),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      double.parse(budget['amount'].toString())
+                          .toStringAsFixed(2),
+                      style: const TextStyle(fontSize: 14),
+                    )
+                  ],
+                ),
+              ),
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert),
+                onSelected: (value) async {
+                  switch (value) {
+                    case 'details':
+                      break;
+                    case 'delete':
+                      final response = await FinancesBudgetRepository(context)
+                          .deleteBudget(budget['id']);
+                      if (response) {
+                        await getBudgets();
+                      }
+                      break;
+                  }
+                },
+                itemBuilder: (BuildContext context) {
+                  List<PopupMenuItem<String>> items = [];
+
+                  items.add(
+                    PopupMenuItem<String>(
+                      value: 'details',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.info_outline),
+                          const SizedBox(width: 8),
+                          Text(context.tr('__COMPONENTS__.DATAGRID.DETAIL')),
+                        ],
+                      ),
+                    ),
+                  );
+
+                  items.add(
+                    PopupMenuItem<String>(
+                      value: 'delete',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.delete_outline, color: Colors.red),
+                          const SizedBox(width: 8),
+                          Text(
+                            context.tr('__COMPONENTS__.DATAGRID.DELETE'),
+                            style: const TextStyle(color: Colors.red),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+
+                  return items;
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/budget_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/reccuring_expenses_repository.dart';
 
@@ -28,6 +29,12 @@ class ActionService {
       case 'addReccuringExpense':
         final response = await FinancesReccuringExpensesRepository(context)
             .addReccuringExpense();
+        if (response && onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
+      case 'addBudget':
+        final response = await FinancesBudgetRepository(context).addBudget();
         if (response && onStateChanged != null) {
           onStateChanged!();
         }

@@ -55,6 +55,21 @@ final financesRoutes = [
     builder: (context, state) => BudgetPage(),
   ),
   GoRoute(
+    path: '/finances/budgets/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesBudgets');
+    },
+  ),
+  GoRoute(
+    path: '/finances/reccuring-expenses/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(
+          objectID: id, editConfigID: 'financesReccuringExpenses');
+    },
+  ),
+  GoRoute(
     path: '/finances/reccuring-expenses',
     builder: (context, state) => ReccuringExpensesPage(),
   ),
