@@ -422,8 +422,10 @@ final editConfigs = {
   },
   'financesAccountsTransfers': {
     'baseUrl': URLS.finances.accountsTransfers,
+    'goBackPath': '/finances/accounts-transfers/',
     'rerouteOnCancel': URLS.finances.accountsTransfers,
     'modalTitle': '__EDITS__.TITLE.finances.accounts_TRANSFERS',
+    'checkNameUrl': '',
     'fields': [
       {
         'fieldLabel': '__EDITS__.LABELS.FROM_ACCOUNT',

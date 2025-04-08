@@ -51,6 +51,14 @@ final financesRoutes = [
     builder: (context, state) => AccountsTransfersPage(),
   ),
   GoRoute(
+    path: '/finances/accounts-transfers/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(
+          objectID: id, editConfigID: 'financesAccountsTransfers');
+    },
+  ),
+  GoRoute(
     path: '/finances/budgets',
     builder: (context, state) => BudgetPage(),
   ),

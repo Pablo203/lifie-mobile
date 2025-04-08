@@ -53,7 +53,8 @@
         "ONLY_ONE_ACCOUNT_LEFT": "Pozostało Ci tylko jedno konto. Nie możesz usunąć wszystkich"
       },
       "ACCOUNT_TRANSFER": {
-        "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Pole Z konta nie może być takie same jak pole Do konta"
+        "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Pole Z konta nie może być takie same jak pole Do konta",
+        "DELETE_ACCOUNT_TRANSFER": "Usunąć transfer między kontami?"
       },
       "BUDGET": {
         "DELETE_BUDGET_QUESTION": "Usunąć budżet?",

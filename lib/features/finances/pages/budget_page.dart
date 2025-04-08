@@ -24,8 +24,8 @@ class _BudgetPageState extends State<BudgetPage> {
   @override
   void initState() {
     super.initState();
-    isLoading = false;
     getBudgets();
+    isLoading = false;
   }
 
   Future<void> getBudgets() async {
