@@ -258,8 +258,10 @@ final editConfigs = {
   },
   'financesCredits': {
     'baseUrl': URLS.finances.credits.basic,
+    'goBackPath': '/finances/credits/',
     'rerouteOnCancel': URLS.finances.credits.basic,
     'modalTitle': '__EDITS__.TITLE.finances.CREDITS',
+    'checkNameUrl': '',
     'fields': [
       {
         'fieldLabel': '__EDITS__.LABELS.AMOUNT',

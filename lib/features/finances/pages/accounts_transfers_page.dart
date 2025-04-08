@@ -38,7 +38,7 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-      print(data);
+
       setState(() {
         accountsTransfers = data['data'];
       });

@@ -4,6 +4,7 @@ import 'package:lifie_mobile/core/api/financesApi/account_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/accounts_transfer_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/budget_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/category_api.dart';
+import 'package:lifie_mobile/core/api/financesApi/credit_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/expense_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/income_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/reccuring_expenses_api.dart';
@@ -16,6 +17,7 @@ class FinancesApi {
   AccountsTransferApi accountsTransfer = AccountsTransferApi();
   BudgetApi budget = BudgetApi();
   CategoryApi category = CategoryApi();
+  CreditApi credit = CreditApi();
   ExpenseApi expense = ExpenseApi();
   IncomeApi income = IncomeApi();
   ReccuringExpensesApi reccuringExpenses = ReccuringExpensesApi();

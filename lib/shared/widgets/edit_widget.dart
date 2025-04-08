@@ -85,6 +85,7 @@ class _EditWidgetState extends State<EditWidget> {
 
             for (var field in editConfig.fields) {
               if (_initialValues?.containsKey(field.name) ?? false) {
+                print(field.type);
                 if (field.type == 'text') {
                   if (!field.isClass) {
                     _controllers[field.name]?.text =
@@ -111,7 +112,8 @@ class _EditWidgetState extends State<EditWidget> {
                         Color(int.parse('0xFF$colorStr'));
                   }
                 } else if (field.type == 'number') {
-                  _controllers[field.name]?.text = _initialValues![field.name];
+                  _controllers[field.name]?.text =
+                      _initialValues![field.name].toString();
                 }
               }
             }

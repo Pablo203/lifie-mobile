@@ -3,6 +3,7 @@ import 'package:lifie_mobile/data/repositories/finances/account_repository.dart'
 import 'package:lifie_mobile/data/repositories/finances/accounts_transfer_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/budget_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/credits_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/reccuring_expenses_repository.dart';
 
 class ActionService {
@@ -44,6 +45,13 @@ class ActionService {
       case 'addAccountsTransfer':
         final response = await FinancesAccountsTransferRepository(context)
             .addAccountsTransfer();
+        if (response && onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
+
+      case 'addCredit':
+        final response = await FinancesCreditsRepository(context).addCredit();
         if (response && onStateChanged != null) {
           onStateChanged!();
         }

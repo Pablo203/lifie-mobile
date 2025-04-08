@@ -94,6 +94,13 @@ final financesRoutes = [
     builder: (context, state) => CreditsPage(),
   ),
   GoRoute(
+    path: '/finances/credits/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesCredits');
+    },
+  ),
+  GoRoute(
     path: '/finances/settings',
     builder: (context, state) => FinancesSettingsPage(),
   ),
