@@ -53,7 +53,8 @@
         "ONLY_ONE_ACCOUNT_LEFT": "You have only one account left. You cannot delete them all"
       },
       "ACCOUNT_TRANSFER": {
-        "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Field From account cannot be the same as field To account"
+        "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Field From account cannot be the same as field To account",
+        "DELETE_ACCOUNT_TRANSFER": "Delete accounts transfer?"
       },
       "BUDGET": {
         "DELETE_BUDGET_QUESTION": "Delete budget?",
