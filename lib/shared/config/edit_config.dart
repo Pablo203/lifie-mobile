@@ -223,8 +223,10 @@ final editConfigs = {
   },
   'financesBudgets': {
     'baseUrl': URLS.finances.budgets,
+    'goBackPath': '/finances/budgets/',
     'rerouteOnCancel': URLS.finances.budgets,
     'modalTitle': '__EDITS__.TITLE.finances.BUDGETS',
+    'checkNameUrl': '',
     'fields': [
       {
         'fieldLabel': '__EDITS__.LABELS.CATEGORY',
