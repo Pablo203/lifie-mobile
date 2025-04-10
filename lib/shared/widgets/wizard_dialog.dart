@@ -208,111 +208,22 @@ class _WizardDialogState extends State<WizardDialog> {
 
   Widget _buildField(WizardField field) {
     if (field.isClass) {
-      return DropdownButtonFormField<String>(
-        value: _formData[field.name],
-        isExpanded: true,
-        decoration: InputDecoration(
-          labelText: field.isRequired ? '${field.label}*' : field.label,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-        ),
-        items: field.options?.map((option) {
-          return DropdownMenuItem(
-            value: option.id,
-            child: Text(
-              option.name,
-              overflow: TextOverflow.ellipsis,
-            ),
-          );
-        }).toList(),
-        onChanged: (value) {
-          setState(() {
-            _formData[field.name] = value;
-          });
-        },
-      );
+      return dropdownField(field);
     }
 
     switch (field.type) {
       case 'checkbox':
-        return CheckboxListTile(
-          title: Text(
-            field.isRequired ? '${field.label}*' : field.label,
-            overflow: TextOverflow.ellipsis,
-          ),
-          value: _formData[field.name] ?? false,
-          onChanged: (value) => _changeCheckboxValue(field.name),
-        );
+        return booleanField(field);
+
       case 'number':
         final currentField =
             widget.fields.firstWhere((f) => f.name == field.name);
-        return TextFormField(
-          initialValue: _formData[field.name]?.toString() ?? '',
-          decoration: InputDecoration(
-            labelText: field.isRequired ? '${field.label}*' : field.label,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-          ),
-          keyboardType: currentField.isInteger
-              ? TextInputType.number
-              : TextInputType.numberWithOptions(decimal: true),
-          onChanged: (value) => _onInput(field.name, value),
-          onEditingComplete: () => _onBlur(field.name),
-        );
+
+        return numberField(field, currentField);
       case 'color':
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              field.isRequired ? '${field.label}*' : field.label,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 8),
-            GestureDetector(
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return AlertDialog(
-                      title: Text(
-                          context.tr('__ACTION_TEXT__.GENERAL.PICK_COLOR')),
-                      content: SingleChildScrollView(
-                        child: ColorPicker(
-                          pickerColor: ColorUtils()
-                              .hexToColor(_formData[field.name] ?? '#000000'),
-                          onColorChanged: (color) {
-                            setState(() {
-                              _formData[field.name] =
-                                  color.value.toRadixString(16).substring(2);
-                            });
-                          },
-                          pickerAreaHeightPercent: 0.8,
-                        ),
-                      ),
-                      actions: <Widget>[
-                        TextButton(
-                          child:
-                              Text(context.tr('__ACTION_TEXT__.GENERAL.DONE')),
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                      ],
-                    );
-                  },
-                );
-              },
-              child: Container(
-                width: double.infinity,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: ColorUtils()
-                      .hexToColor(_formData[field.name] ?? '#000000'),
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: Colors.grey),
-                ),
-              ),
-            ),
-          ],
-        );
+        return colorField(field);
+      case 'date':
+        return dateField(field);
       default:
         return TextFormField(
           initialValue: _formData[field.name]?.toString() ?? '',
@@ -327,5 +238,160 @@ class _WizardDialogState extends State<WizardDialog> {
           },
         );
     }
+  }
+
+  dropdownField(WizardField field) {
+    return DropdownButtonFormField<String>(
+      value: _formData[field.name],
+      isExpanded: true,
+      decoration: InputDecoration(
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      items: field.options?.map((option) {
+        return DropdownMenuItem(
+          value: option.id,
+          child: Text(
+            option.name,
+            overflow: TextOverflow.ellipsis,
+          ),
+        );
+      }).toList(),
+      onChanged: (value) {
+        setState(() {
+          _formData[field.name] = value;
+        });
+      },
+    );
+  }
+
+  booleanField(WizardField field) {
+    return CheckboxListTile(
+      title: Text(
+        field.isRequired ? '${field.label}*' : field.label,
+        overflow: TextOverflow.ellipsis,
+      ),
+      value: _formData[field.name] ?? false,
+      onChanged: (value) => _changeCheckboxValue(field.name),
+    );
+  }
+
+  numberField(WizardField field, WizardField currentField) {
+    return TextFormField(
+      initialValue: _formData[field.name]?.toString() ?? '',
+      decoration: InputDecoration(
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      keyboardType: currentField.isInteger
+          ? TextInputType.number
+          : TextInputType.numberWithOptions(decimal: true),
+      onChanged: (value) => _onInput(field.name, value),
+      onEditingComplete: () => _onBlur(field.name),
+    );
+  }
+
+  colorField(WizardField field) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          field.isRequired ? '${field.label}*' : field.label,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 8),
+        GestureDetector(
+          onTap: () {
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  title: Text(context.tr('__ACTION_TEXT__.GENERAL.PICK_COLOR')),
+                  content: SingleChildScrollView(
+                    child: ColorPicker(
+                      pickerColor: ColorUtils()
+                          .hexToColor(_formData[field.name] ?? '#000000'),
+                      onColorChanged: (color) {
+                        setState(() {
+                          _formData[field.name] =
+                              color.value.toRadixString(16).substring(2);
+                        });
+                      },
+                      pickerAreaHeightPercent: 0.8,
+                    ),
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      child: Text(context.tr('__ACTION_TEXT__.GENERAL.DONE')),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+          child: Container(
+            width: double.infinity,
+            height: 50,
+            decoration: BoxDecoration(
+              color:
+                  ColorUtils().hexToColor(_formData[field.name] ?? '#000000'),
+              borderRadius: BorderRadius.circular(4),
+              border: Border.all(color: Colors.grey),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  dateField(WizardField field) {
+    final fieldController = TextEditingController();
+
+    final date = _formData[field.name] == null || _formData[field.name] == ''
+        ? DateTime.now()
+        : DateTime.parse(_formData[field.name]);
+
+    fieldController.text = DateFormat('yyyy-MM-dd').format(date);
+
+    return TextFormField(
+      controller: fieldController,
+      decoration: InputDecoration(
+        suffixIcon: Icon(Icons.calendar_today),
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+      ),
+      readOnly: true,
+      onTap: () async {
+        final DateTime? picked = await showDatePicker(
+          context: context,
+          initialDate: date,
+          firstDate: DateTime(2000),
+          lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+        );
+        print(picked);
+        if (picked != null) {
+          setState(() {
+            final formattedDate = DateFormat('yyyy-MM-dd').format(picked);
+            fieldController.text = formattedDate;
+            _formData[field.name] = formattedDate;
+          });
+        }
+      },
+    );
   }
 }

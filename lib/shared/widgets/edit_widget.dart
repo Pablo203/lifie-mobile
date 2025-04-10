@@ -113,6 +113,11 @@ class _EditWidgetState extends State<EditWidget> {
                 } else if (field.type == 'number') {
                   _controllers[field.name]?.text =
                       _initialValues![field.name].toString();
+                } else if (field.type == 'date') {
+                  _controllers[field.name]?.text =
+                      _initialValues![field.name].toString();
+                  // _dateValues[field.name] =
+                  //     _initialValues![field.name].toString();
                 }
               }
             }
@@ -222,6 +227,7 @@ class _EditWidgetState extends State<EditWidget> {
         child: Form(
             key: _formKey,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 16,
               children: editConfig.fields.map<Widget>((field) {
                 if (field.type == 'text') {
@@ -236,6 +242,8 @@ class _EditWidgetState extends State<EditWidget> {
                   return colorField(field);
                 } else if (field.type == 'number') {
                   return numberField(field);
+                } else if (field.type == 'date') {
+                  return dateField(field);
                 }
                 return Container();
               }).toList(),
@@ -307,6 +315,53 @@ class _EditWidgetState extends State<EditWidget> {
         if (value.isNotEmpty &&
             value != _numberValues[field.name]?.toString()) {
           _numberValues[field.name] = num.tryParse(value);
+        }
+      },
+    );
+  }
+
+  dateField(EditField field) {
+    if (!_controllers.containsKey(field.name)) {
+      _controllers[field.name] = TextEditingController();
+    }
+
+    final date =
+        _controllers[field.name] == null || _controllers[field.name]!.text == ''
+            ? DateTime.now()
+            : DateTime.parse(_controllers[field.name]!.text);
+
+    return TextFormField(
+      controller: _controllers[field.name],
+      decoration: InputDecoration(
+        suffixIcon: Icon(Icons.calendar_today),
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+      ),
+      readOnly: true,
+      onTap: () async {
+        final DateTime? picked = await showDatePicker(
+          context: context,
+          initialDate: date,
+          firstDate: DateTime(2000),
+          lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+        );
+        if (picked != null) {
+          setState(() {
+            _controllers[field.name]?.text =
+                DateFormat('yyyy-MM-dd').format(picked);
+          });
         }
       },
     );
@@ -425,6 +480,12 @@ class _EditWidgetState extends State<EditWidget> {
             formData[field.name] = ColorUtils().hexToRgb(color);
           } else if (field.type == 'number') {
             formData[field.name] = _controllers[field.name]?.text;
+          } else if (field.type == 'date') {
+            final date =
+                DateTime.parse(_controllers[field.name]!.text.toString());
+
+            formData[field.name] =
+                '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
           }
         }
         formData['id'] = widget.objectID;
