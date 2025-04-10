@@ -4,6 +4,7 @@ import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/models/wizard.dart';
 import 'package:lifie_mobile/utils/color_utils.dart';
+import 'package:lifie_mobile/core/utils/validators.dart';
 
 class WizardDialog extends StatefulWidget {
   final String title;
@@ -66,7 +67,6 @@ class _WizardDialogState extends State<WizardDialog> {
         });
       }
     } else {
-      // Floating-point validation
       final pattern = r'^(\d+([.,]\d{0,' +
           decimalPlaces.toString() +
           r'})?|[.,]?\d{1,' +
@@ -219,7 +219,11 @@ class _WizardDialogState extends State<WizardDialog> {
         final currentField =
             widget.fields.firstWhere((f) => f.name == field.name);
 
-        return numberField(field, currentField);
+        if (field.isInteger) {
+          return integerField(field, currentField);
+        }
+        return decimalField(field, currentField);
+
       case 'color':
         return colorField(field);
       case 'date':
@@ -276,16 +280,44 @@ class _WizardDialogState extends State<WizardDialog> {
     );
   }
 
-  numberField(WizardField field, WizardField currentField) {
+  // numberField(WizardField field, WizardField currentField) {
+  //   return TextFormField(
+  //     initialValue: _formData[field.name]?.toString() ?? '',
+  //     decoration: InputDecoration(
+  //       labelText: field.isRequired ? '${field.label}*' : field.label,
+  //       contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+  //     ),
+  //     keyboardType: currentField.isInteger
+  //         ? TextInputType.number
+  //         : TextInputType.numberWithOptions(decimal: true),
+  //     onChanged: (value) => _onInput(field.name, value),
+  //     onEditingComplete: () => _onBlur(field.name),
+  //   );
+  // }
+
+  integerField(WizardField field, WizardField currentField) {
     return TextFormField(
       initialValue: _formData[field.name]?.toString() ?? '',
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
       ),
-      keyboardType: currentField.isInteger
-          ? TextInputType.number
-          : TextInputType.numberWithOptions(decimal: true),
+      validator: validateInteger,
+      keyboardType: TextInputType.number,
+      onChanged: (value) => _onInput(field.name, value),
+      onEditingComplete: () => _onBlur(field.name),
+    );
+  }
+
+  decimalField(WizardField field, WizardField currentField) {
+    return TextFormField(
+      initialValue: _formData[field.name]?.toString() ?? '',
+      decoration: InputDecoration(
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      validator: validateDecimal,
+      keyboardType: TextInputType.numberWithOptions(decimal: true),
       onChanged: (value) => _onInput(field.name, value),
       onEditingComplete: () => _onBlur(field.name),
     );
@@ -383,7 +415,7 @@ class _WizardDialogState extends State<WizardDialog> {
           firstDate: DateTime(2000),
           lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
         );
-        print(picked);
+
         if (picked != null) {
           setState(() {
             final formattedDate = DateFormat('yyyy-MM-dd').format(picked);
