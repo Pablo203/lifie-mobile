@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
+import 'package:lifie_mobile/core/utils/validators.dart';
 import 'package:lifie_mobile/shared/models/edit.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/shared/config/edit_config.dart';
@@ -241,7 +242,10 @@ class _EditWidgetState extends State<EditWidget> {
                 } else if (field.type == 'color') {
                   return colorField(field);
                 } else if (field.type == 'number') {
-                  return numberField(field);
+                  if (field.isInteger) {
+                    return integerField(field);
+                  }
+                  return decimalField(field);
                 } else if (field.type == 'date') {
                   return dateField(field);
                 }
@@ -275,7 +279,7 @@ class _EditWidgetState extends State<EditWidget> {
     );
   }
 
-  numberField(EditField field) {
+  integerField(EditField field) {
     if (!_controllers.containsKey(field.name)) {
       _controllers[field.name] = TextEditingController();
     }
@@ -299,18 +303,41 @@ class _EditWidgetState extends State<EditWidget> {
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
       ),
-      validator: (value) {
-        if (field.isRequired && (value == null || value.isEmpty)) {
-          return 'This field is required';
+      validator: validateInteger,
+      onChanged: (value) {
+        if (value.isNotEmpty &&
+            value != _numberValues[field.name]?.toString()) {
+          _numberValues[field.name] = num.tryParse(value);
         }
-        if (value != null && value.isNotEmpty) {
-          final number = num.tryParse(value);
-          if (number == null) {
-            return 'Please enter a valid number';
-          }
-        }
-        return null;
       },
+    );
+  }
+
+  decimalField(EditField field) {
+    if (!_controllers.containsKey(field.name)) {
+      _controllers[field.name] = TextEditingController();
+    }
+
+    return TextFormField(
+      controller: _controllers[field.name],
+      keyboardType: TextInputType.number,
+      decoration: InputDecoration(
+        labelText: field.isRequired ? '${field.label}*' : field.label,
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+      ),
+      validator: validateDecimal,
       onChanged: (value) {
         if (value.isNotEmpty &&
             value != _numberValues[field.name]?.toString()) {
