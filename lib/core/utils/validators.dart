@@ -50,3 +50,17 @@ String? validateOtp(String? value) {
 
   return null;
 }
+
+String? validateDecimal(String? value) {
+  if (value == null || value.isEmpty) return 'Field cannot be empty';
+  final decimal = double.tryParse(value);
+  if (decimal == null) return 'Enter a valid decimal number';
+  return null;
+}
+
+String? validateInteger(String? value) {
+  if (value == null || value.isEmpty) return 'Field cannot be empty';
+  final integer = int.tryParse(value);
+  if (integer == null) return 'Enter a valid integer';
+  return null;
+}
