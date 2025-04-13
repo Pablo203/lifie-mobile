@@ -107,8 +107,10 @@ final editConfigs = {
   },
   'financesExpenses': {
     'baseUrl': URLS.finances.expenses.basic,
+    'goBackPath': '/finances/expenses/',
     'rerouteOnCancel': URLS.finances.expenses.basic,
     'modalTitle': '__EDITS__.TITLE.finances.EXPENSES',
+    'checkNameUrl': '',
     'fields': [
       {
         'fieldLabel': '__EDITS__.LABELS.DESCRIPTION',
