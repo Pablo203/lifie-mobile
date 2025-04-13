@@ -5,6 +5,23 @@ import 'package:lifie_mobile/core/utils/urls.dart';
 class ExpenseApi {
   final BaseHttpClient _client = BaseHttpClient();
 
+  Future<Response> getExpensesRequest(
+      DateTime startDate, DateTime endDate, String accountName) async {
+    final url = URLS.finances.expenses.basic;
+    final formatedUrl = url.replaceAll('http://127.0.0.1:8000/', '');
+
+    final formattedStartDate =
+        '${startDate.year}-${startDate.month}-${startDate.day}';
+    final formattedEndDate = '${endDate.year}-${endDate.month}-${endDate.day}';
+
+    final uri = Uri.http('127.0.0.1:8000', formatedUrl, {
+      'date_from': formattedStartDate,
+      'date_to': formattedEndDate,
+      'account_name': accountName,
+    });
+    return _client.get(uri);
+  }
+
   Future<Response> getExpensesByAccountIdRequest(String accountID) async {
     final url = Uri.parse(URLS.finances.expenses.account + accountID);
     return _client.get(url);
