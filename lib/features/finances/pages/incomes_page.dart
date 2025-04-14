@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/data/repositories/dashboard_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
 import 'package:lifie_mobile/features/finances/views/incomes_list.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
@@ -35,16 +34,7 @@ class _IncomesPageState extends State<IncomesPage> {
     startDate = DateTime(now.year, now.month, 1);
     endDate = DateTime(now.year, now.month + 1, 0);
     getIncomes();
-    getTotalMonthIncomes();
     isLoading = false;
-  }
-
-  Future<void> getTotalMonthIncomes() async {
-    final totalIncomesForMonth =
-        await DashboardRepository(context).getTotalIncomessForMonth();
-    setState(() {
-      totalIncomes = totalIncomesForMonth;
-    });
   }
 
   Future<void> getIncomes() async {
@@ -56,7 +46,7 @@ class _IncomesPageState extends State<IncomesPage> {
 
       if (data['data'] != null) {
         final List<String> responseCategories = [];
-        print(data['data']);
+        double summedIncomes = 0;
 
         for (final income in data['data']) {
           if (!responseCategories.contains(income['category'])) {
@@ -66,11 +56,13 @@ class _IncomesPageState extends State<IncomesPage> {
           if (!categoryColor.containsKey(income['category'])) {
             categoryColor[income['category']] = income['categoryColor'];
           }
+          summedIncomes += income['amount'];
         }
 
         setState(() {
           incomes = data['data'];
           incomesCategories = responseCategories;
+          totalIncomes = summedIncomes;
         });
       }
     }
@@ -84,15 +76,14 @@ class _IncomesPageState extends State<IncomesPage> {
                 ? const CircularProgressIndicator()
                 : error != null
                     ? Text(error!)
-                    : temp()));
+                    : incomesWidgets()));
   }
 
-  temp() {
+  incomesWidgets() {
     return Stack(
       children: [
         Padding(
-          padding:
-              const EdgeInsets.only(bottom: 60), // space for the bottom widget
+          padding: const EdgeInsets.only(bottom: 60),
           child: financesIncomes(),
         ),
         Positioned(
