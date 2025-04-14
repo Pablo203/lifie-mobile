@@ -8,7 +8,6 @@ import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart
 import 'package:lifie_mobile/features/finances/views/expenses_list.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
-import 'package:stroke_text/stroke_text.dart';
 
 class ExpensesPage extends StatefulWidget {
   const ExpensesPage({super.key});
