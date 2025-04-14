@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:lifie_mobile/data/repositories/dashboard_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
 import 'package:lifie_mobile/features/finances/views/expenses_list.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
@@ -35,16 +34,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
     startDate = DateTime(now.year, now.month, 1);
     endDate = DateTime(now.year, now.month + 1, 0);
     getExpenses();
-    getTotalMonthExpenses();
     isLoading = false;
-  }
-
-  Future<void> getTotalMonthExpenses() async {
-    final totalExpensesForMonth =
-        await DashboardRepository(context).getTotalExpensesForMonth();
-    setState(() {
-      totalExpenses = totalExpensesForMonth;
-    });
   }
 
   Future<void> getExpenses() async {
@@ -56,6 +46,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
 
       if (data['data'] != null) {
         final List<String> responseCategories = [];
+        double summedExpenses = 0;
 
         for (final expense in data['data']) {
           if (!responseCategories.contains(expense['category'])) {
@@ -65,11 +56,13 @@ class _ExpensesPageState extends State<ExpensesPage> {
           if (!categoryColor.containsKey(expense['category'])) {
             categoryColor[expense['category']] = expense['categoryColor'];
           }
+          summedExpenses += expense['amount'];
         }
 
         setState(() {
           expenses = data['data'];
           expensesCategories = responseCategories;
+          totalExpenses = summedExpenses;
         });
       }
     }
@@ -83,15 +76,14 @@ class _ExpensesPageState extends State<ExpensesPage> {
                 ? const CircularProgressIndicator()
                 : error != null
                     ? Text(error!)
-                    : temp()));
+                    : expensesWidgets()));
   }
 
-  temp() {
+  expensesWidgets() {
     return Stack(
       children: [
         Padding(
-          padding:
-              const EdgeInsets.only(bottom: 60), // space for the bottom widget
+          padding: const EdgeInsets.only(bottom: 60),
           child: financesExpenses(),
         ),
         Positioned(
