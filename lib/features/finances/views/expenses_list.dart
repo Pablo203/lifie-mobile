@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
 
 class FinancesExpensesList extends StatelessWidget {
+  final Future<void> Function() refreshMethod;
   final String? totalExpenses;
   final List<dynamic> expenses;
   final List<String> expensesCategories;
@@ -11,11 +13,14 @@ class FinancesExpensesList extends StatelessWidget {
 
   const FinancesExpensesList(
       {Key? key,
+      this.refreshMethod = _defaultRefreshMethod,
       this.totalExpenses,
       this.expenses = const [],
       this.expensesCategories = const [],
       this.categoryColor = const {}})
       : super(key: key);
+
+  static Future<void> _defaultRefreshMethod() async {}
 
   @override
   Widget build(BuildContext context) {
@@ -59,14 +64,26 @@ class FinancesExpensesList extends StatelessWidget {
     final Map<String, List<Widget>> categoryExpenses = {};
 
     for (final expense in expenses) {
-      final listTileElement = InkWell(
+      final listTileElement = ListTile(
         onTap: () {
-          final expenseID = expense['id'];
-          context.go('/finances/expenses/$expenseID');
+          final incomeID = expense['id'];
+          context.go('/finances/incomes/$incomeID');
         },
-        child: ListTile(
-          title: Text(expense['description']),
-          subtitle: Text(expense['amount'].toString()),
+        title: Text(expense['description']),
+        subtitle: Text(expense['amount'].toString()),
+        trailing: IconButton(
+          icon: const Icon(Icons.delete_outline, color: Colors.red),
+          onPressed: () async {
+            final response = await FinancesExpensesRepository(context)
+                .deleteExpense(expense['id']);
+
+            if (response) {
+              await refreshMethod();
+              if (context.mounted) {
+                Navigator.pop(context);
+              }
+            }
+          },
         ),
       );
 

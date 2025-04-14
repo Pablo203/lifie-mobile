@@ -2,8 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
 
 class FinancesIncomesList extends StatelessWidget {
+  final Future<void> Function() refreshMethod;
   final String? totalIncomes;
   final List<dynamic> incomes;
   final List<String> incomesCategories;
@@ -11,11 +13,14 @@ class FinancesIncomesList extends StatelessWidget {
 
   const FinancesIncomesList(
       {Key? key,
+      this.refreshMethod = _defaultRefreshMethod,
       this.totalIncomes,
       this.incomes = const [],
       this.incomesCategories = const [],
       this.categoryColor = const {}})
       : super(key: key);
+
+  static Future<void> _defaultRefreshMethod() async {}
 
   @override
   Widget build(BuildContext context) {
@@ -59,14 +64,26 @@ class FinancesIncomesList extends StatelessWidget {
     final Map<String, List<Widget>> categoryIncomes = {};
 
     for (final income in incomes) {
-      final listTileElement = InkWell(
+      final listTileElement = ListTile(
         onTap: () {
           final incomeID = income['id'];
           context.go('/finances/incomes/$incomeID');
         },
-        child: ListTile(
-          title: Text(income['description']),
-          subtitle: Text(income['amount'].toString()),
+        title: Text(income['description']),
+        subtitle: Text(income['amount'].toString()),
+        trailing: IconButton(
+          icon: const Icon(Icons.delete_outline, color: Colors.red),
+          onPressed: () async {
+            final response = await FinancesIncomesRepository(context)
+                .deleteIncome(income['id']);
+
+            if (response) {
+              await refreshMethod();
+              if (context.mounted) {
+                Navigator.pop(context);
+              }
+            }
+          },
         ),
       );
 

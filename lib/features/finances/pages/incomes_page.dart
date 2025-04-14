@@ -199,6 +199,7 @@ class _IncomesPageState extends State<IncomesPage> {
         context: context,
         isScrollControlled: true,
         builder: (ctx) => FinancesIncomesList(
+              refreshMethod: getIncomes,
               totalIncomes: totalIncomes.toString(),
               incomes: incomes,
               incomesCategories: incomesCategories,

@@ -199,6 +199,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
         context: context,
         isScrollControlled: true,
         builder: (ctx) => FinancesExpensesList(
+              refreshMethod: getExpenses,
               totalExpenses: totalExpenses.toString(),
               expenses: expenses,
               expensesCategories: expensesCategories,
