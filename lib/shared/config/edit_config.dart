@@ -38,8 +38,10 @@ final editConfigs = {
   },
   'financesIncomes': {
     'baseUrl': URLS.finances.incomes.basic,
+    'goBackPath': '/finances/incomes/',
     'rerouteOnCancel': URLS.finances.incomes.basic,
     'modalTitle': '__EDITS__.TITLE.finances.incomes',
+    'checkNameUrl': '',
     'fields': [
       {
         'fieldLabel': '__EDITS__.LABELS.DESCRIPTION',

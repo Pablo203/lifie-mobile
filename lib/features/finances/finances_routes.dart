@@ -28,8 +28,15 @@ final financesRoutes = [
     },
   ),
   GoRoute(
-    path: 'finances/incomes',
+    path: '/finances/incomes',
     builder: (context, state) => IncomesPage(),
+  ),
+  GoRoute(
+    path: '/finances/incomes/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesIncomes');
+    },
   ),
   GoRoute(
     path: '/finances/categories',
