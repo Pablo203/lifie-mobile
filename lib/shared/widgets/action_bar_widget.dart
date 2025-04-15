@@ -32,7 +32,8 @@ class _ActionBarWidgetState extends State<ActionBarWidget> {
     for (final action in config!['actions']!) {
       actions.add(ViewAction(
           displayName: action['displayName'] as String,
-          actionName: action['actionName'] as String));
+          actionName: action['actionName'] as String,
+          buttonClass: action['buttonClass'] as String));
     }
   }
 
@@ -48,9 +49,16 @@ class _ActionBarWidgetState extends State<ActionBarWidget> {
           spacing: 8,
           runSpacing: 8,
           children: actions.map((action) {
+            MaterialColor color = Colors.green;
+            if (action.buttonClass == 'btn-success') {
+              color = Colors.green;
+            } else if (action.buttonClass == 'btn-primary') {
+              color = Colors.blue;
+            }
+
             return ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
+                  backgroundColor: color,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(120, 36),
                 ),
