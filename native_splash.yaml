@@ -1,0 +1,14 @@
+flutter_native_splash:
+  android: true
+  ios: true
+  web: false
+
+  color: '#141218'
+  image: 'assets/img/lifie-logo-kolor-resized.png'
+
+  image_dark: 'assets/img/lifie-logo-kolor-resized.png'
+
+  android_12:
+    color: '#141218'
+    image: 'assets/img/lifie-logo-kolor-resized.png'
+    image_dark: 'assets/img/lifie-logo-kolor-resized.png'
