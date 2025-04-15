@@ -5,11 +5,21 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:workmanager/workmanager.dart';
+import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   await EasyLocalization.ensureInitialized();
+
+  // Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
+
+  // Workmanager().registerPeriodicTask(
+  //   "tokenRefreshTask",
+  //   "refreshToken",
+  //   frequency: const Duration(minutes: 1),
+  // );
 
   runApp(
     EasyLocalization(
@@ -19,6 +29,13 @@ void main() async {
       child: MyApp(),
     ),
   );
+}
+
+void callbackDispatcher() {
+  Workmanager().executeTask((task, inputData) async {
+    print("Executing background task: $task");
+    return await AuthRepository.staticRefreshToken();
+  });
 }
 
 class MyApp extends StatefulWidget {

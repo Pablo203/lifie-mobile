@@ -186,4 +186,33 @@ class AuthRepository extends ChangeNotifier {
       await AuthService().setPrefrencesItem('access', data['access']);
     }
   }
+
+  static Future<bool> staticRefreshToken() async {
+    final refreshToken = await AuthService().getRefreshToken();
+    if (refreshToken == null) {
+      return false;
+    }
+
+    bool refreshTokenExpired = false;
+
+    final refreshTokenExpiration =
+        await AuthService().getRefreshTokenExpiration();
+
+    if (refreshTokenExpiration == null) {
+      refreshTokenExpired = true;
+    } else {
+      final expirationDate = DateTime.parse(refreshTokenExpiration);
+      refreshTokenExpired = DateTime.now().isAfter(expirationDate);
+    }
+
+    if (!refreshTokenExpired) {
+      final response =
+          await Api.staticAuth.refreshAccessTokenRequest(refreshToken);
+
+      final data = json.decode(response.body);
+      await AuthService().setPrefrencesItem('access', data['access']);
+      return true;
+    }
+    return false;
+  }
 }
