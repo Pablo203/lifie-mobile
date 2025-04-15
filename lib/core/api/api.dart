@@ -18,6 +18,8 @@ class Api {
 
   final BaseHttpClient _client = BaseHttpClient();
 
+  static final AuthApi staticAuth = AuthApi();
+
   final AuthApi auth = AuthApi();
   final DashboardApi dashboard = DashboardApi();
   final FinancesApi finances = FinancesApi();
