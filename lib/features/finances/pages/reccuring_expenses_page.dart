@@ -52,10 +52,18 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
   }
 
   financesReccuringExpenses() {
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ActionBarWidget(
+            viewName: 'financesReccuringExpenses',
+            onStateChanged: getReccuringExpenses),
         Container(
-          margin: EdgeInsets.only(top: 88),
+          padding: const EdgeInsets.only(left: 12, bottom: 4),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.RECCURING_EXPENSES'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: getReccuringExpenses,
             child: ListView(
@@ -66,15 +74,6 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 12, left: 12),
-          margin: EdgeInsets.only(top: 45),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.RECCURING_EXPENSES'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        ActionBarWidget(
-            viewName: 'financesReccuringExpenses',
-            onStateChanged: getReccuringExpenses),
       ],
     );
   }

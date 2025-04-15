@@ -52,10 +52,17 @@ class _BudgetPageState extends State<BudgetPage> {
   }
 
   financesBudget() {
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ActionBarWidget(
+            viewName: 'financesBudgets', onStateChanged: getBudgets),
         Container(
-          margin: EdgeInsets.only(top: 88),
+          padding: const EdgeInsets.only(left: 12, bottom: 4),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.BUDGETS'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: getBudgets,
             child: ListView(
@@ -63,14 +70,6 @@ class _BudgetPageState extends State<BudgetPage> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 12, left: 12),
-          margin: EdgeInsets.only(top: 45),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.BUDGETS'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        ActionBarWidget(
-            viewName: 'financesBudgets', onStateChanged: getBudgets),
       ],
     );
   }

@@ -51,10 +51,17 @@ class _CreditsPageState extends State<CreditsPage> {
   }
 
   financesCredits() {
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ActionBarWidget(
+            viewName: 'financesCredits', onStateChanged: getCredits),
         Container(
-          margin: EdgeInsets.only(top: 88),
+          padding: const EdgeInsets.only(left: 12, bottom: 4),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.CREDITS'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: getCredits,
             child: ListView(
@@ -62,14 +69,6 @@ class _CreditsPageState extends State<CreditsPage> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 12, left: 12),
-          margin: EdgeInsets.only(top: 45),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.CREDITS'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        ActionBarWidget(
-            viewName: 'financesCredits', onStateChanged: getCredits),
       ],
     );
   }

@@ -57,10 +57,100 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
   }
 
   financesAccountsTransfers() {
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ActionBarWidget(
+            viewName: 'financesAccountsTransfers',
+            onStateChanged: getAccountsTransfers),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              icon: Icon(Icons.arrow_back_ios),
+              onPressed: () async {
+                setState(() {
+                  final currentStartMonth =
+                      startDate?.month ?? DateTime.now().month;
+                  final currentStartYear =
+                      startDate?.year ?? DateTime.now().year;
+                  startDate =
+                      DateTime(currentStartYear, currentStartMonth - 1, 1);
+                  endDate = DateTime(currentStartYear, currentStartMonth, 0);
+                });
+                await getAccountsTransfers();
+              },
+            ),
+            TextButton(
+              onPressed: () async {
+                final DateTime? picked = await showDatePicker(
+                  context: context,
+                  initialDate: startDate ?? DateTime.now(),
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+                );
+                if (picked != null) {
+                  setState(() {
+                    startDate = picked;
+                    if (endDate != null && picked.isAfter(endDate!)) {
+                      endDate = picked;
+                    }
+                  });
+                }
+                await getAccountsTransfers();
+              },
+              child: Text(
+                '${startDate?.day}/${startDate?.month}/${startDate?.year}',
+              ),
+            ),
+            Text(' - '),
+            TextButton(
+              onPressed: () async {
+                final DateTime? picked = await showDatePicker(
+                  context: context,
+                  initialDate: endDate ?? DateTime.now(),
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
+                );
+                if (picked != null) {
+                  setState(() {
+                    endDate = picked;
+                    if (startDate != null && picked.isBefore(startDate!)) {
+                      startDate = picked;
+                    }
+                  });
+                  await getAccountsTransfers();
+                }
+              },
+              child: Text(
+                '${endDate?.day}/${endDate?.month}/${endDate?.year}',
+              ),
+            ),
+            IconButton(
+              icon: Icon(Icons.arrow_forward_ios),
+              onPressed: () async {
+                setState(() {
+                  final currentStartMonth =
+                      startDate?.month ?? DateTime.now().month;
+                  final currentStartYear =
+                      startDate?.year ?? DateTime.now().year;
+                  startDate =
+                      DateTime(currentStartYear, currentStartMonth + 1, 1);
+                  endDate =
+                      DateTime(currentStartYear, currentStartMonth + 2, 0);
+                });
+
+                await getAccountsTransfers();
+              },
+            ),
+          ],
+        ),
         Container(
-          margin: EdgeInsets.only(top: 123),
+          padding: const EdgeInsets.only(left: 12, bottom: 4),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.ACCOUNTS_TRANSFERS'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: getAccountsTransfers,
             child: ListView(
@@ -71,102 +161,6 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 44, left: 12),
-          margin: EdgeInsets.only(top: 45),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.ACCOUNTS_TRANSFERS'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        Positioned(
-          top: 50,
-          left: 0,
-          right: 0,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                icon: Icon(Icons.arrow_back_ios),
-                onPressed: () async {
-                  setState(() {
-                    final currentStartMonth =
-                        startDate?.month ?? DateTime.now().month;
-                    final currentStartYear =
-                        startDate?.year ?? DateTime.now().year;
-                    startDate =
-                        DateTime(currentStartYear, currentStartMonth - 1, 1);
-                    endDate = DateTime(currentStartYear, currentStartMonth, 0);
-                  });
-                  await getAccountsTransfers();
-                },
-              ),
-              TextButton(
-                onPressed: () async {
-                  final DateTime? picked = await showDatePicker(
-                    context: context,
-                    initialDate: startDate ?? DateTime.now(),
-                    firstDate: DateTime(2000),
-                    lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      startDate = picked;
-                      if (endDate != null && picked.isAfter(endDate!)) {
-                        endDate = picked;
-                      }
-                    });
-                  }
-                  await getAccountsTransfers();
-                },
-                child: Text(
-                  '${startDate?.day}/${startDate?.month}/${startDate?.year}',
-                ),
-              ),
-              Text(' - '),
-              TextButton(
-                onPressed: () async {
-                  final DateTime? picked = await showDatePicker(
-                    context: context,
-                    initialDate: endDate ?? DateTime.now(),
-                    firstDate: DateTime(2000),
-                    lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      endDate = picked;
-                      if (startDate != null && picked.isBefore(startDate!)) {
-                        startDate = picked;
-                      }
-                    });
-                    await getAccountsTransfers();
-                  }
-                },
-                child: Text(
-                  '${endDate?.day}/${endDate?.month}/${endDate?.year}',
-                ),
-              ),
-              IconButton(
-                icon: Icon(Icons.arrow_forward_ios),
-                onPressed: () async {
-                  setState(() {
-                    final currentStartMonth =
-                        startDate?.month ?? DateTime.now().month;
-                    final currentStartYear =
-                        startDate?.year ?? DateTime.now().year;
-                    startDate =
-                        DateTime(currentStartYear, currentStartMonth + 1, 1);
-                    endDate =
-                        DateTime(currentStartYear, currentStartMonth + 2, 0);
-                  });
-
-                  await getAccountsTransfers();
-                },
-              ),
-            ],
-          ),
-        ),
-        ActionBarWidget(
-            viewName: 'financesAccountsTransfers',
-            onStateChanged: getAccountsTransfers),
       ],
     );
   }
