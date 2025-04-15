@@ -72,10 +72,17 @@ class _AccountsPageState extends State<AccountsPage> {
   }
 
   financesAccounts() {
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ActionBarWidget(
+            viewName: 'financesAccounts', onStateChanged: getAccounts),
         Container(
-          margin: EdgeInsets.only(top: 88),
+          padding: const EdgeInsets.only(top: 8, left: 12, bottom: 4),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.ACCOUNTS'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: getAccounts,
             child: ListView(
@@ -83,14 +90,6 @@ class _AccountsPageState extends State<AccountsPage> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 12, left: 12),
-          margin: EdgeInsets.only(top: 45),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.ACCOUNTS'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        ActionBarWidget(
-            viewName: 'financesAccounts', onStateChanged: getAccounts),
       ],
     );
   }

@@ -73,10 +73,17 @@ class _CategoriesPageState extends State<CategoriesPage> {
   }
 
   financesCategories() {
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ActionBarWidget(
+            viewName: 'financesCategories', onStateChanged: getCategories),
         Container(
-          margin: EdgeInsets.only(top: 88),
+          padding: const EdgeInsets.only(left: 12, bottom: 4),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.CATEGORIES'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: getCategories,
             child: ListView(
@@ -84,37 +91,6 @@ class _CategoriesPageState extends State<CategoriesPage> {
             ),
           ),
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 12, left: 12),
-          margin: EdgeInsets.only(top: 45),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.CATEGORIES'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        ActionBarWidget(
-            viewName: 'financesCategories', onStateChanged: getCategories),
-        // Card(
-        //     child: Container(
-        //   padding: EdgeInsets.all(8),
-        //   child: Row(
-        //     spacing: 2,
-        //     children: [
-        //       ElevatedButton(
-        //           style: ElevatedButton.styleFrom(
-        //             backgroundColor: Colors.green,
-        //             foregroundColor: Colors.white,
-        //           ),
-        //           onPressed: () async {
-        //             final response =
-        //                 await FinancesCategoryRepository(context).addCategory();
-        //             if (response) {
-        //               await getCategories();
-        //             }
-        //           },
-        //           child: Text(context
-        //               .tr('__ACTIONS_NAMES__.__FINANCES__.ACTN_ADD_CATEGORY'))),
-        //     ],
-        //   ),
-        // ))
       ],
     );
   }
