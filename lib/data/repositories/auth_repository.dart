@@ -8,6 +8,7 @@ import 'package:lifie_mobile/data/services/auth_service.dart';
 import 'package:lifie_mobile/features/auth/presentation/login.dart';
 import 'dart:convert';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:lifie_mobile/shared/services/loading_panel_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 
@@ -26,15 +27,18 @@ class AuthRepository extends ChangeNotifier {
       String? otp) async {
     try {
       _logger.info('Attempting login for user: $username');
+      LoadingService().show(context);
       final response = await _api.auth.loginRequest(username, password, otp);
 
       if (response.statusCode == 401) {
+        LoadingService().hide();
         var data = json.decode(response.body);
         if (context.mounted) {
           String errorMessage = data['error'];
           _logger.warning('Login failed: $errorMessage');
           showSnackbar(context, errorMessage.tr(), 'error');
         }
+
         return;
       }
 
@@ -48,10 +52,12 @@ class AuthRepository extends ChangeNotifier {
 
           if (context.mounted) {
             if (data['method'] == 'TOPT') {
+              LoadingService().hide();
               showSnackbar(context, '__COMPONENTS__.LOGIN.SHOW_TOPT_INFO'.tr(),
                   'success');
             }
             if (data['method'] == 'Email') {
+              LoadingService().hide();
               showSnackbar(context, '__COMPONENTS__.LOGIN.SHOW_EMAIL_INFO'.tr(),
                   'success');
             }
@@ -61,12 +67,14 @@ class AuthRepository extends ChangeNotifier {
           AuthService().storeUsername(data['username']);
           storeJWT(data['access']);
           AuthService().storeAuthTokens(data);
-
+          LoadingService().hide();
           if (context.mounted) {
             context.go('/dashboard');
           }
         }
       }
+
+      LoadingService().hide();
     } catch (e, stackTrace) {
       _logger.error('Login error occurred', e, stackTrace);
     }
@@ -77,10 +85,12 @@ class AuthRepository extends ChangeNotifier {
     try {
       _logger.info(
           'Attempting registration for user: ${registerFormData['username']}');
+      LoadingService().show(context);
       final usernameAvailable =
           await checkUsername(registerFormData['username']);
       if (!usernameAvailable) {
         _logger.warning('Username taken: ${registerFormData['username']}');
+        LoadingService().hide();
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Username is taken'),
@@ -97,6 +107,8 @@ class AuthRepository extends ChangeNotifier {
       if (response.statusCode == 200) {
         _logger.info(
             'Registration successful for user: ${registerFormData['username']}');
+
+        LoadingService().hide();
         if (context.mounted) {
           Navigator.push(
             context,
@@ -106,6 +118,8 @@ class AuthRepository extends ChangeNotifier {
               'Email with verification link was sent to your email');
         }
       }
+
+      LoadingService().hide();
     } catch (e, stackTrace) {
       _logger.error('Registration error occurred', e, stackTrace);
     }
@@ -125,6 +139,7 @@ class AuthRepository extends ChangeNotifier {
 
   Future<void> restorePassword(BuildContext context, String email) async {
     try {
+      LoadingService().show(context);
       _logger.info('Attempting password restore for email: $email');
       final String timezone = await FlutterTimezone.getLocalTimezone();
 
@@ -132,11 +147,15 @@ class AuthRepository extends ChangeNotifier {
 
       if (response.statusCode == 200) {
         _logger.info('Password restore email sent successfully');
+
+        LoadingService().hide();
         if (context.mounted) {
           showPopupDialog(context, Icons.check_circle_outline_outlined,
               'Email with reset link was sent to your email');
         }
       }
+
+      LoadingService().hide();
     } catch (e, stackTrace) {
       _logger.error('Password restore error occurred', e, stackTrace);
     }
