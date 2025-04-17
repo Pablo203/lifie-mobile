@@ -199,7 +199,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 titlesData: FlTitlesData(
                     leftTitles: AxisTitles(
                       sideTitles:
-                          SideTitles(showTitles: true, reservedSize: 36),
+                          SideTitles(showTitles: true, reservedSize: 41),
                     ),
                     bottomTitles: AxisTitles(
                       sideTitles: SideTitles(
