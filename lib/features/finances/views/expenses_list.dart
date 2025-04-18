@@ -66,8 +66,8 @@ class FinancesExpensesList extends StatelessWidget {
     for (final expense in expenses) {
       final listTileElement = ListTile(
         onTap: () {
-          final incomeID = expense['id'];
-          context.go('/finances/incomes/$incomeID');
+          final expenseID = expense['id'];
+          context.go('/finances/expenses/$expenseID');
         },
         title: Text(expense['description']),
         subtitle: Text(expense['amount'].toString()),

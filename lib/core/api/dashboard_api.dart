@@ -1,6 +1,7 @@
 import 'package:http/http.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
+import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 
 class DashboardApi {
   final BaseHttpClient _client = BaseHttpClient();
@@ -26,7 +27,7 @@ class DashboardApi {
   Future<Response> getDashboardChartDataRequest() async {
     final queryParameters = {'lang': 'en'};
     final url =
-        Uri.http('127.0.0.1:8000', URLS.userProfile.dashboard, queryParameters);
+        Uri.http(noHttpBaseApp, URLS.userProfile.dashboard, queryParameters);
 
     return _client.get(url);
   }
