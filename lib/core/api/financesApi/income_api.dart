@@ -1,6 +1,7 @@
 import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 
 class IncomeApi {
   final BaseHttpClient _client = BaseHttpClient();
@@ -8,13 +9,13 @@ class IncomeApi {
   Future<Response> getIncomesRequest(
       DateTime startDate, DateTime endDate, String accountName) async {
     final url = URLS.finances.incomes.basic;
-    final formatedUrl = url.replaceAll('http://127.0.0.1:8000/', '');
+    final formatedUrl = url.replaceAll('$baseApp/', '');
 
     final formattedStartDate =
         '${startDate.year}-${startDate.month}-${startDate.day}';
     final formattedEndDate = '${endDate.year}-${endDate.month}-${endDate.day}';
 
-    final uri = Uri.http('127.0.0.1:8000', formatedUrl, {
+    final uri = Uri.http(noHttpBaseApp, formatedUrl, {
       'date_from': formattedStartDate,
       'date_to': formattedEndDate,
       'account_name': accountName,

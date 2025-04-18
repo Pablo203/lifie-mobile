@@ -79,6 +79,8 @@ class _EditWidgetState extends State<EditWidget> {
       try {
         final response =
             await _api.getEditObjectByID(editConfig.baseUrl, widget.objectID);
+        print(response.statusCode);
+        print(response.body);
         if (response.statusCode == 200) {
           final data = json.decode(response.body)['data'][0];
           setState(() {

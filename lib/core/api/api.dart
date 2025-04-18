@@ -10,6 +10,7 @@ import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/core/api/user_profile_api.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:http/http.dart';
+import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 
 class Api {
   final BuildContext context;
@@ -28,8 +29,8 @@ class Api {
 
   Future<dynamic> deleteRecord(BuildContext context, String url,
       String objectID, String paramName) async {
-    final formatedUrl = url.replaceAll('http://127.0.0.1:8000/', '');
-    final uri = Uri.http('127.0.0.1:8000', formatedUrl, {paramName: objectID});
+    final formatedUrl = url.replaceAll('$baseApp/', '');
+    final uri = Uri.http(noHttpBaseApp, formatedUrl, {paramName: objectID});
 
     final response = await _client.delete(uri);
 

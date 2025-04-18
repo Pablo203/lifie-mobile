@@ -1,39 +1,51 @@
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/core/utils/connection.dart';
 import 'package:lifie_mobile/router/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:lifie_mobile/shared/widgets/no_internet_widget.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
   await EasyLocalization.ensureInitialized();
 
-  // Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
-
-  // Workmanager().registerPeriodicTask(
-  //   "tokenRefreshTask",
-  //   "refreshToken",
-  //   frequency: const Duration(minutes: 1),
-  // );
+  bool hasInternet = false;
+  try {
+    hasInternet = await checkInternetConnection();
+  } catch (e) {
+    hasInternet = false;
+  }
 
   runApp(
-    EasyLocalization(
-      supportedLocales: [Locale('en'), Locale('pl')],
-      path: 'assets/translations',
-      fallbackLocale: Locale('pl'),
-      child: MyApp(),
-    ),
+    hasInternet
+        ? EasyLocalization(
+            supportedLocales: [Locale('en'), Locale('pl')],
+            path: 'assets/translations',
+            fallbackLocale: Locale('pl'),
+            child: MyApp(),
+          )
+        : NoInternetWidget(),
+  );
+
+  FlutterNativeSplash.remove();
+
+  Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
+  Workmanager().registerPeriodicTask(
+    "tokenRefreshTask",
+    "refreshToken",
+    frequency: const Duration(minutes: 1),
   );
 }
 
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    print("Executing background task: $task");
     return await AuthRepository.staticRefreshToken();
   });
 }
