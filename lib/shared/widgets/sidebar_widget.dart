@@ -67,41 +67,44 @@ class _AppDrawerState extends State<AppDrawer> {
 
   @override
   Widget build(BuildContext context) {
-    return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: [
-          ListTile(
-            title: Container(
-                padding: EdgeInsets.all(10),
-                child: Image.asset('assets/img/logo.png')),
-            onTap: () {
-              context.go('/dashboard');
-            },
-          ),
-          ExpansionTile(
-            leading: Icon(Icons.attach_money),
-            title: Text(context.tr('__MENUS_NAMES__.FINANCES_MENU.MAIN_TITLE'),
-                style: TextStyle(fontWeight: FontWeight.w500)),
-            children: financesMenus,
-          ),
-          ListTile(
-            leading: Icon(Icons.person_outline),
-            title: Text(context.tr('__MENUS_NAMES__.GENERAL.PROFILE'),
-                style: TextStyle(fontWeight: FontWeight.w500)),
-            onTap: () {
-              context.go('/user-profile');
-            },
-          ),
-          ListTile(
-            leading: Icon(Icons.credit_card),
-            title: Text(context.tr('__MENUS_NAMES__.GENERAL.SUBSCRIPTIONS'),
-                style: TextStyle(fontWeight: FontWeight.w500)),
-            onTap: () {
-              context.go('/subscriptions');
-            },
-          ),
-        ],
+    return SafeArea(
+      child: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            ListTile(
+              title: Container(
+                  padding: EdgeInsets.all(10),
+                  child: Image.asset('assets/img/logo.png')),
+              onTap: () {
+                context.go('/dashboard');
+              },
+            ),
+            ExpansionTile(
+              leading: Icon(Icons.attach_money),
+              title: Text(
+                  context.tr('__MENUS_NAMES__.FINANCES_MENU.MAIN_TITLE'),
+                  style: TextStyle(fontWeight: FontWeight.w500)),
+              children: financesMenus,
+            ),
+            ListTile(
+              leading: Icon(Icons.person_outline),
+              title: Text(context.tr('__MENUS_NAMES__.GENERAL.PROFILE'),
+                  style: TextStyle(fontWeight: FontWeight.w500)),
+              onTap: () {
+                context.go('/user-profile');
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.credit_card),
+              title: Text(context.tr('__MENUS_NAMES__.GENERAL.SUBSCRIPTIONS'),
+                  style: TextStyle(fontWeight: FontWeight.w500)),
+              onTap: () {
+                context.go('/subscriptions');
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

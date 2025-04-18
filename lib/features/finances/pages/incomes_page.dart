@@ -80,19 +80,16 @@ class _IncomesPageState extends State<IncomesPage> {
   }
 
   incomesWidgets() {
-    return Stack(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 60),
-          child: financesIncomes(),
-        ),
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: incomesList(),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.all(8),
+      child: Column(
+        children: [
+          Expanded(
+            child: financesIncomes(),
+          ),
+          incomesList(),
+        ],
+      ),
     );
   }
 
