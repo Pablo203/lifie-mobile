@@ -30,6 +30,9 @@ class FinancesIncomesList extends StatelessWidget {
         width: double.infinity,
         child: ListView(
           children: [
+            SizedBox(
+              height: 16,
+            ),
             InkWell(
               onTap: () {
                 Navigator.pop(context);

@@ -11,7 +11,7 @@ class BaseLoggedWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: LoginAppBar(),
-      body: body,
+      body: SafeArea(child: body),
       drawer: const AppDrawer(),
     );
   }

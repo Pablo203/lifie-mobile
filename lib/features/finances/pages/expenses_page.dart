@@ -80,19 +80,16 @@ class _ExpensesPageState extends State<ExpensesPage> {
   }
 
   expensesWidgets() {
-    return Stack(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 60),
-          child: financesExpenses(),
-        ),
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: expensesList(),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.all(8),
+      child: Column(
+        children: [
+          Expanded(
+            child: financesExpenses(),
+          ),
+          expensesList(),
+        ],
+      ),
     );
   }
 
