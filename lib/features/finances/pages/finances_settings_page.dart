@@ -119,7 +119,7 @@ class _FinancesSettingsPageState extends State<FinancesSettingsPage> {
                       return DropdownMenuItem(
                           value: account['id'],
                           child: Text(
-                            account['name']!,
+                            utf8.decode(account['name']!.toString().codeUnits),
                             overflow: TextOverflow.ellipsis,
                           ));
                     }).toList(),
@@ -154,7 +154,7 @@ class _FinancesSettingsPageState extends State<FinancesSettingsPage> {
                       return DropdownMenuItem(
                           value: category['id'],
                           child: Text(
-                            category['name']!,
+                            utf8.decode(category['name']!.toString().codeUnits),
                             overflow: TextOverflow.ellipsis,
                           ));
                     }).toList(),

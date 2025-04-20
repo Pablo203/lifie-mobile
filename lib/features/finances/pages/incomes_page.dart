@@ -265,7 +265,7 @@ class _IncomesPageState extends State<IncomesPage> {
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
-                    Text(category),
+                    Text(utf8.decode(category.codeUnits)),
                   ],
                 );
               }),

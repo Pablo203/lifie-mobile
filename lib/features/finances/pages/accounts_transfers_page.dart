@@ -188,7 +188,9 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
                 child: Column(
                   children: [
                     Text(
-                      accountsTransfer['from_account'],
+                      utf8.decode(accountsTransfer['from_account']
+                          .toString()
+                          .codeUnits),
                       style: const TextStyle(fontSize: 16),
                       maxLines: 5,
                       overflow: TextOverflow.ellipsis,
@@ -196,7 +198,8 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
                     ),
                     Icon(Icons.arrow_downward),
                     Text(
-                      accountsTransfer['to_account'],
+                      utf8.decode(
+                          accountsTransfer['to_account'].toString().codeUnits),
                       style: const TextStyle(fontSize: 16),
                       maxLines: 5,
                       overflow: TextOverflow.ellipsis,
