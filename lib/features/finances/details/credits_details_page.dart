@@ -2,15 +2,9 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lifie_mobile/core/api/api.dart';
-import 'package:lifie_mobile/core/api/base_http_client.dart';
-import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/data/repositories/details/details_repository.dart';
-import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/credits_repository.dart';
-import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
-import 'package:lifie_mobile/core/utils/logger.dart';
 
 class CreditsDetailsPage extends StatefulWidget {
   final String? objectID;
@@ -136,7 +130,6 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
   }
 
   creditPaymentCard(creditPayment) {
-    print(creditPayment);
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: Container(

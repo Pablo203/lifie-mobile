@@ -10,6 +10,10 @@ class DetailsRepository {
     _api = Api(context: repoContext);
   }
 
+  Future<Response> getFinanceBudgetDetails(String budgetID) async {
+    return await _api.details.getBudgetDetailsRequest(budgetID);
+  }
+
   Future<Response> getFinanceCreditDetails(String creditID) async {
     return await _api.details.getCreditsDetailsRequest(creditID);
   }

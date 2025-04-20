@@ -15,6 +15,10 @@ class FinancesBudgetRepository {
     _api = Api(context: repoContext);
   }
 
+  Future<Response> getBudgetHistory(String budgetID) async {
+    return await _api.finances.budget.getBudgetHistoryRequest(budgetID);
+  }
+
   Future<Response> getBudgets() async {
     final response = await _api.finances.budget.getBudgetsRequest();
     return response;

@@ -76,6 +76,7 @@ class _BudgetPageState extends State<BudgetPage> {
 
   Widget budgetCard(budget) {
     final percent = budget['progress'] / 100;
+    final budgetID = budget['id'];
     MaterialColor color;
 
     if (percent >= 1.0) {
@@ -92,7 +93,6 @@ class _BudgetPageState extends State<BudgetPage> {
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          final budgetID = budget['id'];
           context.go('/finances/budgets/$budgetID');
         },
         child: Container(
@@ -135,10 +135,11 @@ class _BudgetPageState extends State<BudgetPage> {
                 onSelected: (value) async {
                   switch (value) {
                     case 'details':
+                      context.go('/finances/budgets/details/$budgetID');
                       break;
                     case 'delete':
                       final response = await FinancesBudgetRepository(context)
-                          .deleteBudget(budget['id']);
+                          .deleteBudget(budgetID);
                       if (response) {
                         await getBudgets();
                       }

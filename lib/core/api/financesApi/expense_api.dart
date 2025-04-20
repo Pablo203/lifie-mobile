@@ -34,6 +34,13 @@ class ExpenseApi {
     return _client.get(uri);
   }
 
+  Future<Response> getTotalExpensesForMonthByCategoryRequest(
+      String categoryID) async {
+    final urlPath = URLS.finances.expenses.getTotalFromMonth;
+    final url = Uri.parse('$urlPath$categoryID/');
+    return _client.get(url);
+  }
+
   Future<Response> getExpensesByAccountIdRequest(String accountID) async {
     final url = Uri.parse(URLS.finances.expenses.account + accountID);
     return _client.get(url);
