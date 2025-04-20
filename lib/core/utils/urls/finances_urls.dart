@@ -60,7 +60,7 @@ class Expenses {
       '$baseApiUrl/finances/expenses/change-categories-on-delete/';
 
   final String getTotalFromMonth =
-      '$baseApiUrl/finances/expenses/get-total-from-month';
+      '$baseApiUrl/finances/expenses/get-total-from-month/';
 }
 
 class Incomes {

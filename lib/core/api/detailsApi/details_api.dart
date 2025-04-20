@@ -5,6 +5,11 @@ import 'package:lifie_mobile/core/utils/urls.dart';
 class DetailsApi {
   final BaseHttpClient _client = BaseHttpClient();
 
+  Future<Response> getBudgetDetailsRequest(String budgetID) async {
+    final url = Uri.parse(URLS.finances.budgets + budgetID);
+    return _client.get(url);
+  }
+
   Future<Response> getCreditsDetailsRequest(String creditID) async {
     final url = Uri.parse(URLS.details.credit + creditID);
     return _client.get(url);
