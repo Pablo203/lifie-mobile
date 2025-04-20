@@ -2,6 +2,7 @@ import 'package:http/http.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
 import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
+import 'package:lifie_mobile/env.dart';
 
 class AuthApi {
   final BaseHttpClient _client = BaseHttpClient();
@@ -40,8 +41,14 @@ class AuthApi {
   }
 
   Future<Response> checkUsernameRequest(String username) {
-    final url = Uri.https(noHttpBaseApp, URLS.authorization.checkUsername,
-        {'username': username});
+    Uri url = Uri();
+    if (isDevMode) {
+      url = Uri.http(noHttpBaseApp, URLS.authorization.checkUsername,
+          {'username': username});
+    } else {
+      url = Uri.https(noHttpBaseApp, URLS.authorization.checkUsername,
+          {'username': username});
+    }
 
     return _client.get(url);
   }

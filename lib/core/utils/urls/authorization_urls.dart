@@ -1,7 +1,7 @@
 import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 
 class Authorization {
-  const Authorization();
+  Authorization();
 
   final String changePassword = '$baseApiUrl/change-password/';
   final String checkUsername = '$apiPart/check-username/';

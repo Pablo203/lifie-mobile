@@ -2,6 +2,7 @@ import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
+import 'package:lifie_mobile/env.dart';
 
 class ExpenseApi {
   final BaseHttpClient _client = BaseHttpClient();
@@ -15,11 +16,21 @@ class ExpenseApi {
         '${startDate.year}-${startDate.month}-${startDate.day}';
     final formattedEndDate = '${endDate.year}-${endDate.month}-${endDate.day}';
 
-    final uri = Uri.https(noHttpBaseApp, formatedUrl, {
-      'date_from': formattedStartDate,
-      'date_to': formattedEndDate,
-      'account_name': accountName,
-    });
+    Uri uri = Uri();
+    if (isDevMode) {
+      uri = Uri.http(noHttpBaseApp, formatedUrl, {
+        'date_from': formattedStartDate,
+        'date_to': formattedEndDate,
+        'account_name': accountName,
+      });
+    } else {
+      uri = Uri.https(noHttpBaseApp, formatedUrl, {
+        'date_from': formattedStartDate,
+        'date_to': formattedEndDate,
+        'account_name': accountName,
+      });
+    }
+
     return _client.get(uri);
   }
 
