@@ -74,34 +74,29 @@ class _CreditsPageState extends State<CreditsPage> {
   }
 
   Widget creditCard(credit) {
+    final String decodedName = utf8.decode(credit['name'].toString().codeUnits);
+    final String decodedAccount =
+        utf8.decode((credit['account'].toString()).codeUnits);
+    String creditInfo = '$decodedName - $decodedAccount';
+    final creditID = credit['id'];
+
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          final creditID = credit['id'];
           context.go('/finances/credits/$creditID');
         },
         child: Container(
           padding: EdgeInsets.all(8),
           child: Row(
             children: [
-              // Container(
-              //   decoration: const BoxDecoration(
-              //       borderRadius: BorderRadius.all(Radius.circular(50))),
-              //   child: Icon(
-              //     reccuringExpense['is_active'] ? Icons.check : Icons.close,
-              //     size: 40,
-              //   ),
-              // ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      credit['name'],
-                      style: const TextStyle(fontSize: 16),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      creditInfo,
+                      softWrap: true,
                     ),
                     Text(
                       credit['amount'].toString(),
@@ -110,26 +105,58 @@ class _CreditsPageState extends State<CreditsPage> {
                   ],
                 ),
               ),
-              ElevatedButton(
-                onPressed: () async {
-                  final response = await FinancesCreditsRepository(context)
-                      .deleteCredit(credit['id']);
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert),
+                onSelected: (value) async {
+                  switch (value) {
+                    case 'details':
+                      context.go('/finances/credits/details/$creditID');
+                      break;
+                    case 'delete':
+                      final response = await FinancesCreditsRepository(context)
+                          .deleteCredit(creditID);
 
-                  if (response) {
-                    await getCredits();
+                      if (response) {
+                        await getCredits();
+                      }
+                      break;
                   }
                 },
-                child: Row(
-                  children: [
-                    const Icon(Icons.delete_outline, color: Colors.red),
-                    const SizedBox(width: 8),
-                    Text(
-                      context.tr('__COMPONENTS__.DATAGRID.DELETE'),
-                      style: const TextStyle(color: Colors.red),
+                itemBuilder: (BuildContext context) {
+                  List<PopupMenuItem<String>> items = [];
+
+                  items.add(
+                    PopupMenuItem<String>(
+                      value: 'details',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.info_outline),
+                          const SizedBox(width: 8),
+                          Text(context.tr('__COMPONENTS__.DATAGRID.DETAIL')),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
-              )
+                  );
+
+                  items.add(
+                    PopupMenuItem<String>(
+                      value: 'delete',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.delete_outline, color: Colors.red),
+                          const SizedBox(width: 8),
+                          Text(
+                            context.tr('__COMPONENTS__.DATAGRID.DELETE'),
+                            style: const TextStyle(color: Colors.red),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+
+                  return items;
+                },
+              ),
             ],
           ),
         ),

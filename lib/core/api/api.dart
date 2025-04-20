@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/api/auth_api.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
 import 'package:lifie_mobile/core/api/dashboard_api.dart';
+import 'package:lifie_mobile/core/api/detailsApi/details_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/finances_api.dart';
 import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/core/api/user_profile_api.dart';
@@ -24,6 +25,7 @@ class Api {
 
   final AuthApi auth = AuthApi();
   final DashboardApi dashboard = DashboardApi();
+  final DetailsApi details = DetailsApi();
   final FinancesApi finances = FinancesApi();
   final SubscriptionsApi subscription = SubscriptionsApi();
   final UserProfileApi userProfile = UserProfileApi();
