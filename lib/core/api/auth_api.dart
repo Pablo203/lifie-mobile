@@ -40,7 +40,7 @@ class AuthApi {
   }
 
   Future<Response> checkUsernameRequest(String username) {
-    final url = Uri.http(noHttpBaseApp, URLS.authorization.checkUsername,
+    final url = Uri.https(noHttpBaseApp, URLS.authorization.checkUsername,
         {'username': username});
 
     return _client.get(url);

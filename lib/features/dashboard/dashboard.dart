@@ -33,11 +33,15 @@ class _DashboardPageState extends State<DashboardPage> {
     try {
       DashboardRepository dashboardRepository = DashboardRepository(context);
       final accountState = await dashboardRepository.getAccountsState();
+      print(accountState);
       final totalExpenses =
           await dashboardRepository.getTotalExpensesForMonth();
+      print(totalExpenses);
       final totalIncomes = await dashboardRepository.getTotalIncomessForMonth();
+      print(totalIncomes);
 
       dynamic dashboardData = await dashboardRepository.getDashboardChartData();
+      print(dashboardData);
 
       final List<String> dashboardLabels =
           List<String>.from(dashboardData['data'][1]);

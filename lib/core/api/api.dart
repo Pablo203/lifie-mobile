@@ -30,7 +30,7 @@ class Api {
   Future<dynamic> deleteRecord(BuildContext context, String url,
       String objectID, String paramName) async {
     final formatedUrl = url.replaceAll('$baseApp/', '');
-    final uri = Uri.http(noHttpBaseApp, formatedUrl, {paramName: objectID});
+    final uri = Uri.https(noHttpBaseApp, formatedUrl, {paramName: objectID});
 
     final response = await _client.delete(uri);
 

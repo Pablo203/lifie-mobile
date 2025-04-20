@@ -27,7 +27,7 @@ class DashboardApi {
   Future<Response> getDashboardChartDataRequest() async {
     final queryParameters = {'lang': 'en'};
     final url =
-        Uri.http(noHttpBaseApp, URLS.userProfile.dashboard, queryParameters);
+        Uri.https(noHttpBaseApp, URLS.userProfile.dashboard, queryParameters);
 
     return _client.get(url);
   }

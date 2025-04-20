@@ -14,7 +14,7 @@ class AccountsTransferApi {
     final formattedStartDate =
         '${startDate.year}-${startDate.month}-${startDate.day}';
     final formattedEndDate = '${endDate.year}-${endDate.month}-${endDate.day}';
-    final uri = Uri.http(noHttpBaseApp, formatedUrl,
+    final uri = Uri.https(noHttpBaseApp, formatedUrl,
         {'date_from': formattedStartDate, 'date_to': formattedEndDate});
     return _client.get(uri);
   }
