@@ -33,13 +33,15 @@ class _NotificationsTabState extends State<NotificationsTab> {
       for (final notification in notifications) {
         Icon notificationIcon = Icon(Icons.check_circle_outline_outlined);
         if (notification['type'] == 'success') {
-          notificationIcon = Icon(Icons.check_circle_outline_outlined);
+          notificationIcon =
+              Icon(Icons.check_circle_outline_outlined, color: Colors.green);
         } else if (notification['type'] == 'warning') {
-          notificationIcon = Icon(Icons.warning_amber_outlined);
+          notificationIcon =
+              Icon(Icons.warning_amber_outlined, color: Colors.amber);
         } else if (notification['type'] == 'danger') {
-          notificationIcon = Icon(Icons.dangerous_outlined);
+          notificationIcon = Icon(Icons.dangerous_outlined, color: Colors.red);
         } else if (notification['type'] == 'info') {
-          notificationIcon = Icon(Icons.info_outline);
+          notificationIcon = Icon(Icons.info_outline, color: Colors.blue);
         }
 
         fetchedNotifications.add(Padding(

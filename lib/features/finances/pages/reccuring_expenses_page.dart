@@ -100,6 +100,8 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
                     borderRadius: BorderRadius.all(Radius.circular(50))),
                 child: Icon(
                   reccuringExpense['is_active'] ? Icons.check : Icons.close,
+                  color:
+                      reccuringExpense['is_active'] ? Colors.green : Colors.red,
                   size: 40,
                 ),
               ),
