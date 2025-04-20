@@ -15,9 +15,12 @@ class FinancesCreditsRepository {
     _api = Api(context: repoContext);
   }
 
+  Future<Response> getCreditPayments(String creditID) async {
+    return await _api.finances.credit.getCreditPaymentsRequest(creditID);
+  }
+
   Future<Response> getCredits() async {
-    final response = await _api.finances.credit.getCreditsRequest();
-    return response;
+    return await _api.finances.credit.getCreditsRequest();
   }
 
   Future<bool> addCredit() async {

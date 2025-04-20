@@ -19,20 +19,17 @@ class FinancesAccountRepository {
   }
 
   Future<Response> getAccounts() async {
-    final response = await _api.finances.account.getAccountsRequest();
-    return response;
+    return await _api.finances.account.getAccountsRequest();
   }
 
   Future<Response> getAccountsDropdown() async {
-    final response = await _api.finances.account.getAccountsDropdownRequest();
-    return response;
+    return await _api.finances.account.getAccountsDropdownRequest();
   }
 
   Future<Response> markAccountAsExcludedFromTotalBalance(
       List<String> accountsIds) async {
-    final response = await _api.finances.account
+    return await _api.finances.account
         .markAccountAsExcludedFromTotalBalanceRequest(accountsIds);
-    return response;
   }
 
   Future<bool> addAccount() async {
