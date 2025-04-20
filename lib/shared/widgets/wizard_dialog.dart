@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
@@ -256,7 +258,7 @@ class _WizardDialogState extends State<WizardDialog> {
         return DropdownMenuItem(
           value: option.id,
           child: Text(
-            option.name,
+            utf8.decode(option.name.codeUnits),
             overflow: TextOverflow.ellipsis,
           ),
         );
@@ -279,21 +281,6 @@ class _WizardDialogState extends State<WizardDialog> {
       onChanged: (value) => _changeCheckboxValue(field.name),
     );
   }
-
-  // numberField(WizardField field, WizardField currentField) {
-  //   return TextFormField(
-  //     initialValue: _formData[field.name]?.toString() ?? '',
-  //     decoration: InputDecoration(
-  //       labelText: field.isRequired ? '${field.label}*' : field.label,
-  //       contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-  //     ),
-  //     keyboardType: currentField.isInteger
-  //         ? TextInputType.number
-  //         : TextInputType.numberWithOptions(decimal: true),
-  //     onChanged: (value) => _onInput(field.name, value),
-  //     onEditingComplete: () => _onBlur(field.name),
-  //   );
-  // }
 
   integerField(WizardField field, WizardField currentField) {
     return TextFormField(

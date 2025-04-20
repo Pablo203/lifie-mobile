@@ -408,7 +408,7 @@ class _EditWidgetState extends State<EditWidget> {
         return DropdownMenuItem(
           value: option.id,
           child: Text(
-            option.name,
+            utf8.decode(option.name.codeUnits),
             overflow: TextOverflow.ellipsis,
           ),
         );
