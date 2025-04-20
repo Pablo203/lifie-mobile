@@ -1,7 +1,7 @@
 import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 
 class Subscriptions {
-  const Subscriptions();
+  Subscriptions();
 
   final String basic = '$baseApiUrl/subscriptions/';
   final String checkoutSession = '$baseApiUrl/subscriptions/checkout-session/';

@@ -1,22 +1,22 @@
 import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 
 class Finances {
-  const Finances();
+  Finances();
 
-  final Accounts accounts = const Accounts();
+  final Accounts accounts = Accounts();
   final String accountsTransfers = '$baseApiUrl/finances/accounts-transfers/';
   final String budgets = '$baseApiUrl/finances/budgets/';
-  final Categories categories = const Categories();
-  final Credits credits = const Credits();
-  final Expenses expenses = const Expenses();
-  final Incomes incomes = const Incomes();
+  final Categories categories = Categories();
+  final Credits credits = Credits();
+  final Expenses expenses = Expenses();
+  final Incomes incomes = Incomes();
   final String reccuringExpenses = '$baseApiUrl/finances/reccuring-expenses/';
-  final Summaries summaries = const Summaries();
+  final Summaries summaries = Summaries();
   final String userPrefrences = '$baseApiUrl/finances/user-preferences/';
 }
 
 class Accounts {
-  const Accounts();
+  Accounts();
 
   final String basic = '$baseApiUrl/finances/accounts/';
   final String byID = '$baseApiUrl/finances/accounts/by-id/';
@@ -27,7 +27,7 @@ class Accounts {
 }
 
 class Categories {
-  const Categories();
+  Categories();
 
   final String basic = '$baseApiUrl/finances/categories/';
   final String byID = '$baseApiUrl/finances/categories/by-id/';
@@ -37,7 +37,7 @@ class Categories {
 }
 
 class Credits {
-  const Credits();
+  Credits();
 
   final String basic = '$baseApiUrl/finances/credits/';
   final String details = '$baseApiUrl/finances/credits/details/';
@@ -46,7 +46,7 @@ class Credits {
 }
 
 class Expenses {
-  const Expenses();
+  Expenses();
 
   final String account = '$baseApiUrl/finances/expenses/account/';
   final String basic = '$baseApiUrl/finances/expenses/';
@@ -64,7 +64,7 @@ class Expenses {
 }
 
 class Incomes {
-  const Incomes();
+  Incomes();
 
   final String account = '$baseApiUrl/finances/incomes/account/';
   final String basic = '$baseApiUrl/finances/incomes/';
@@ -81,7 +81,7 @@ class Incomes {
 }
 
 class Summaries {
-  const Summaries();
+  Summaries();
 
   final String accountsExpenses =
       '$baseApiUrl/finances/summaries/accounts-expenses/';
