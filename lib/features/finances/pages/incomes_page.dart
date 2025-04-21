@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
 import 'package:lifie_mobile/features/finances/views/incomes_list.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
@@ -20,7 +21,10 @@ class _IncomesPageState extends State<IncomesPage> {
   String? error;
   DateTime? startDate;
   DateTime? endDate;
-  String accountName = '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS';
+  List<String> accountsOptions = [
+    '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS'
+  ];
+  String selectedAccount = '';
 
   List<dynamic> incomes = [];
   List<String> incomesCategories = [];
@@ -30,16 +34,29 @@ class _IncomesPageState extends State<IncomesPage> {
   @override
   void initState() {
     super.initState();
+
+    selectedAccount = accountsOptions[0];
+
     final now = DateTime.now();
     startDate = DateTime(now.year, now.month, 1);
     endDate = DateTime(now.year, now.month + 1, 0);
+
     getIncomes();
+    getAccountsOptions();
+
     isLoading = false;
   }
 
   Future<void> getIncomes() async {
+    String textValue = '';
+    if (selectedAccount == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS') {
+      textValue = selectedAccount;
+    } else {
+      textValue = utf8.decode(selectedAccount.codeUnits);
+    }
+
     final response = await FinancesIncomesRepository(context)
-        .getIncomes(startDate, endDate, accountName);
+        .getIncomes(startDate, endDate, textValue);
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
@@ -65,6 +82,24 @@ class _IncomesPageState extends State<IncomesPage> {
           totalIncomes = summedIncomes;
         });
       }
+    }
+  }
+
+  Future<void> getAccountsOptions() async {
+    final response =
+        await FinancesAccountRepository(context).getAccountsDropdown();
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      List<String> fetchedAccounts = accountsOptions;
+
+      for (final account in data['data']) {
+        fetchedAccounts.add(account['name']);
+      }
+
+      setState(() {
+        accountsOptions = fetchedAccounts;
+      });
     }
   }
 
@@ -186,6 +221,32 @@ class _IncomesPageState extends State<IncomesPage> {
           child: Text(context.tr('__DATAGRIDS__.NAMES.INCOMES'),
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         ),
+        DropdownButtonFormField<String>(
+            isExpanded: true,
+            decoration: InputDecoration(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+            ),
+            value: selectedAccount,
+            items: accountsOptions.map((account) {
+              String textValue = '';
+              if (account == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS') {
+                textValue = context.tr(account);
+              } else {
+                textValue = utf8.decode(account.codeUnits);
+              }
+              return DropdownMenuItem(
+                  value: account,
+                  child: Text(
+                    textValue,
+                    overflow: TextOverflow.ellipsis,
+                  ));
+            }).toList(),
+            onChanged: (value) {
+              setState(() {
+                selectedAccount = value!;
+              });
+              getIncomes();
+            }),
         incomesChart(),
       ],
     );
