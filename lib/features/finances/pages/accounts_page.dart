@@ -6,7 +6,6 @@ import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
-import 'package:lifie_mobile/core/utils/logger.dart';
 
 class AccountsPage extends StatefulWidget {
   const AccountsPage({super.key});
@@ -16,8 +15,6 @@ class AccountsPage extends StatefulWidget {
 }
 
 class _AccountsPageState extends State<AccountsPage> {
-  final _logger = AppLogger();
-
   bool enableDelete = false;
   bool enableDetails = false;
   bool enableEdit = false;
@@ -97,12 +94,12 @@ class _AccountsPageState extends State<AccountsPage> {
   Widget accountCard(account) {
     final String color = account['color'];
     final List<String> rgb = color.substring(4, color.length - 1).split(', ');
+    final String accountID = account['id'];
 
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          final accountID = account['id'];
           if (enableEdit) {
             context.go('/finances/accounts/$accountID');
           }
@@ -152,12 +149,12 @@ class _AccountsPageState extends State<AccountsPage> {
                   onSelected: (value) async {
                     switch (value) {
                       case 'details':
-                        _logger.info('Details for account: ${account['name']}');
+                        context.go('/finances/accounts/details/$accountID');
                         break;
                       case 'delete':
                         final response =
                             await FinancesAccountRepository(context)
-                                .deleteAccount(account['id']);
+                                .deleteAccount(accountID);
                         if (response) {
                           await getAccounts();
                         }
