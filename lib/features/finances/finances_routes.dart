@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/features/finances/details/account_details_page.dart';
 import 'package:lifie_mobile/features/finances/details/budget_details_page.dart';
+import 'package:lifie_mobile/features/finances/details/category_details_page.dart';
 import 'package:lifie_mobile/features/finances/details/credits_details_page.dart';
 import 'package:lifie_mobile/features/finances/pages/accounts_page.dart';
 import 'package:lifie_mobile/features/finances/pages/accounts_transfers_page.dart';
@@ -50,6 +51,13 @@ final financesRoutes = [
     builder: (context, state) {
       final id = state.pathParameters['id']!;
       return EditWidget(objectID: id, editConfigID: 'financesCategories');
+    },
+  ),
+  GoRoute(
+    path: '/finances/categories/details/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return CategoryDetailsPage(objectID: id);
     },
   ),
   GoRoute(

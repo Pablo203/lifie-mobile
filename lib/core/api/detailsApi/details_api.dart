@@ -15,6 +15,11 @@ class DetailsApi {
     return _client.get(url);
   }
 
+  Future<Response> getCategoryDetailsRequest(String categoryID) async {
+    final url = Uri.parse(URLS.details.category + categoryID);
+    return _client.get(url);
+  }
+
   Future<Response> getCreditsDetailsRequest(String creditID) async {
     final url = Uri.parse(URLS.details.credit + creditID);
     return _client.get(url);

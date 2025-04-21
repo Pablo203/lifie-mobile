@@ -7,7 +7,6 @@ import 'package:lifie_mobile/core/api/subscriptions_api.dart';
 import 'package:lifie_mobile/data/repositories/finances/category_repository.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
-import 'package:lifie_mobile/core/utils/logger.dart';
 
 class CategoriesPage extends StatefulWidget {
   const CategoriesPage({super.key});
@@ -17,8 +16,6 @@ class CategoriesPage extends StatefulWidget {
 }
 
 class _CategoriesPageState extends State<CategoriesPage> {
-  final _logger = AppLogger();
-
   bool enableDelete = false;
   bool enableDetails = false;
   bool enableEdit = false;
@@ -98,12 +95,12 @@ class _CategoriesPageState extends State<CategoriesPage> {
   Widget categoryCard(category) {
     final String color = category['color'];
     final List<String> rgb = color.substring(4, color.length - 1).split(', ');
+    final categoryID = category['id'];
 
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          final categoryID = category['id'];
           if (enableEdit) {
             context.go('/finances/categories/$categoryID');
           }
@@ -143,13 +140,12 @@ class _CategoriesPageState extends State<CategoriesPage> {
                   onSelected: (value) async {
                     switch (value) {
                       case 'details':
-                        _logger
-                            .info('Details for account: ${category['name']}');
+                        context.go('/finances/categories/details/$categoryID');
                         break;
                       case 'delete':
                         final response =
                             await FinancesCategoryRepository(context)
-                                .deleteCategory(category['id']);
+                                .deleteCategory(categoryID);
                         if (response) {
                           await getCategories();
                         }

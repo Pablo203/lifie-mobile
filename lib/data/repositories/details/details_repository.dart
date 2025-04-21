@@ -18,6 +18,10 @@ class DetailsRepository {
     return await _api.details.getBudgetDetailsRequest(budgetID);
   }
 
+  Future<Response> getFinanceCategoryDetails(String categoryID) async {
+    return await _api.details.getCategoryDetailsRequest(categoryID);
+  }
+
   Future<Response> getFinanceCreditDetails(String creditID) async {
     return await _api.details.getCreditsDetailsRequest(creditID);
   }
