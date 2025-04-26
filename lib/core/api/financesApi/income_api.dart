@@ -63,4 +63,18 @@ class IncomeApi {
     };
     return _client.put(url, body: body);
   }
+
+  Future<Response> changeIncomesCategoryRequest(
+      String categoryID, List<String> idsList) async {
+    final url = Uri.parse(URLS.finances.incomes.changeCategory);
+    final body = {'category_id': categoryID, 'ids_list': idsList};
+    return _client.put(url, body: body);
+  }
+
+  Future<Response> changeIncomesAccountRequest(
+      String accountID, List<String> idsList) async {
+    final url = Uri.parse(URLS.finances.incomes.changeAccount);
+    final body = {'account_id': accountID, 'ids_list': idsList};
+    return _client.put(url, body: body);
+  }
 }

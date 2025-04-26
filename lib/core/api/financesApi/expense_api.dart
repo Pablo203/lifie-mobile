@@ -70,4 +70,18 @@ class ExpenseApi {
     };
     return _client.put(url, body: body);
   }
+
+  Future<Response> changeExpensesCategoryRequest(
+      String categoryID, List<String> idsList) async {
+    final url = Uri.parse(URLS.finances.expenses.changeCategory);
+    final body = {'category_id': categoryID, 'ids_list': idsList};
+    return _client.put(url, body: body);
+  }
+
+  Future<Response> changeExpensesAccountRequest(
+      String accountID, List<String> idsList) async {
+    final url = Uri.parse(URLS.finances.expenses.changeAccount);
+    final body = {'account_id': accountID, 'ids_list': idsList};
+    return _client.put(url, body: body);
+  }
 }

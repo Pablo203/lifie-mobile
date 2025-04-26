@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
 import 'package:lifie_mobile/features/finances/views/expenses_list.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
@@ -17,6 +18,7 @@ class ExpensesPage extends StatefulWidget {
 }
 
 class _ExpensesPageState extends State<ExpensesPage> {
+  ViewService vs = ViewService();
   bool isLoading = true;
   String? error;
   DateTime? startDate;
@@ -43,6 +45,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
 
     getExpenses();
     getAccountsOptions();
+    vs.objID = [];
 
     isLoading = false;
   }

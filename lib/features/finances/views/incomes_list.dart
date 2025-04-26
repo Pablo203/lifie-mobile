@@ -3,8 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 
-class FinancesIncomesList extends StatelessWidget {
+class FinancesIncomesList extends StatefulWidget {
   final Future<void> Function() refreshMethod;
   final String? totalIncomes;
   final List<dynamic> incomes;
@@ -21,6 +22,23 @@ class FinancesIncomesList extends StatelessWidget {
       : super(key: key);
 
   static Future<void> _defaultRefreshMethod() async {}
+
+  @override
+  State<FinancesIncomesList> createState() => _FinancesIncomesListState();
+}
+
+class _FinancesIncomesListState extends State<FinancesIncomesList> {
+  final ViewService vs = ViewService();
+  bool selectionEnabled = false;
+  List<String> selectedIds = [];
+
+  @override
+  void initState() {
+    super.initState();
+
+    selectionEnabled = vs.objID.isNotEmpty;
+    selectedIds = vs.objID;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +66,8 @@ class FinancesIncomesList extends StatelessWidget {
                       margin: EdgeInsets.all(8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: Colors.lightGreen),
-                      child:
-                          Text(totalIncomes!, style: TextStyle(fontSize: 18)),
+                      child: Text(widget.totalIncomes!,
+                          style: TextStyle(fontSize: 18)),
                     ),
                   ),
                   Icon(Icons.menu),
@@ -66,22 +84,52 @@ class FinancesIncomesList extends StatelessWidget {
   List<Widget> getIncomesList(BuildContext context) {
     final Map<String, List<Widget>> categoryIncomes = {};
 
-    for (final income in incomes) {
+    for (final income in widget.incomes) {
+      final incomeID = income['id'];
       final listTileElement = ListTile(
+        tileColor: vs.objID.contains(incomeID)
+            ? Colors.blue.withAlpha(50)
+            : Colors.transparent,
         onTap: () {
-          final incomeID = income['id'];
-          context.go('/finances/incomes/$incomeID');
+          if (!selectionEnabled) {
+            context.go('/finances/incomes/$incomeID');
+          } else {
+            if (vs.objID.contains(incomeID)) {
+              vs.objID.remove(incomeID);
+              setState(() {
+                selectedIds = vs.objID;
+              });
+              if (vs.objID.isEmpty) {
+                setState(() {
+                  selectionEnabled = false;
+                });
+              }
+            } else {
+              vs.objID.add(incomeID);
+              setState(() {
+                selectedIds = vs.objID;
+              });
+            }
+          }
+        },
+        onLongPress: () {
+          setState(() {
+            selectionEnabled = true;
+          });
+          if (!vs.objID.contains(incomeID)) {
+            vs.objID.add(incomeID);
+          }
         },
         title: Text(income['description']),
         subtitle: Text(income['amount'].toString()),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline, color: Colors.red),
           onPressed: () async {
-            final response = await FinancesIncomesRepository(context)
-                .deleteIncome(income['id']);
+            final response =
+                await FinancesIncomesRepository(context).deleteIncome(incomeID);
 
             if (response) {
-              await refreshMethod();
+              await widget.refreshMethod();
               if (context.mounted) {
                 Navigator.pop(context);
               }
@@ -99,8 +147,8 @@ class FinancesIncomesList extends StatelessWidget {
 
     final List<Widget> categoriesIncomes = [];
 
-    for (final category in incomesCategories) {
-      final String color = categoryColor[category] as String;
+    for (final category in widget.incomesCategories) {
+      final String color = widget.categoryColor[category] as String;
       final List<String> rgb = color.substring(4, color.length - 1).split(', ');
 
       categoriesIncomes.add(ExpansionTile(

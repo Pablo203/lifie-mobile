@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/finances/account_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
 import 'package:lifie_mobile/features/finances/views/incomes_list.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
@@ -17,6 +18,7 @@ class IncomesPage extends StatefulWidget {
 }
 
 class _IncomesPageState extends State<IncomesPage> {
+  ViewService vs = ViewService();
   bool isLoading = true;
   String? error;
   DateTime? startDate;
@@ -43,6 +45,7 @@ class _IncomesPageState extends State<IncomesPage> {
 
     getIncomes();
     getAccountsOptions();
+    vs.objID = [];
 
     isLoading = false;
   }
