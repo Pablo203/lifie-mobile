@@ -191,15 +191,19 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: ListView(
-            children: [
-              Text(context.tr(
-                  '__COMPONENTS__.SUBSCRIPTIONS.FINANCES_MODULE_SUBSCRIPTION')),
-              Divider(),
-              Html(
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(context.tr(
+                    '__COMPONENTS__.SUBSCRIPTIONS.FINANCES_MODULE_SUBSCRIPTION')),
+                Divider(),
+                Html(
                   data: context.tr(
-                      '__COMPONENTS__.SUBSCRIPTIONS.FINANCE_MODULE_DETAILS')),
-            ],
+                      '__COMPONENTS__.SUBSCRIPTIONS.FINANCE_MODULE_DETAILS'),
+                ),
+              ],
+            ),
           ),
           actions: [
             ElevatedButton(
