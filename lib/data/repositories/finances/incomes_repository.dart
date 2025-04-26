@@ -3,10 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class FinancesIncomesRepository {
+  ViewService vs = ViewService();
   BuildContext repoContext;
   late final Api _api;
   final WizardService _wizardService = WizardService();
@@ -61,5 +64,62 @@ class FinancesIncomesRepository {
     }
 
     return true;
+  }
+
+  Future<void> changeIncomeCategory() async {
+    if (vs.objID.isEmpty) {
+      showSnackbar(repoContext,
+          '__ACTION_TEXT__.GENERAL.SELECT_AT_LEAST_ONE_RECORD'.tr(), 'warning');
+      return;
+    }
+
+    _wizardService.allowSave(() {
+      if (_wizardService.getValue('category') == '') {
+        showSnackbar(
+            repoContext, '__ACTION_TEXT__.FILL_FIELD.CATEGORY'.tr(), 'warning');
+        return false;
+      }
+      return true;
+    });
+
+    await _wizardService.create(repoContext, 'changeExpensesIncomesCategory');
+
+    final wizardDestroyed = await _wizardService.destroy();
+
+    await _api.finances.income.changeIncomesCategoryRequest(
+        wizardDestroyed.savedFields['category'], vs.objID);
+    if (repoContext.mounted) {
+      showSnackbar(repoContext, 'Updated successfully', 'success');
+    }
+    vs.objID = [];
+    return;
+  }
+
+  Future<void> changeIncomeAccount() async {
+    if (vs.objID.isEmpty) {
+      showSnackbar(repoContext,
+          '__ACTION_TEXT__.GENERAL.SELECT_AT_LEAST_ONE_RECORD'.tr(), 'warning');
+      return;
+    }
+
+    _wizardService.allowSave(() {
+      if (_wizardService.getValue('category') == '') {
+        showSnackbar(
+            repoContext, '__ACTION_TEXT__.FILL_FIELD.ACCOUNT'.tr(), 'warning');
+        return false;
+      }
+      return true;
+    });
+
+    await _wizardService.create(repoContext, 'changeExpensesIncomesAccount');
+
+    final wizardDestroyed = await _wizardService.destroy();
+
+    await _api.finances.income.changeIncomesAccountRequest(
+        wizardDestroyed.savedFields['account'], vs.objID);
+    if (repoContext.mounted) {
+      showSnackbar(repoContext, 'Updated successfully', 'success');
+    }
+    vs.objID = [];
   }
 }

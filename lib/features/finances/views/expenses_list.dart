@@ -3,8 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 
-class FinancesExpensesList extends StatelessWidget {
+class FinancesExpensesList extends StatefulWidget {
   final Future<void> Function() refreshMethod;
   final String? totalExpenses;
   final List<dynamic> expenses;
@@ -21,6 +22,23 @@ class FinancesExpensesList extends StatelessWidget {
       : super(key: key);
 
   static Future<void> _defaultRefreshMethod() async {}
+
+  @override
+  State<FinancesExpensesList> createState() => _FinancesExpensesListState();
+}
+
+class _FinancesExpensesListState extends State<FinancesExpensesList> {
+  final ViewService vs = ViewService();
+  bool selectionEnabled = false;
+  List<String> selectedIds = [];
+
+  @override
+  void initState() {
+    super.initState();
+
+    selectionEnabled = vs.objID.isNotEmpty;
+    selectedIds = vs.objID;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +66,8 @@ class FinancesExpensesList extends StatelessWidget {
                       margin: EdgeInsets.all(8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: Colors.lightGreen),
-                      child:
-                          Text(totalExpenses!, style: TextStyle(fontSize: 18)),
+                      child: Text(widget.totalExpenses!,
+                          style: TextStyle(fontSize: 18)),
                     ),
                   ),
                   Icon(Icons.menu),
@@ -66,11 +84,41 @@ class FinancesExpensesList extends StatelessWidget {
   List<Widget> getExpensesList(BuildContext context) {
     final Map<String, List<Widget>> categoryExpenses = {};
 
-    for (final expense in expenses) {
+    for (final expense in widget.expenses) {
+      final expenseID = expense['id'];
       final listTileElement = ListTile(
+        tileColor: vs.objID.contains(expenseID)
+            ? Colors.blue.withAlpha(50)
+            : Colors.transparent,
         onTap: () {
-          final expenseID = expense['id'];
-          context.go('/finances/expenses/$expenseID');
+          if (!selectionEnabled) {
+            context.go('/finances/expenses/$expenseID');
+          } else {
+            if (vs.objID.contains(expenseID)) {
+              vs.objID.remove(expenseID);
+              setState(() {
+                selectedIds = vs.objID;
+              });
+              if (vs.objID.isEmpty) {
+                setState(() {
+                  selectionEnabled = false;
+                });
+              }
+            } else {
+              vs.objID.add(expenseID);
+              setState(() {
+                selectedIds = vs.objID;
+              });
+            }
+          }
+        },
+        onLongPress: () {
+          setState(() {
+            selectionEnabled = true;
+          });
+          if (!vs.objID.contains(expenseID)) {
+            vs.objID.add(expenseID);
+          }
         },
         title: Text(expense['description']),
         subtitle: Text(expense['amount'].toString()),
@@ -78,10 +126,10 @@ class FinancesExpensesList extends StatelessWidget {
           icon: const Icon(Icons.delete_outline, color: Colors.red),
           onPressed: () async {
             final response = await FinancesExpensesRepository(context)
-                .deleteExpense(expense['id']);
+                .deleteExpense(expenseID);
 
             if (response) {
-              await refreshMethod();
+              await widget.refreshMethod();
               if (context.mounted) {
                 Navigator.pop(context);
               }
@@ -99,8 +147,8 @@ class FinancesExpensesList extends StatelessWidget {
 
     final List<Widget> categoriesExpenses = [];
 
-    for (final category in expensesCategories) {
-      final String color = categoryColor[category] as String;
+    for (final category in widget.expensesCategories) {
+      final String color = widget.categoryColor[category] as String;
       final List<String> rgb = color.substring(4, color.length - 1).split(', ');
 
       categoriesExpenses.add(ExpansionTile(

@@ -22,12 +22,9 @@ class _CategoriesPageState extends State<CategoriesPage> {
   bool enableDetails = false;
   bool enableEdit = false;
 
-  bool selectionEnabled = false;
-
   bool isLoading = true;
   String? error;
   List<dynamic> categories = [];
-  List<String> selectedIds = [];
 
   @override
   void initState() {
@@ -107,35 +104,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          if (enableEdit && !selectionEnabled) {
+          if (enableEdit) {
             context.go('/finances/categories/$categoryID');
-          }
-
-          if (selectionEnabled) {
-            if (vs.objID.contains(categoryID)) {
-              vs.objID.remove(categoryID);
-              setState(() {
-                selectedIds = vs.objID;
-              });
-              if (vs.objID.isEmpty) {
-                setState(() {
-                  selectionEnabled = false;
-                });
-              }
-            } else {
-              vs.objID.add(categoryID);
-              setState(() {
-                selectedIds = vs.objID;
-              });
-            }
-          }
-        },
-        onLongPress: () {
-          setState(() {
-            selectionEnabled = true;
-          });
-          if (!vs.objID.contains(categoryID)) {
-            vs.objID.add(categoryID);
           }
         },
         child: Container(
