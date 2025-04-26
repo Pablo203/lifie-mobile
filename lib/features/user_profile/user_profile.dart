@@ -44,7 +44,7 @@ class _UserProfilePageState extends State<UserProfilePage>
 
     setState(() {
       userLanguage = userPreferences['language'];
-      darkModeCheckboxValue = userPreferences['darkThemeEnabled'];
+      darkModeCheckboxValue = userPreferences['darkThemeEnabled'] ?? false;
       profileImagePath = userPreferences['profile_image_path'];
       username = storedUsername;
       isLoading = false;

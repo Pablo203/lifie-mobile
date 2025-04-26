@@ -21,6 +21,7 @@ class AuthApi {
         'lang': 'en',
         'timezone': timezone
       },
+      requiresAuth: false,
     );
   }
 
@@ -50,7 +51,7 @@ class AuthApi {
           {'username': username});
     }
 
-    return _client.get(url);
+    return _client.get(url, requiresAuth: false);
   }
 
   Future<Response> restorePasswordRequest(String email, String timezone) {
@@ -58,7 +59,11 @@ class AuthApi {
 
     final body = {'email': email, 'lang': 'pl', 'timezone': timezone};
 
-    return _client.post(url, body: body);
+    return _client.post(
+      url,
+      body: body,
+      requiresAuth: false,
+    );
   }
 
   Future<Response> refreshAccessTokenRequest(String refreshToken) async {

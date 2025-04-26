@@ -88,6 +88,7 @@ class AuthRepository extends ChangeNotifier {
       LoadingService().show(context);
       final usernameAvailable =
           await checkUsername(registerFormData['username']);
+
       if (!usernameAvailable) {
         _logger.warning('Username taken: ${registerFormData['username']}');
         LoadingService().hide();
@@ -99,11 +100,12 @@ class AuthRepository extends ChangeNotifier {
         }
         return;
       }
+      print('username available');
 
       final String timeZone = await FlutterTimezone.getLocalTimezone();
       final response =
           await _api.auth.registerRequest(registerFormData, timeZone);
-
+      print(response.statusCode);
       if (response.statusCode == 200) {
         _logger.info(
             'Registration successful for user: ${registerFormData['username']}');
@@ -130,6 +132,7 @@ class AuthRepository extends ChangeNotifier {
       _logger.debug('Checking username availability: $username');
       final response = await _api.auth.checkUsernameRequest(username!);
       var data = json.decode(response.body);
+      print(data);
       return data['is_available'];
     } catch (e, stackTrace) {
       _logger.error('Username check error occurred', e, stackTrace);
