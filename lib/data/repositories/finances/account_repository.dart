@@ -6,10 +6,12 @@ import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class FinancesAccountRepository {
+  ViewService vs = ViewService();
   BuildContext repoContext;
   late final Api _api;
   final WizardService _wizardService = WizardService();
@@ -62,6 +64,26 @@ class FinancesAccountRepository {
         url: URLS.finances.accounts.basic, body: wizardFields);
 
     return true;
+  }
+
+  Future<void> changeExcludeFromBalance() async {
+    if (vs.objID.isEmpty) {
+      showSnackbar(repoContext,
+          '__ACTION_TEXT__.GENERAL.SELECT_AT_LEAST_ONE_RECORD'.tr(), 'warning');
+      return;
+    }
+    final response = await _api.finances.account
+        .markAccountAsExcludedFromTotalBalanceRequest(vs.objID);
+
+    if (response.statusCode == 200 && repoContext.mounted) {
+      showSnackbar(
+          repoContext,
+          '__ACTION_TEXT__.FINANCES.ACCOUNT.CHANGED_EXCLUDE_FROM_TOTAL_BALANCE'
+              .tr(),
+          'success');
+    }
+    print(response.statusCode);
+    print(response.body);
   }
 
   Future<bool> deleteAccount(String accountID) async {

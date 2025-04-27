@@ -94,6 +94,12 @@ class ActionService {
           onStateChanged!();
         }
         break;
+      case 'changeExcludeFromBalanceAccount':
+        await FinancesAccountRepository(context).changeExcludeFromBalance();
+        if (onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
     }
   }
 }
