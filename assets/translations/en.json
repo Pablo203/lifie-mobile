@@ -42,6 +42,7 @@
         "ACCOUNT_SET_AS_DEFAULT": "Account is selected as default. Change it in module Settings and try again",
         "ALREADY_EXISTS": "Account with given name already exists",
         "CHANGE_ACCOUNT": "Change account",
+        "CHANGED_EXCLUDE_FROM_TOTAL_BALANCE": "Excluding from total balance changed",
         "CONNECTED_EXPENSES": "Account have connected expenses. Do you want to delete them as well?",
         "CONNECTED_INCOMES": "Account have connected incomes. Do you want to delete them as well?",
         "CONNECTED_EXPENSES_AND_INCOMES": "Account have connected expenses and incomes. Do you want to delete them as well?",

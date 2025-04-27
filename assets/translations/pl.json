@@ -42,6 +42,7 @@
         "ACCOUNT_SET_AS_DEFAULT": "Konto jest wybrane jako domyślne. Zmień domyślne konto w Ustawieniach modułu i spróbuj ponownie",
         "ALREADY_EXISTS": "Konto z podaną nazwą już istnieje",
         "CHANGE_ACCOUNT": "Zmień konto",
+        "CHANGED_EXCLUDE_FROM_TOTAL_BALANCE": "Wyłączenie z całkowitego balansu zmienione",
         "CONNECTED_EXPENSES": "Konto ma powiązane wydatki. Chcesz usunąć również je?",
         "CONNECTED_INCOMES": "Konto ma powiązane przychody. Chcesz usunąć również je?",
         "CONNECTED_EXPENSES_AND_INCOMES": "Konto ma powiązane wydatki i przychody. Chcesz usunąć również je?",
