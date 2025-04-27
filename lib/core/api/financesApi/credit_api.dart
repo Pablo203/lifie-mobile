@@ -12,6 +12,20 @@ class CreditApi {
     return _client.get(url);
   }
 
+  Future<Response> getCreditsDataRequest(List<String> creditsIds) async {
+    final url = URLS.finances.credits.details;
+    final formatedUrl = url.replaceAll('$baseApp/', '');
+
+    Uri uri = Uri();
+    if (isDevMode) {
+      uri = Uri.http(noHttpBaseApp, formatedUrl, {'credits_ids': creditsIds});
+    } else {
+      uri = Uri.https(noHttpBaseApp, formatedUrl, {'credits_ids': creditsIds});
+    }
+
+    return _client.get(uri);
+  }
+
   Future<Response> getCreditPaymentsRequest(String creditID) async {
     final url = URLS.finances.credits.payments;
     final formatedUrl = url.replaceAll('$baseApp/', '');
@@ -24,5 +38,11 @@ class CreditApi {
     }
 
     return _client.get(uri);
+  }
+
+  Future<Response> markCreditsAsPaidForMonth(List<String> creditsIds) async {
+    final url = Uri.parse(URLS.finances.credits.markAsPaid);
+    final body = {'credits_ids': creditsIds};
+    return _client.put(url, body: body);
   }
 }

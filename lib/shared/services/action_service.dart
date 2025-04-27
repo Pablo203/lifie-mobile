@@ -100,6 +100,12 @@ class ActionService {
           onStateChanged!();
         }
         break;
+      case 'markCreditsAsPaid':
+        await FinancesCreditsRepository(context).markCreditsAsPaid();
+        if (onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
     }
   }
 }

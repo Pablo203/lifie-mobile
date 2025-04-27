@@ -1,12 +1,17 @@
+import 'dart:convert';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
 class FinancesCreditsRepository {
+  ViewService vs = ViewService();
   BuildContext repoContext;
   late final Api _api;
   final WizardService _wizardService = WizardService();
@@ -58,5 +63,67 @@ class FinancesCreditsRepository {
     }
 
     return true;
+  }
+
+  Future<void> markCreditsAsPaid() async {
+    if (vs.objID.isEmpty) {
+      showSnackbar(repoContext,
+          '__ACTION_TEXT__.GENERAL.SELECT_AT_LEAST_ONE_RECORD'.tr(), 'warning');
+      return;
+    }
+    final creditsResponse =
+        await _api.finances.credit.getCreditsDataRequest(vs.objID);
+
+    if (creditsResponse.statusCode != 200) {
+      return;
+    }
+
+    final creditsData = json.decode(creditsResponse.body);
+    bool allPaid = true;
+
+    for (final credit in creditsData['data']) {
+      if (!credit['paid_for_month']) {
+        allPaid = false;
+      }
+    }
+
+    if (allPaid) {
+      if (vs.objID.length == 1 && repoContext.mounted) {
+        showSnackbar(
+            repoContext,
+            '__ACTION_TEXT__.FINANCES.CREDIT.CREDIT_ALREADY_MARKED_AS_PAID'
+                .tr(),
+            'warning');
+        return;
+      }
+      if (vs.objID.length > 1 && repoContext.mounted) {
+        showSnackbar(
+            repoContext,
+            '__ACTION_TEXT__.FINANCES.CREDIT.CREDITS_ALREADY_MARKED_AS_PAID'
+                .tr(),
+            'warning');
+        return;
+      }
+    }
+
+    final creditPaidResponse =
+        await _api.finances.credit.markCreditsAsPaidForMonth(vs.objID);
+
+    if (creditPaidResponse.statusCode != 200) {
+      return;
+    }
+
+    final creditPaidData = json.decode(creditPaidResponse.body);
+    if (creditPaidData['data'] == 1 && repoContext.mounted) {
+      showSnackbar(
+          repoContext,
+          '__ACTION_TEXT__.FINANCES.CREDIT.CREDIT_MARKED_AS_PAID'.tr(),
+          'success');
+    } else if (creditPaidData['data'] > 1 && repoContext.mounted) {
+      showSnackbar(
+          repoContext,
+          '__ACTION_TEXT__.FINANCES.CREDIT.CREDIT_MARKED_AS_PAID'.tr(),
+          'success');
+    }
   }
 }
