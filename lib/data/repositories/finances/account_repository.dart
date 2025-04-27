@@ -82,8 +82,6 @@ class FinancesAccountRepository {
               .tr(),
           'success');
     }
-    print(response.statusCode);
-    print(response.body);
   }
 
   Future<bool> deleteAccount(String accountID) async {

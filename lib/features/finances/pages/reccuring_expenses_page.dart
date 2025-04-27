@@ -84,6 +84,7 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
         double.parse(reccuringExpense['amount'].toString()).toStringAsFixed(2);
     final category =
         utf8.decode(reccuringExpense['category'].toString().codeUnits);
+
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(

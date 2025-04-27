@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/credits_repository.dart';
+import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
@@ -15,6 +16,11 @@ class CreditsPage extends StatefulWidget {
 }
 
 class _CreditsPageState extends State<CreditsPage> {
+  ViewService vs = ViewService();
+
+  bool selectionEnabled = false;
+  List<String> selectedIds = [];
+
   bool isLoading = true;
   String? error;
 
@@ -23,7 +29,10 @@ class _CreditsPageState extends State<CreditsPage> {
   @override
   void initState() {
     super.initState();
+
     getCredits();
+    vs.objID = [];
+
     isLoading = false;
   }
 
@@ -84,12 +93,60 @@ class _CreditsPageState extends State<CreditsPage> {
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
         onTap: () {
-          context.go('/finances/credits/$creditID');
+          if (!selectionEnabled) {
+            context.go('/finances/credits/$creditID');
+          }
+
+          if (selectionEnabled) {
+            if (vs.objID.contains(creditID)) {
+              vs.objID.remove(creditID);
+              setState(() {
+                selectedIds = vs.objID;
+              });
+              if (vs.objID.isEmpty) {
+                setState(() {
+                  selectionEnabled = false;
+                });
+              }
+            } else {
+              vs.objID.add(creditID);
+              setState(() {
+                selectedIds = vs.objID;
+              });
+            }
+          }
+        },
+        onLongPress: () {
+          setState(() {
+            selectionEnabled = true;
+          });
+          if (!vs.objID.contains(creditID)) {
+            vs.objID.add(creditID);
+          }
         },
         child: Container(
           padding: EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: vs.objID.contains(creditID)
+                ? Colors.blue.withAlpha(50)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(8),
+          ),
           child: Row(
             children: [
+              Container(
+                decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(50))),
+                child: Icon(
+                  credit['is_paid_for_month'] ? Icons.check : Icons.close,
+                  color:
+                      credit['is_paid_for_month'] ? Colors.green : Colors.red,
+                  size: 40,
+                ),
+              ),
+              SizedBox(
+                width: 8,
+              ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
