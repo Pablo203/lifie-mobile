@@ -57,7 +57,6 @@ class _WizardDialogState extends State<WizardDialog> {
     final decimalPlaces = field.decimalPlaces ?? 2;
 
     if (isInteger) {
-      // Integer validation
       final valid = RegExp(r'^\d+$').hasMatch(value);
       if (!valid) {
         setState(() {
@@ -191,12 +190,20 @@ class _WizardDialogState extends State<WizardDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    foregroundColor: Colors.white,
+                  ),
                   onPressed: _cancel,
                   child: Text(context.tr('__ACTION_TEXT__.GENERAL.CANCEL')),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.white,
+                  ),
                   onPressed: _save,
                   child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
                 ),
@@ -236,6 +243,19 @@ class _WizardDialogState extends State<WizardDialog> {
           decoration: InputDecoration(
             labelText: field.isRequired ? '${field.label}*' : field.label,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+            enabledBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                  color: Color.fromARGB(255, 165, 165, 165), width: 2),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.red, width: 2),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: Colors.red, width: 2),
+            ),
           ),
           onChanged: (value) {
             setState(() {
@@ -253,6 +273,19 @@ class _WizardDialogState extends State<WizardDialog> {
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        enabledBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
       ),
       items: field.options?.map((option) {
         return DropdownMenuItem(
@@ -288,6 +321,19 @@ class _WizardDialogState extends State<WizardDialog> {
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
       ),
       validator: validateInteger,
       keyboardType: TextInputType.number,
@@ -302,6 +348,19 @@ class _WizardDialogState extends State<WizardDialog> {
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
       ),
       validator: validateDecimal,
       keyboardType: TextInputType.numberWithOptions(decimal: true),

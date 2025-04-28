@@ -118,8 +118,6 @@ class _EditWidgetState extends State<EditWidget> {
                 } else if (field.type == 'date') {
                   _controllers[field.name]?.text =
                       _initialValues![field.name].toString();
-                  // _dateValues[field.name] =
-                  //     _initialValues![field.name].toString();
                 }
               }
             }
@@ -212,12 +210,30 @@ class _EditWidgetState extends State<EditWidget> {
           child: Icon(Icons.arrow_back),
         ),
         editFields(),
-        Container(
-          margin: EdgeInsets.all(16),
-          child: ElevatedButton(
-            onPressed: isLoading ? null : _handleSubmit,
-            child: Text('Submit'),
-          ),
+        SizedBox(height: 16),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              onPressed:
+                  isLoading ? null : () => context.go(editConfig.goBackPath),
+              child: Text(context.tr('__COMPONENTS__.WIZARD.CANCEL')),
+            ),
+            SizedBox(width: 8),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: isLoading ? null : _handleSubmit,
+              child: Text(context.tr('__COMPONENTS__.WIZARD.SAVE')),
+            ),
+            SizedBox(width: 16),
+          ],
         ),
       ],
     );
@@ -402,6 +418,19 @@ class _EditWidgetState extends State<EditWidget> {
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        enabledBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderSide:
+              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+        ),
+        errorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
+        focusedErrorBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: Colors.red, width: 2),
+        ),
       ),
       items: field.options?.map((option) {
         return DropdownMenuItem(

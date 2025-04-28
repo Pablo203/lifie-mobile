@@ -176,16 +176,20 @@ class _FinancesSettingsPageState extends State<FinancesSettingsPage> {
               const SizedBox(width: 8),
               ElevatedButton(
                 onPressed: () async {
+                  final insideContext = context;
                   final response =
                       await _api.finances.updateUserPrefrences(_formData);
-                  if (response.statusCode == 200 && context.mounted) {
+                  if (response.statusCode == 200 && insideContext.mounted) {
                     showSnackbar(
-                        context,
-                        context.tr(
+                        insideContext,
+                        insideContext.tr(
                             '__COMPONENTS__.USER_MODULE_SETTINGS.PREFRENCES_UPDATED_SUCCESSFULLY'),
                         'success');
                   }
                 },
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.white),
                 child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
               ),
             ],

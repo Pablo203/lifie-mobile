@@ -89,6 +89,7 @@ class _GeneralTabState extends State<GeneralTab> {
                           });
                         },
                       ),
+                      SizedBox(height: 8),
                       FormField<bool>(
                         builder: (state) {
                           return Row(
@@ -124,7 +125,7 @@ class _GeneralTabState extends State<GeneralTab> {
                     context, selectedLanguage, darkModeEnabled);
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                  backgroundColor: Colors.green, foregroundColor: Colors.white),
               child: Text(context.tr('__COMPONENTS__.USER_PROFILE.SAVE')),
             ),
           ],
