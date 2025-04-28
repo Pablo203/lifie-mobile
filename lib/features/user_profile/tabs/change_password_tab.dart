@@ -123,7 +123,7 @@ class _ChangePasswordTabState extends State<ChangePasswordTab> {
                   _confirmNewPasswordControler.text);
             },
             style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                backgroundColor: Colors.green, foregroundColor: Colors.white),
             child: Text(context.tr('__COMPONENTS__.USER_PROFILE.SAVE')),
           ),
         ],

@@ -135,6 +135,7 @@ class _SecurityTabState extends State<SecurityTab> {
                           },
                         ),
                       ),
+                      SizedBox(height: 8),
                       FormField<bool>(
                         builder: (state) {
                           return Row(
@@ -175,7 +176,7 @@ class _SecurityTabState extends State<SecurityTab> {
                 }
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                  backgroundColor: Colors.green, foregroundColor: Colors.white),
               child: Text(context.tr('__COMPONENTS__.USER_PROFILE.SAVE')),
             ),
           ],

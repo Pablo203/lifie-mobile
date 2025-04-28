@@ -225,9 +225,26 @@ class _IncomesPageState extends State<IncomesPage> {
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         ),
         DropdownButtonFormField<String>(
+            padding: EdgeInsets.only(top: 8),
             isExpanded: true,
             decoration: InputDecoration(
+              labelText:
+                  context.tr('__COMPONENTS__.EXPENSES_INCOMES.SELECT_ACCOUNT'),
               contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+              enabledBorder: const OutlineInputBorder(
+                borderSide:
+                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+              ),
+              focusedBorder: const OutlineInputBorder(
+                borderSide: BorderSide(
+                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
+              ),
+              errorBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.red, width: 2),
+              ),
+              focusedErrorBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.red, width: 2),
+              ),
             ),
             value: selectedAccount,
             items: accountsOptions.map((account) {
