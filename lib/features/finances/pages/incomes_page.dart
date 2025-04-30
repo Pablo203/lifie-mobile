@@ -109,23 +109,28 @@ class _IncomesPageState extends State<IncomesPage> {
   @override
   Widget build(BuildContext context) {
     return BaseLoggedWidget(
-        body: Container(
-            child: isLoading
-                ? const CircularProgressIndicator()
-                : error != null
-                    ? Text(error!)
-                    : incomesWidgets()));
-  }
-
-  incomesWidgets() {
-    return Padding(
-      padding: const EdgeInsets.all(8),
-      child: Column(
+      body: Column(
         children: [
           Expanded(
-            child: financesIncomes(),
+            child: SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.of(context).size.height,
+                ),
+                child: IntrinsicHeight(
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    child: isLoading
+                        ? const Center(child: CircularProgressIndicator())
+                        : error != null
+                            ? Center(child: Text(error!))
+                            : financesIncomes(),
+                  ),
+                ),
+              ),
+            ),
           ),
-          incomesList(),
+          Container(padding: const EdgeInsets.all(16), child: incomesList())
         ],
       ),
     );
