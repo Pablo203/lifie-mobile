@@ -13,4 +13,6 @@ class UserPrefrences {
 
   final String basic = '$baseApiUrl/user-profile/user-preferences/';
   final String notifications = '$baseApiUrl/user-profile/notifications/';
+  final String updateProfilePic =
+      '$baseApiUrl/user-profile/user-preferences/update-profile-pic/';
 }
