@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:lifie_mobile/core/api/subscriptions_api.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/data/repositories/subscription_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
@@ -15,6 +16,7 @@ class SubscriptionsPage extends StatefulWidget {
 }
 
 class _SubscriptionsPageState extends State<SubscriptionsPage> {
+  bool refreshView = false;
   bool isLoading = true;
   String? error;
 
@@ -22,11 +24,15 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
 
   @override
   void initState() {
-    getTableData();
     super.initState();
+    getTableData();
   }
 
   getTableData() async {
+    setState(() {
+      tableData = [];
+    });
+
     try {
       final insideContext = context;
       final response =
@@ -211,10 +217,16 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.all(10)),
-              onPressed: () {
-                SubscriptionRepository(context)
-                    .startTrialSubscription(context, 'finances');
+              onPressed: () async {
                 Navigator.of(context).pop();
+                showPopupDialog(
+                    context,
+                    Icons.check_circle_outline,
+                    context.tr(
+                        '__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ACTIVATED'));
+                await SubscriptionRepository(context)
+                    .startTrialSubscription(context, 'finances');
+                getTableData();
               },
               child: Text(
                   context.tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIBE')),
@@ -224,10 +236,11 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   backgroundColor: Colors.blue,
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.all(10)),
-              onPressed: () {
-                SubscriptionRepository(context)
-                    .startSubscription(context, 'finances');
+              onPressed: () async {
                 Navigator.of(context).pop();
+                await SubscriptionRepository(context)
+                    .startSubscription(context, 'finances');
+                getTableData();
               },
               child: Text(context.tr('__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIBE')),
             ),
