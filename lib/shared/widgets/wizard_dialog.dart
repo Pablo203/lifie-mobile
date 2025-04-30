@@ -163,56 +163,118 @@ class _WizardDialogState extends State<WizardDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              widget.title,
-              style: Theme.of(context).textTheme.headlineSmall,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height * 0.9,
             ),
-            const SizedBox(height: 16),
-            Form(
-              key: _formKey,
-              child: SingleChildScrollView(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: IntrinsicHeight(
                 child: Column(
-                  children: widget.fields.map((field) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: _buildField(field),
-                    );
-                  }).toList(),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      widget.title,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 16),
+                    Form(
+                      key: _formKey,
+                      child: Column(
+                        children: widget.fields.map((field) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: _buildField(field),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                          ),
+                          onPressed: _cancel,
+                          child: Text(
+                              context.tr('__ACTION_TEXT__.GENERAL.CANCEL')),
+                        ),
+                        const SizedBox(width: 8),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            foregroundColor: Colors.white,
+                          ),
+                          onPressed: _save,
+                          child:
+                              Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.red,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: _cancel,
-                  child: Text(context.tr('__ACTION_TEXT__.GENERAL.CANCEL')),
-                ),
-                const SizedBox(width: 8),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: _save,
-                  child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
-                ),
-              ],
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
+    // return Dialog(
+    //   child: Container(
+    //     padding: const EdgeInsets.all(16),
+    //     child: Column(
+    //       mainAxisSize: MainAxisSize.min,
+    //       children: [
+    //         Text(
+    //           widget.title,
+    //           style: Theme.of(context).textTheme.headlineSmall,
+    //         ),
+    //         const SizedBox(height: 16),
+    //         Form(
+    //           key: _formKey,
+    //           child: SingleChildScrollView(
+    //             child: Column(
+    //               children: widget.fields.map((field) {
+    //                 return Padding(
+    //                   padding: const EdgeInsets.only(bottom: 16),
+    //                   child: _buildField(field),
+    //                 );
+    //               }).toList(),
+    //             ),
+    //           ),
+    //         ),
+    //         const SizedBox(height: 16),
+    //         Row(
+    //           mainAxisAlignment: MainAxisAlignment.end,
+    //           children: [
+    //             ElevatedButton(
+    //               style: ElevatedButton.styleFrom(
+    //                 backgroundColor: Colors.red,
+    //                 foregroundColor: Colors.white,
+    //               ),
+    //               onPressed: _cancel,
+    //               child: Text(context.tr('__ACTION_TEXT__.GENERAL.CANCEL')),
+    //             ),
+    //             const SizedBox(width: 8),
+    //             ElevatedButton(
+    //               style: ElevatedButton.styleFrom(
+    //                 backgroundColor: Colors.green,
+    //                 foregroundColor: Colors.white,
+    //               ),
+    //               onPressed: _save,
+    //               child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
+    //             ),
+    //           ],
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
 
   Widget _buildField(WizardField field) {

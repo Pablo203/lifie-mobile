@@ -12,6 +12,9 @@ class BaseLoggedWidget extends StatelessWidget {
     return Scaffold(
       appBar: LoginAppBar(),
       body: SafeArea(child: body),
+      // body: SafeArea(
+      //   child:
+      // ),
       drawer: const AppDrawer(),
     );
   }
