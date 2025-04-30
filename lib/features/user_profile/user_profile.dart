@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
@@ -97,11 +96,11 @@ class _UserProfilePageState extends State<UserProfilePage>
       child: TabBar(
         controller: _tabController,
         tabs: [
-          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.NOTIFICATIONS')),
-          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.GENERAL_MODULE')),
-          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.CHANGE_PASSWORD')),
-          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.DELETE_ACCOUNT')),
-          Tab(text: context.tr('__COMPONENTS__.USER_PROFILE.SECURITY')),
+          Tab(icon: Icon(Icons.notifications_none_outlined)),
+          Tab(icon: Icon(Icons.settings)),
+          Tab(icon: Icon(Icons.password)),
+          Tab(icon: Icon(Icons.delete_forever_outlined)),
+          Tab(icon: Icon(Icons.security)),
         ],
       ),
     );

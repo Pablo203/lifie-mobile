@@ -90,11 +90,11 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
     }
 
     return BaseLoggedWidget(
-        body: Center(
+        body: Container(
             child: isLoading
-                ? const CircularProgressIndicator()
+                ? const Center(child: CircularProgressIndicator())
                 : error != null
-                    ? Text(error!)
+                    ? Center(child: Text(error!))
                     : financesCategoryHistory()));
   }
 
