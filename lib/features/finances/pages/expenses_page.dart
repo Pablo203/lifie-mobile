@@ -174,8 +174,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
                 await getExpenses();
               },
               child: Text(
-                '${startDate?.day}/${startDate?.month}/${startDate?.year}',
-              ),
+                  '${startDate?.day}/${startDate?.month}/${startDate?.year}'),
             ),
             Text(' - '),
             TextButton(

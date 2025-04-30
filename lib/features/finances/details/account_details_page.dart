@@ -130,7 +130,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
 
   tabs() {
     return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.6,
+      height: 300,
       child: TabBarView(
         controller: _tabController,
         children: [
@@ -141,11 +141,11 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
     );
   }
 
-  accountExpensesTab() {
+  Widget accountExpensesTab() {
     return Container(
       height: 300,
       padding: EdgeInsets.all(8),
-      child: Column(
+      child: Row(
         children: [
           Expanded(
             child: PieChart(
@@ -155,7 +155,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
             ),
           ),
           SizedBox(
-            height: 8,
+            width: 8,
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -202,7 +202,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.red,
         value: accountPercentageExpenses,
         title: accountPercentageExpenses.toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -213,7 +213,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.grey,
         value: 100 - accountPercentageExpenses,
         title: (100 - accountPercentageExpenses).toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -224,11 +224,11 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
     return sections;
   }
 
-  accountIncomesTab() {
+  Widget accountIncomesTab() {
     return Container(
       height: 300,
       padding: EdgeInsets.all(8),
-      child: Column(
+      child: Row(
         children: [
           Expanded(
             child: PieChart(
@@ -238,7 +238,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
             ),
           ),
           SizedBox(
-            height: 8,
+            width: 8,
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -285,7 +285,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.green,
         value: accountPercentageIncomes,
         title: accountPercentageIncomes.toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -296,7 +296,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.grey,
         value: 100 - accountPercentageIncomes,
         title: (100 - accountPercentageIncomes).toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,

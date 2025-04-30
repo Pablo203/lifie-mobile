@@ -129,7 +129,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
 
   tabs() {
     return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.6,
+      height: 300,
       child: TabBarView(
         controller: _tabController,
         children: [
@@ -140,11 +140,11 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
     );
   }
 
-  categoryExpensesTab() {
+  Widget categoryExpensesTab() {
     return Container(
       height: 300,
       padding: EdgeInsets.all(8),
-      child: Column(
+      child: Row(
         children: [
           Expanded(
             child: PieChart(
@@ -154,7 +154,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
             ),
           ),
           SizedBox(
-            height: 8,
+            width: 8,
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -201,7 +201,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.red,
         value: categoryPercentageExpenses,
         title: categoryPercentageExpenses.toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -212,7 +212,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.grey,
         value: 100 - categoryPercentageExpenses,
         title: (100 - categoryPercentageExpenses).toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -223,11 +223,11 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
     return sections;
   }
 
-  categoryIncomesTab() {
+  Widget categoryIncomesTab() {
     return Container(
       height: 300,
       padding: EdgeInsets.all(8),
-      child: Column(
+      child: Row(
         children: [
           Expanded(
             child: PieChart(
@@ -237,7 +237,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
             ),
           ),
           SizedBox(
-            height: 8,
+            width: 8,
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -284,7 +284,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.green,
         value: categoryPercentageIncomes,
         title: categoryPercentageIncomes.toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -295,7 +295,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.grey,
         value: 100 - categoryPercentageIncomes,
         title: (100 - categoryPercentageIncomes).toStringAsFixed(2),
-        radius: 125,
+        radius: 80,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
