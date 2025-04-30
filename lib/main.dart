@@ -111,8 +111,24 @@ class _MyAppState extends State<MyApp> {
           locale: context.locale,
           debugShowCheckedModeBanner: false,
           title: 'Lifie',
-          theme: ThemeData.light(),
-          darkTheme: ThemeData.dark(),
+          theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                  seedColor: const Color.fromARGB(255, 67, 145, 245)),
+              useMaterial3: true,
+              textButtonTheme: TextButtonThemeData(style: ButtonStyle(
+                  foregroundColor: WidgetStateProperty.resolveWith((states) {
+                return Colors.black;
+              })))),
+          darkTheme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: const Color.fromARGB(255, 67, 145, 245),
+                brightness: Brightness.dark,
+              ),
+              useMaterial3: true,
+              textButtonTheme: TextButtonThemeData(style: ButtonStyle(
+                  foregroundColor: WidgetStateProperty.resolveWith((states) {
+                return Colors.white;
+              })))),
           themeMode: currentMode,
           routerConfig: appRouter,
         );
