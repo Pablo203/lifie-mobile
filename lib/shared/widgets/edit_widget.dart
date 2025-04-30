@@ -89,11 +89,11 @@ class _EditWidgetState extends State<EditWidget> {
               if (_initialValues?.containsKey(field.name) ?? false) {
                 if (field.type == 'text') {
                   if (!field.isClass) {
-                    _controllers[field.name]?.text =
-                        _initialValues![field.name].toString();
+                    _controllers[field.name]?.text = utf8.decode(
+                        _initialValues![field.name].toString().codeUnits);
                   } else {
-                    _dropdownValues[field.name] =
-                        _initialValues![field.name].toString();
+                    _dropdownValues[field.name] = utf8.decode(
+                        _initialValues![field.name].toString().codeUnits);
                   }
                 } else if (field.type == 'checkbox') {
                   _booleanValues[field.name] =
