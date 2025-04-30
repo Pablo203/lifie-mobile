@@ -14,7 +14,8 @@ class SubscriptionRepository {
     _api = Api(context: repoContext);
   }
 
-  startTrialSubscription(BuildContext context, String subscriptionType) async {
+  Future<void> startTrialSubscription(
+      BuildContext context, String subscriptionType) async {
     final insideContext = context;
     final nonExpiredSubscriptionResponse = await _api.subscription
         .getNonExpiredSubscriptionForUserByTypeRequest(subscriptionType);
@@ -59,7 +60,8 @@ class SubscriptionRepository {
     }
   }
 
-  startSubscription(BuildContext context, String subscriptionType) async {
+  Future<void> startSubscription(
+      BuildContext context, String subscriptionType) async {
     final insideContext = context;
 
     final nonExpiredSubscriptionResponse = await _api.subscription
