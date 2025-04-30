@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
+import 'package:lifie_mobile/features/user_profile/image_carousel/image_carousel.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 import 'package:lifie_mobile/data/services/auth_service.dart';
 
@@ -50,6 +51,27 @@ class _UserProfilePageState extends State<UserProfilePage>
     });
   }
 
+  Future<void> _openImageSelector() async {
+    final insideContext = context;
+    final selectedImage = await showDialog<String>(
+      context: context,
+      builder: (_) => ImageCarouselDialog(
+        imagePath: profileImagePath,
+      ),
+    );
+
+    if (selectedImage != null) {
+      if (insideContext.mounted) {
+        await UserProfileRepository(insideContext)
+            .updateUserProfilePic(selectedImage);
+      }
+
+      setState(() {
+        profileImagePath = selectedImage;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BaseLoggedWidget(
@@ -68,24 +90,27 @@ class _UserProfilePageState extends State<UserProfilePage>
   }
 
   profileImage() {
-    return Card(
-      child: Column(
-        children: [
-          Container(
-            margin: EdgeInsets.all(8),
-            child: Image.asset(
-              profileImagePath,
-              height: 128,
-              width: 128,
+    return InkWell(
+      onTap: _openImageSelector,
+      child: Card(
+        child: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.all(8),
+              child: Image.asset(
+                profileImagePath,
+                height: 128,
+                width: 128,
+              ),
             ),
-          ),
-          Container(
-              margin: EdgeInsets.only(bottom: 8),
-              child: Text(
-                username!,
-                style: TextStyle(fontWeight: FontWeight.bold),
-              )),
-        ],
+            Container(
+                margin: EdgeInsets.only(bottom: 8),
+                child: Text(
+                  username!,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                )),
+          ],
+        ),
       ),
     );
   }

@@ -196,4 +196,8 @@ class UserProfileRepository {
     }
     return [];
   }
+
+  updateUserProfilePic(String imagePath) async {
+    await _api.userProfile.updateUserProfilePicRequest(imagePath);
+  }
 }

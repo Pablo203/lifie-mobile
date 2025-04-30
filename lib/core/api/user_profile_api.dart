@@ -65,6 +65,13 @@ class UserProfileApi {
     return _client.put(url, body: body);
   }
 
+  Future<Response> updateUserProfilePicRequest(String imagePath) async {
+    final url = Uri.parse(URLS.userProfile.userPrefrences.updateProfilePic);
+    final body = {'picture_path': imagePath};
+
+    return _client.put(url, body: body);
+  }
+
   Future<Response> getTotpQrCode() async {
     final url = Uri.parse(URLS.authorization.topt);
 
