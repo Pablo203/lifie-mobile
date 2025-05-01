@@ -197,6 +197,23 @@ class UserProfileRepository {
     return [];
   }
 
+  static Future<String> fetchProfilePicPath() async {
+    final response = await Api.staticUserProfile.getUserPreferencesRequest();
+    dynamic userPreferences;
+
+    if (response.statusCode == 200) {
+      var data = json.decode(response.body);
+      userPreferences = data['data'][0];
+    } else {
+      userPreferences = null;
+    }
+
+    if (userPreferences != null) {
+      return userPreferences['profile_image_path'];
+    }
+    return '';
+  }
+
   updateUserProfilePic(String imagePath) async {
     await _api.userProfile.updateUserProfilePicRequest(imagePath);
   }

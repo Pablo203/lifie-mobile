@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/providers/profile_provider.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
+import 'package:provider/provider.dart';
 
 class UserAppbarWidget extends StatefulWidget {
   const UserAppbarWidget({super.key});
@@ -28,7 +30,6 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
 
     setState(() {
       if (userPreferences != null) {
-        profileImagePath = userPreferences['profile_image_path'];
         if (userPreferences['dark_theme_enabled']) {
           themeModeNotifier.setTheme(ThemeMode.dark);
         } else {
@@ -41,6 +42,12 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final profileProvider = context.watch<ProfileProvider>();
+
+    if (profileProvider.isLoading) {
+      return Container();
+    }
+
     return isLoading
         ? Container()
         : PopupMenuButton<String>(
@@ -79,7 +86,10 @@ class _UserAppbarWidgetState extends State<UserAppbarWidget> {
             },
             child: Container(
               padding: EdgeInsets.all(5),
-              child: Image.asset(profileImagePath, width: 45, height: 45),
+              child: Image.asset(
+                  context.watch<ProfileProvider>().profileImagePath,
+                  width: 45,
+                  height: 45),
             ));
   }
 }

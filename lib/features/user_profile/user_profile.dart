@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/data/providers/profile_provider.dart';
 import 'package:lifie_mobile/data/repositories/user_profile_repository.dart';
 import 'package:lifie_mobile/features/user_profile/image_carousel/image_carousel.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
@@ -9,6 +10,7 @@ import 'package:lifie_mobile/features/user_profile/tabs/change_password_tab.dart
 import 'package:lifie_mobile/features/user_profile/tabs/delete_account_tab.dart';
 import 'package:lifie_mobile/features/user_profile/tabs/general_tab.dart';
 import 'package:lifie_mobile/features/user_profile/tabs/security_tab.dart';
+import 'package:provider/provider.dart';
 
 class UserProfilePage extends StatefulWidget {
   const UserProfilePage({super.key});
@@ -62,6 +64,7 @@ class _UserProfilePageState extends State<UserProfilePage>
 
     if (selectedImage != null) {
       if (insideContext.mounted) {
+        insideContext.read<ProfileProvider>().updateProfileImage(selectedImage);
         await UserProfileRepository(insideContext)
             .updateUserProfilePic(selectedImage);
       }
