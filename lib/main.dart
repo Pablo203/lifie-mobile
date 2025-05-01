@@ -1,12 +1,14 @@
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/utils/connection.dart';
+import 'package:lifie_mobile/data/providers/profile_provider.dart';
 import 'package:lifie_mobile/router/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:lifie_mobile/shared/theme/theme_mode_notifier.dart';
 import 'package:lifie_mobile/core/utils/logger.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:lifie_mobile/shared/widgets/no_internet_widget.dart';
+import 'package:provider/provider.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 
@@ -102,37 +104,51 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: themeModeNotifier,
-      builder: (context, ThemeMode currentMode, _) {
-        return MaterialApp.router(
-          localizationsDelegates: context.localizationDelegates,
-          supportedLocales: context.supportedLocales,
-          locale: context.locale,
-          debugShowCheckedModeBanner: false,
-          title: 'Lifie',
-          theme: ThemeData(
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ProfileProvider()),
+      ],
+      child: ValueListenableBuilder(
+        valueListenable: themeModeNotifier,
+        builder: (context, ThemeMode currentMode, _) {
+          return MaterialApp.router(
+            localizationsDelegates: context.localizationDelegates,
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            debugShowCheckedModeBanner: false,
+            title: 'Lifie',
+            theme: ThemeData(
               colorScheme: ColorScheme.fromSeed(
-                  seedColor: const Color.fromARGB(255, 67, 145, 245)),
+                seedColor: const Color.fromARGB(255, 67, 145, 245),
+              ),
               useMaterial3: true,
-              textButtonTheme: TextButtonThemeData(style: ButtonStyle(
-                  foregroundColor: WidgetStateProperty.resolveWith((states) {
-                return Colors.black;
-              })))),
-          darkTheme: ThemeData(
+              textButtonTheme: TextButtonThemeData(
+                style: ButtonStyle(
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (states) => Colors.black,
+                  ),
+                ),
+              ),
+            ),
+            darkTheme: ThemeData(
               colorScheme: ColorScheme.fromSeed(
                 seedColor: const Color.fromARGB(255, 67, 145, 245),
                 brightness: Brightness.dark,
               ),
               useMaterial3: true,
-              textButtonTheme: TextButtonThemeData(style: ButtonStyle(
-                  foregroundColor: WidgetStateProperty.resolveWith((states) {
-                return Colors.white;
-              })))),
-          themeMode: currentMode,
-          routerConfig: appRouter,
-        );
-      },
+              textButtonTheme: TextButtonThemeData(
+                style: ButtonStyle(
+                  foregroundColor: WidgetStateProperty.resolveWith(
+                    (states) => Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            themeMode: currentMode,
+            routerConfig: appRouter,
+          );
+        },
+      ),
     );
   }
 }

@@ -22,6 +22,7 @@ class Api {
   final BaseHttpClient _client = BaseHttpClient();
 
   static final AuthApi staticAuth = AuthApi();
+  static final UserProfileApi staticUserProfile = UserProfileApi();
 
   final AuthApi auth = AuthApi();
   final DashboardApi dashboard = DashboardApi();
