@@ -224,57 +224,6 @@ class _WizardDialogState extends State<WizardDialog> {
         },
       ),
     );
-    // return Dialog(
-    //   child: Container(
-    //     padding: const EdgeInsets.all(16),
-    //     child: Column(
-    //       mainAxisSize: MainAxisSize.min,
-    //       children: [
-    //         Text(
-    //           widget.title,
-    //           style: Theme.of(context).textTheme.headlineSmall,
-    //         ),
-    //         const SizedBox(height: 16),
-    //         Form(
-    //           key: _formKey,
-    //           child: SingleChildScrollView(
-    //             child: Column(
-    //               children: widget.fields.map((field) {
-    //                 return Padding(
-    //                   padding: const EdgeInsets.only(bottom: 16),
-    //                   child: _buildField(field),
-    //                 );
-    //               }).toList(),
-    //             ),
-    //           ),
-    //         ),
-    //         const SizedBox(height: 16),
-    //         Row(
-    //           mainAxisAlignment: MainAxisAlignment.end,
-    //           children: [
-    //             ElevatedButton(
-    //               style: ElevatedButton.styleFrom(
-    //                 backgroundColor: Colors.red,
-    //                 foregroundColor: Colors.white,
-    //               ),
-    //               onPressed: _cancel,
-    //               child: Text(context.tr('__ACTION_TEXT__.GENERAL.CANCEL')),
-    //             ),
-    //             const SizedBox(width: 8),
-    //             ElevatedButton(
-    //               style: ElevatedButton.styleFrom(
-    //                 backgroundColor: Colors.green,
-    //                 foregroundColor: Colors.white,
-    //               ),
-    //               onPressed: _save,
-    //               child: Text(context.tr('__ACTION_TEXT__.GENERAL.SAVE')),
-    //             ),
-    //           ],
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
   }
 
   Widget _buildField(WizardField field) {
@@ -495,6 +444,8 @@ class _WizardDialogState extends State<WizardDialog> {
     final date = _formData[field.name] == null || _formData[field.name] == ''
         ? DateTime.now()
         : DateTime.parse(_formData[field.name]);
+
+    _formData[field.name] = DateFormat('yyyy-MM-dd').format(date);
 
     fieldController.text = DateFormat('yyyy-MM-dd').format(date);
 
