@@ -315,7 +315,7 @@
       "2FA_METHOD": "2FA Method",
       "SECURITY_SETTINGS": "Security settings",
       "SELECTED_LANUGAGE_NO_IN_ALLOWED_SCOPE": "Selected language id is not in allowed scope",
-      "TOPT_METHOD": "Authenticator app (Authy, Google authenticator, etc.)",
+      "TOPT_METHOD": "Authenticator app (Authy etc.)",
       "USERNAME": "Username"
     },
     "USER_MODULE_SETTINGS": {
