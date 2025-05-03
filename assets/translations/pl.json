@@ -315,7 +315,7 @@
       "2FA_METHOD": "Metoda 2FA",
       "SECURITY_SETTINGS": "Ustawienia bezpieczeństwa",
       "SELECTED_LANUGAGE_NO_IN_ALLOWED_SCOPE": "Wybrany język nie jest w dozwolonym zakresie",
-      "TOPT_METHOD": "Aplikacja uwierzytelniająca (Authy, Google authenticator, itd.)",
+      "TOPT_METHOD": "Aplikacja uwierzytelniająca (Authy itd.)",
       "USERNAME": "Nazwa użytkownika"
     },
     "USER_MODULE_SETTINGS": {

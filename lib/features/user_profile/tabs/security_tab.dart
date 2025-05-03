@@ -98,8 +98,6 @@ class _SecurityTabState extends State<SecurityTab> {
                           decoration: InputDecoration(
                             labelText: context
                                 .tr('__COMPONENTS__.USER_PROFILE.2FA_METHOD'),
-                            contentPadding: const EdgeInsets.symmetric(
-                                vertical: 26, horizontal: 12),
                             enabledBorder: const OutlineInputBorder(
                               borderSide: BorderSide(
                                   color: Color.fromARGB(255, 215, 215, 215)),
