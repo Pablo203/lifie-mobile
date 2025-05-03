@@ -14,6 +14,7 @@ class WizardService {
   Map<String, dynamic> savedFields = {};
   List<WizardField> fields = [];
   Map<String, dynamic> formData = {};
+  Map<String, dynamic> defaultValues = {};
 
   bool Function() save = () => true;
   bool Function() requiredSave = () => true;
@@ -37,10 +38,11 @@ class WizardService {
   }
 
   void setValue(String fieldId, dynamic value) {
-    formData[fieldId] = value;
+    defaultValues[fieldId] = value;
   }
 
   Future<WizardDestroyed> destroy() async {
+    print(savedFields);
     if (save() && requiredSave()) {
       return WizardDestroyed(
         save: isSaved,
@@ -112,7 +114,14 @@ class WizardService {
     for (var field in wizardConfig.fields) {
       List<WizardOption> options = [];
       if (field.isClass && classData.containsKey(field.name)) {
+        if (defaultValues[field.name] != null) {
+          formData[field.name] = defaultValues[field.name];
+        } else {
+          formData[field.name] = null;
+        }
+
         final data = classData[field.name] as List;
+
         for (var row in data) {
           if (excludeId != null && row['id'] == excludeId) continue;
           options.add(WizardOption(
@@ -124,7 +133,11 @@ class WizardService {
       }
 
       if (!field.isClass) {
-        formData[field.name] = field.value;
+        if (defaultValues[field.name] != null) {
+          formData[field.name] = defaultValues[field.name];
+        } else {
+          formData[field.name] = field.value;
+        }
       }
 
       fields.add(WizardField(
