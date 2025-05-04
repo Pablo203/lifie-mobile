@@ -4,7 +4,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/data/providers/notifications_provider.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
+import 'package:provider/provider.dart';
 
 class SubscriptionRepository {
   BuildContext repoContext;
@@ -15,8 +17,10 @@ class SubscriptionRepository {
   }
 
   Future<void> startTrialSubscription(
-      BuildContext context, String subscriptionType) async {
-    final insideContext = context;
+      State state, String subscriptionType) async {
+    final insideContext = state.context;
+    final notificationProvider = insideContext.read<NotificationProvider>();
+
     final nonExpiredSubscriptionResponse = await _api.subscription
         .getNonExpiredSubscriptionForUserByTypeRequest(subscriptionType);
     final trialSubscriptionResponse = await _api.subscription
@@ -48,9 +52,6 @@ class SubscriptionRepository {
       return;
     }
 
-    await _api.subscription
-        .startTrialSubscriptionForUserByTypeRequest(subscriptionType);
-
     if (insideContext.mounted) {
       showPopupDialog(
           insideContext,
@@ -58,6 +59,9 @@ class SubscriptionRepository {
           insideContext
               .tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ACTIVATED'));
     }
+    await _api.subscription
+        .startTrialSubscriptionForUserByTypeRequest(subscriptionType);
+    notificationProvider.fetchNotifications();
   }
 
   Future<void> startSubscription(

@@ -1,6 +1,8 @@
 import 'package:http/http.dart';
+import 'package:lifie_mobile/core/utils/constants/urls_constants.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
+import 'package:lifie_mobile/env.dart';
 
 class UserProfileApi {
   final BaseHttpClient _client = BaseHttpClient();
@@ -39,10 +41,24 @@ class UserProfileApi {
     return _client.post(url, body: body);
   }
 
-  Future<Response> getNotificationsRequest() async {
-    final url = Uri.parse(URLS.userProfile.userPrefrences.notifications);
+  Future<Response> getNotificationsRequest(bool getUnread) async {
+    final queryParameters = {'get_unread': getUnread ? '1' : '0'};
+
+    Uri url = Uri();
+    if (isDevMode) {
+      url = Uri.http(noHttpBaseApp,
+          URLS.userProfile.userPrefrences.notifications, queryParameters);
+    } else {
+      url = Uri.https(noHttpBaseApp,
+          URLS.userProfile.userPrefrences.notifications, queryParameters);
+    }
 
     return _client.get(url);
+  }
+
+  Future<Response> setNotificationsAsReadRequest() async {
+    final url = Uri.parse(URLS.userProfile.notifications);
+    return _client.put(url);
   }
 
   Future<Response> get2FAOptionsRequest() async {

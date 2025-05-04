@@ -6,9 +6,11 @@ import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/data/providers/notifications_provider.dart';
 import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
+import 'package:provider/provider.dart';
 
 class FinancesCreditsRepository {
   ViewService vs = ViewService();
@@ -71,6 +73,7 @@ class FinancesCreditsRepository {
           '__ACTION_TEXT__.GENERAL.SELECT_AT_LEAST_ONE_RECORD'.tr(), 'warning');
       return;
     }
+    final notificationProvider = repoContext.read<NotificationProvider>();
     final creditsResponse =
         await _api.finances.credit.getCreditsDataRequest(vs.objID);
 
@@ -112,6 +115,7 @@ class FinancesCreditsRepository {
     if (creditPaidResponse.statusCode != 200) {
       return;
     }
+    notificationProvider.fetchNotifications();
 
     final creditPaidData = json.decode(creditPaidResponse.body);
     if (creditPaidData['data'] == 1 && repoContext.mounted) {

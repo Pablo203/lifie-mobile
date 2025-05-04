@@ -503,6 +503,7 @@
       "SUBSCRIPTION_ACTIVATED": "Gratulacje, Twoja subskrypcja jest teraz aktywna!"
     },
     "TITLE": {
+      "BUDGET_CROSSED": "Budżet został przekroczony",
       "CREDIT_PAID_OFF": "Kredyt został spłacony",
       "EXPENSE_CREATED_FROM_CREDIT": "Utworzono wydatek z kredytu",
       "RECCURING_EXPENSE_CREATED": "Utworzono wydatek z powtarzalnego wydatku",
