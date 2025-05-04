@@ -6,9 +6,11 @@ import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
+import 'package:lifie_mobile/data/providers/notifications_provider.dart';
 import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
+import 'package:provider/provider.dart';
 
 class FinancesExpensesRepository {
   ViewService vs = ViewService();
@@ -32,6 +34,7 @@ class FinancesExpensesRepository {
   }
 
   Future<bool> addExpense() async {
+    final notificationProvider = repoContext.read<NotificationProvider>();
     final response = await _api.finances.getUserPrefrences();
     if (response.statusCode == 200) {
       final data = json.decode(response.body)['data'][0];
@@ -52,7 +55,7 @@ class FinancesExpensesRepository {
     final wizardFields = wizardDestroyed.savedFields;
     await _api.saveRecord(
         url: URLS.finances.expenses.basic, body: wizardFields);
-
+    notificationProvider.fetchNotifications();
     return true;
   }
 

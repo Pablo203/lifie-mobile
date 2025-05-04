@@ -4,7 +4,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:lifie_mobile/core/api/subscriptions_api.dart';
-import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/data/repositories/subscription_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
@@ -37,6 +36,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
       final insideContext = context;
       final response =
           await SubscriptionsApi().getSubscriptionsTableDataRequest();
+
       if (response.statusCode == 200) {
         var data = json.decode(response.body);
 
@@ -107,6 +107,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
           }
         }
       }
+
       setState(() {
         isLoading = false;
       });
@@ -219,14 +220,10 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                   padding: EdgeInsets.all(10)),
               onPressed: () async {
                 Navigator.of(context).pop();
-                showPopupDialog(
-                    context,
-                    Icons.check_circle_outline,
-                    context.tr(
-                        '__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ACTIVATED'));
                 await SubscriptionRepository(context)
-                    .startTrialSubscription(context, 'finances');
-                getTableData();
+                    .startTrialSubscription(this, 'finances');
+
+                await getTableData();
               },
               child: Text(
                   context.tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIBE')),

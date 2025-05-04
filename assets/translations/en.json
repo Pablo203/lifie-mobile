@@ -503,6 +503,7 @@
       "SUBSCRIPTION_ACTIVATED": "Congratulations, your subscription is now acitve!"
     },
     "TITLE": {
+      "BUDGET_CROSSED": "Budget was crossed",
       "CREDIT_PAID_OFF": "Credit have been paid off",
       "EXPENSE_CREATED_FROM_CREDIT": "Expense created from credit",
       "RECCURING_EXPENSE_CREATED": "Expense created from reccuring expense",

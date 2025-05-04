@@ -1,6 +1,7 @@
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/utils/connection.dart';
+import 'package:lifie_mobile/data/providers/notifications_provider.dart';
 import 'package:lifie_mobile/data/providers/profile_provider.dart';
 import 'package:lifie_mobile/router/app_router.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -107,6 +108,7 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
+        ChangeNotifierProvider(create: (_) => NotificationProvider())
       ],
       child: ValueListenableBuilder(
         valueListenable: themeModeNotifier,

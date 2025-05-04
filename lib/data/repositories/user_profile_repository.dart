@@ -179,7 +179,7 @@ class UserProfileRepository {
   }
 
   getNotifications() async {
-    final response = await _api.userProfile.getNotificationsRequest();
+    final response = await _api.userProfile.getNotificationsRequest(false);
     if (response.statusCode == 200) {
       var data = json.decode(response.body);
       return data['data'];
