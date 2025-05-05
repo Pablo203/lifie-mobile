@@ -120,7 +120,7 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
             vs.objID.add(expenseID);
           }
         },
-        title: Text(expense['description']),
+        title: Text(utf8.decode(expense['description'].toString().codeUnits)),
         subtitle: Text(expense['amount'].toString()),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline, color: Colors.red),
