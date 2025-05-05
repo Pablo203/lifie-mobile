@@ -120,7 +120,7 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
             vs.objID.add(incomeID);
           }
         },
-        title: Text(income['description']),
+        title: Text(utf8.decode(income['description'].toString().codeUnits)),
         subtitle: Text(income['amount'].toString()),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline, color: Colors.red),

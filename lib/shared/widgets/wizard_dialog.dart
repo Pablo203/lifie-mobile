@@ -250,9 +250,7 @@ class _WizardDialogState extends State<WizardDialog> {
         return dateField(field);
       default:
         return TextFormField(
-          initialValue: _formData[field.name] != null
-              ? utf8.decode(_formData[field.name].toString().codeUnits)
-              : '',
+          initialValue: _formData[field.name] ?? '',
           decoration: InputDecoration(
             labelText: field.isRequired ? '${field.label}*' : field.label,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12),
