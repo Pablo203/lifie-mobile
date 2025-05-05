@@ -53,9 +53,44 @@ class FinancesExpensesRepository {
     }
 
     final wizardFields = wizardDestroyed.savedFields;
+
     await _api.saveRecord(
         url: URLS.finances.expenses.basic, body: wizardFields);
-    notificationProvider.fetchNotifications();
+
+    final categoryID = _wizardService.getValue('category');
+
+    final budgetForCategory =
+        await _api.finances.budget.getBudgetForCategoryRequest(categoryID);
+    final expensesForCategory = await _api.finances.expense
+        .getTotalExpensesForMonthByCategoryRequest(categoryID);
+
+    if (budgetForCategory.statusCode == 200) {
+      final budgetBody = json.decode(budgetForCategory.body);
+      final List<dynamic> budgetData = budgetBody['data'];
+
+      if (budgetData.isEmpty) {
+        return true;
+      }
+
+      if (expensesForCategory.statusCode == 200) {
+        final expensesBody = json.decode(expensesForCategory.body)['data'];
+
+        final double budgetAmount = double.tryParse(budgetData[0]['amount'])!;
+        final double expensesAmount = expensesBody['total_expenses'];
+
+        if (budgetAmount < expensesAmount) {
+          notificationProvider.fetchNotifications();
+          if (repoContext.mounted) {
+            showSnackbar(
+                repoContext,
+                repoContext.tr('__ACTION_TEXT__.FINANCES.BUDGET.OVER_BUDGET') +
+                    expensesBody['category_name'],
+                'warning');
+          }
+        }
+      }
+    }
+
     return true;
   }
 
