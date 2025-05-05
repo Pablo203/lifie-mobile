@@ -25,4 +25,9 @@ class BudgetApi {
 
     return _client.get(uri);
   }
+
+  Future<Response> getBudgetForCategoryRequest(String categoryID) async {
+    final url = Uri.parse(URLS.finances.budgets + 'category/$categoryID/');
+    return _client.get(url);
+  }
 }

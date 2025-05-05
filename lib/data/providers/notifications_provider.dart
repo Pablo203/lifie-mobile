@@ -11,9 +11,6 @@ class NotificationProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
 
   Future<void> fetchNotifications() async {
-    print('fetchNotifications instance: ${identityHashCode(this)}');
-
-    print('fetchNotifications');
     _isLoading = true;
     notifyListeners();
 
