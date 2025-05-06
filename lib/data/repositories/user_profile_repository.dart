@@ -71,8 +71,11 @@ class UserProfileRepository {
     final updated = await UserProfileRepository(repoContext)
         .updateUserPrefrences(language, darkModeEnabled);
     if (updated && insideContext.mounted) {
-      showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
-          'Prefrences updated successfully');
+      showPopupDialog(
+          insideContext,
+          Icons.check_circle_outline_outlined,
+          insideContext.tr(
+              '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'));
     }
   }
 
@@ -81,19 +84,30 @@ class UserProfileRepository {
     final insideContext = context;
 
     if (password == '' || newPassword == '' || confirmNewPassword == '') {
-      showSnackbar(insideContext, 'Passwords cannot be empty', 'error');
+      showSnackbar(
+          insideContext,
+          insideContext.tr(
+              '__RESPONSES__.ERRORS.AUTHORIZATION.PASSWORDS_CANNOT_BE_EMPTY'),
+          'error');
       return;
     }
 
     final updated = await UserProfileRepository(repoContext)
         .changePassword(password, newPassword, confirmNewPassword);
     if (updated && insideContext.mounted) {
-      showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
-          'Password changed');
+      showPopupDialog(
+          insideContext,
+          Icons.check_circle_outline_outlined,
+          insideContext
+              .tr('__RESPONSES__.SUCCESS.PASSWORD_CHANGED_SUCCESSFULLY'));
       return;
     }
     if (!updated && insideContext.mounted) {
-      showSnackbar(insideContext, 'Passwords are not the same', 'error');
+      showSnackbar(
+          insideContext,
+          insideContext
+              .tr('__ERRORS__.ERRORS.AUTHORIZATION.PASSWORDS_DOESNT_MATCH'),
+          'error');
     }
   }
 
@@ -157,8 +171,11 @@ class UserProfileRepository {
     var data = json.decode(response.body);
 
     if (!enabled2FA && insideContext.mounted) {
-      showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
-          'Prefrences updated successfully');
+      showPopupDialog(
+          insideContext,
+          Icons.check_circle_outline_outlined,
+          insideContext.tr(
+              '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'));
       return;
     }
 
@@ -172,8 +189,11 @@ class UserProfileRepository {
       }
     } else {
       if (insideContext.mounted) {
-        showPopupDialog(insideContext, Icons.check_circle_outline_outlined,
-            'Prefrences updated successfully');
+        showPopupDialog(
+            insideContext,
+            Icons.check_circle_outline_outlined,
+            insideContext.tr(
+                '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'));
       }
     }
   }

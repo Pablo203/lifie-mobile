@@ -116,7 +116,7 @@ class AuthRepository extends ChangeNotifier {
             MaterialPageRoute(builder: (context) => const LoginPage()),
           );
           showPopupDialog(context, Icons.check_circle_outline_outlined,
-              'Email with verification link was sent to your email');
+              context.tr('__COMPONENTS__.REGISTER.EMAIL_WITH_LINK_WAS_SENT'));
         }
       }
 
@@ -153,7 +153,7 @@ class AuthRepository extends ChangeNotifier {
         LoadingService().hide();
         if (context.mounted) {
           showPopupDialog(context, Icons.check_circle_outline_outlined,
-              'Email with reset link was sent to your email');
+              context.tr('__RESPONSES__.SUCCESS.PASSWORD_RESET_EMAIL_SENT'));
         }
       }
 
