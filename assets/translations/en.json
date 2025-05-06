@@ -521,6 +521,7 @@
         "INVALID_VERIFICATION_LINK": "Invalid verification link",
         "NEW_PASSWORD_DOESNT_MATCH": "New password repeat does not match",
         "NOT_ADMIN": "User is not admin",
+        "PASSWORDS_CANNOT_BE_EMPTY": "Passwords cannot be empty",
         "PASSWORD_DOES_NOT_MEET_REQUIREMENTS": "Password does not meet requirements",
         "PASSWORD_TOO_LONG": "Password is too long",
         "PASSWORD_TOO_SHORT": "Password is too short",

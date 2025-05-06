@@ -521,6 +521,7 @@
         "INVALID_VERIFICATION_LINK": "Nieprawidłowy link weryfikacyjny",
         "NEW_PASSWORD_DOESNT_MATCH": "Powtórzenie nowego hasła nie pasuje",
         "NOT_ADMIN": "Użytkownik nie jest administratorem",
+        "PASSWORDS_CANNOT_BE_EMPTY": "Hasła nie mogą być puste",
         "PASSWORD_DOES_NOT_MEET_REQUIREMENTS": "Hasło nie spełnia wymagań",
         "PASSWORD_TOO_LONG": "Hasło jest za długie",
         "PASSWORD_TOO_SHORT": "Hasło jest za krótkie",

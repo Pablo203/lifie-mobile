@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 void showPopupDialog(BuildContext context, IconData icon, String boxText) {
@@ -23,7 +24,7 @@ void showPopupDialog(BuildContext context, IconData icon, String boxText) {
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text("Close"),
+            child: Text(context.tr('__COMPONENTS__.USER_PROFILE.CLOSE')),
           ),
         ],
       );
