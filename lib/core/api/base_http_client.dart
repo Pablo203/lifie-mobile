@@ -21,13 +21,17 @@ class BaseHttpClient {
   }
 
   Future<Response> get(Uri url, {bool requiresAuth = true}) async {
-    final headers = await _getHeaders(requiresAuth: requiresAuth);
+    print(requiresAuth);
+    final Map<String, String> headers =
+        await _getHeaders(requiresAuth: requiresAuth);
+
     return _client.get(url, headers: headers);
   }
 
   Future<Response> post(Uri url,
       {Object? body, bool requiresAuth = true}) async {
     final headers = await _getHeaders(requiresAuth: requiresAuth);
+
     return _client.post(
       url,
       headers: headers,

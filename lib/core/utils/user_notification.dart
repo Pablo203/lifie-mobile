@@ -7,17 +7,15 @@ void showPopupDialog(BuildContext context, IconData icon, String boxText) {
     barrierDismissible: false,
     builder: (BuildContext context) {
       return AlertDialog(
-        content: SizedBox(
-          height: 110,
-          child: Column(
-            children: [
-              Icon(icon, color: Colors.green, size: 50),
-              const SizedBox(
-                height: 20,
-              ),
-              Text(boxText),
-            ],
-          ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: Colors.green, size: 50),
+            const SizedBox(
+              height: 20,
+            ),
+            Text(boxText),
+          ],
         ),
         actions: [
           TextButton(
