@@ -289,7 +289,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
             ));
   }
 
-  expensesList() {
+  Widget expensesList() {
     return InkWell(
       onTap: _openIconButtonPressed,
       child: Row(
