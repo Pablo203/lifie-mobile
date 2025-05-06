@@ -93,10 +93,10 @@ class AuthRepository extends ChangeNotifier {
         _logger.warning('Username taken: ${registerFormData['username']}');
         LoadingService().hide();
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Username is taken'),
-            backgroundColor: Colors.red,
-          ));
+          showSnackbar(
+              context,
+              context.tr('__COMPONENTS__.REGISTER.USERNAME_ALREADY_EXISTS'),
+              'warning');
         }
         return;
       }
@@ -117,6 +117,12 @@ class AuthRepository extends ChangeNotifier {
           );
           showPopupDialog(context, Icons.check_circle_outline_outlined,
               context.tr('__COMPONENTS__.REGISTER.EMAIL_WITH_LINK_WAS_SENT'));
+        }
+      } else {
+        LoadingService().hide();
+        final errorMessage = json.decode(response.body)['error'];
+        if (context.mounted) {
+          showSnackbar(context, context.tr(errorMessage), 'warning');
         }
       }
 

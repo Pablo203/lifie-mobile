@@ -146,7 +146,8 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
       }
 
       final incomesResponse = await FinancesIncomesRepository(context)
-          .getIncomes(startDate, endDate, accountNameData);
+          .getIncomes(startDate, endDate,
+              utf8.decode(accountNameData.toString().codeUnits));
 
       if (incomesResponse.statusCode == 200) {
         final data = json.decode(incomesResponse.body);
