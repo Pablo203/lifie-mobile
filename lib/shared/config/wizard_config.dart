@@ -154,6 +154,15 @@ final configs = {
         'classDataUrl': '',
         'fieldValue': '#ff0000',
       },
+      {
+        'fieldLabel': '__WIZARDS__.LABELS.CURRENCY',
+        'fieldType': 'text',
+        'fieldName': 'currency',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.currency,
+        'fieldValue': '',
+      },
     ],
   },
   'addFinancesBudget': {

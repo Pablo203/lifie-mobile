@@ -63,17 +63,15 @@ class FinancesSummariesRepository {
       return {
         "chartData": [],
         "chartLabels": [],
-        "chartDatasetsLabels": [],
-        "chartColors": [],
+        "chartCurrencies": [],
       };
     }
 
     final data = json.decode(response.body)['data'][0];
     return {
-      "chartData": data['amount'],
+      "chartData": data['data'],
       "chartLabels": data['months'],
-      "chartDatasetsLabels": data['category'],
-      "chartColors": data['color'],
+      "chartCurrencies": data['currencies'],
     };
   }
 
@@ -85,17 +83,15 @@ class FinancesSummariesRepository {
       return {
         "chartData": [],
         "chartLabels": [],
-        "chartDatasetsLabels": [],
-        "chartColors": [],
+        "chartCurrencies": [],
       };
     }
 
     final data = json.decode(response.body)['data'][0];
     return {
-      "chartData": data['amount'],
+      "chartData": data['data'],
       "chartLabels": data['months'],
-      "chartDatasetsLabels": data['category'],
-      "chartColors": data['color'],
+      "chartCurrencies": data['currencies'],
     };
   }
 }
