@@ -209,6 +209,14 @@ final editConfigs = {
         'isRequired': true,
         'classDataUrl': '',
       },
+      {
+        'fieldLabel': '__EDITS__.LABELS.CURRENCY',
+        'fieldType': 'text',
+        'fieldName': 'currency',
+        'isClass': true,
+        'isRequired': true,
+        'classDataUrl': DROPDOWNS.finances.currency,
+      },
     ],
     'formBuilderGroupFields': [
       {
@@ -221,6 +229,10 @@ final editConfigs = {
       },
       {
         'fieldKey': 'color',
+        'fieldValue': '#ff0000',
+      },
+      {
+        'fieldKey': 'currency',
         'fieldValue': '',
       },
     ],

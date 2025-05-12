@@ -97,7 +97,8 @@ class _CategoriesPageState extends State<CategoriesPage> {
 
   Widget categoryCard(category) {
     final String color = category['color'];
-    final List<String> rgb = color.substring(4, color.length - 1).split(', ');
+    final List<String> rgb =
+        color.substring(4, color.length - 1).replaceAll(' ', '').split(',');
     final categoryID = category['id'];
 
     return Card(

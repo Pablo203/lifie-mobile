@@ -18,6 +18,7 @@ class NotificationProvider extends ChangeNotifier {
 
     final response = await Api.staticUserProfile.getNotificationsRequest(true);
     final data = json.decode(response.body);
+
     for (final row in data['data']) {
       _notifications.add({
         'type': row['type'] ?? '',

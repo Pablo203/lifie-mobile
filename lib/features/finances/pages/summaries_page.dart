@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:lifie_mobile/data/repositories/finances/summaries_repository.dart';
+import 'package:lifie_mobile/features/finances/models/summaries_models.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
 class SummariesPage extends StatefulWidget {
@@ -13,9 +14,19 @@ class SummariesPage extends StatefulWidget {
   State<SummariesPage> createState() => _SummariesPageState();
 }
 
-class _SummariesPageState extends State<SummariesPage> {
+class _SummariesPageState extends State<SummariesPage>
+    with TickerProviderStateMixin {
   bool isLoading = true;
   String? error;
+
+  bool isExpensesTabControllerInitialized = false;
+  bool isIncomesTabControllerInitialized = false;
+
+  late TabController _expensesCategoryTabController;
+  late TabController _incomesCategoryTabController;
+
+  bool areExpensesLoaded = false;
+  bool areIncomesLoaded = false;
 
   DateTime? accountsExpensesStartDate;
   DateTime? accountsExpensesEndDate;
@@ -33,17 +44,15 @@ class _SummariesPageState extends State<SummariesPage> {
 
   DateTime? categoriesExpensesStartDate;
   DateTime? categoriesExpensesEndDate;
+  List<String> categoriesExpensesCurrencies = [];
+  Map<String, SummaryCurrencyInfo> categoriesExpensesChartInfo = {};
   List<String> categoriesExpensesLegendLables = [];
-  Map<double, String> categoriesExpensesLabels = {};
-  Map<String, List<FlSpot>> categoriesExpenses = {};
-  Map<String, String> categoriesExpensesColors = {};
 
   DateTime? categoriesIncomesStartDate;
   DateTime? categoriesIncomesEndDate;
+  List<String> categoriesIncomesCurrencies = [];
+  Map<String, SummaryCurrencyInfo> categoriesIncomesChartInfo = {};
   List<String> categoriesIncomesLegendLables = [];
-  Map<double, String> categoriesIncomesLabels = {};
-  Map<String, List<FlSpot>> categoriesIncomes = {};
-  Map<String, String> categoriesIncomesColors = {};
 
   @override
   void initState() {
@@ -112,9 +121,7 @@ class _SummariesPageState extends State<SummariesPage> {
           chartColorList[byAccount];
     }
 
-    setState(() {
-      accountsExpensesLegendLables = datasetLabelsList;
-    });
+    accountsExpensesLegendLables = datasetLabelsList;
   }
 
   Future<void> getAccountsIncomes() async {
@@ -157,9 +164,7 @@ class _SummariesPageState extends State<SummariesPage> {
           chartColorList[byAccount];
     }
 
-    setState(() {
-      accountsIncomesLegendLables = datasetLabelsList;
-    });
+    accountsIncomesLegendLables = datasetLabelsList;
   }
 
   Future<void> getCategoriesExpenses() async {
@@ -171,41 +176,55 @@ class _SummariesPageState extends State<SummariesPage> {
         .getCategoriesExpenses(
             categoriesExpensesStartDate!, categoriesExpensesEndDate!);
 
-    final labelsList = categoriesExpensesData['chartLabels'] as List;
+    final List<String> labelsList = [];
+    final List<String> currencies = [];
 
-    for (var i = 0; i < labelsList.length; i++) {
-      categoriesExpensesLabels[i.toDouble()] = labelsList[i];
+    for (var currency in categoriesExpensesData['chartCurrencies']) {
+      currencies.add(currency.toString());
     }
 
-    final List<String> datasetLabelsList = [];
-
-    final chartDatasetsLabelsList =
-        categoriesExpensesData['chartDatasetsLabels'] as List;
-
-    for (final label in chartDatasetsLabelsList) {
-      datasetLabelsList.add(label);
+    for (var i = 0; i < categoriesExpensesData['chartLabels'].length; i++) {
+      labelsList.add(categoriesExpensesData['chartLabels'][i]);
     }
 
-    final chartDataList = categoriesExpensesData['chartData'] as List;
-    final chartColorList = categoriesExpensesData['chartColors'] as List;
+    categoriesExpensesLegendLables = labelsList;
 
-    for (var byAccount = 0; byAccount < datasetLabelsList.length; byAccount++) {
-      final List<FlSpot> spotsList = [];
+    final chartData =
+        categoriesExpensesData['chartData'] as Map<String, dynamic>;
 
-      for (var periodValue = 0;
-          periodValue < (chartDataList[byAccount] as List).length;
-          periodValue++) {
-        spotsList.add(FlSpot(
-            periodValue.toDouble(), chartDataList[byAccount][periodValue]));
+    for (final entry in chartData.entries) {
+      final List<String> categories = (entry.value['category'] as List)
+          .map((category) => category.toString())
+          .toList();
+      final List<String> colors = (entry.value['color'] as List)
+          .map((color) => color.toString())
+          .toList();
+
+      final List<List<double>> chartAmounts = [];
+
+      for (final amounts in entry.value['amount']) {
+        final List<double> responseAmount =
+            (amounts as List).map((amount) => amount as double).toList();
+
+        chartAmounts.add(responseAmount);
       }
 
-      categoriesExpenses[datasetLabelsList[byAccount]] = spotsList;
-      categoriesExpensesColors[datasetLabelsList[byAccount]] =
-          chartColorList[byAccount];
+      categoriesExpensesChartInfo[entry.key] = SummaryCurrencyInfo(
+          category: categories, amount: chartAmounts, color: colors);
     }
 
+    if (isExpensesTabControllerInitialized) {
+      _expensesCategoryTabController.dispose();
+    }
+
+    _expensesCategoryTabController = TabController(
+        length: categoriesExpensesData['chartCurrencies'].length, vsync: this);
+    isExpensesTabControllerInitialized = true;
+
+    categoriesExpensesCurrencies = currencies;
+
     setState(() {
-      categoriesExpensesLegendLables = datasetLabelsList;
+      areExpensesLoaded = true;
     });
   }
 
@@ -217,41 +236,56 @@ class _SummariesPageState extends State<SummariesPage> {
     final categoriesIncomesData = await FinancesSummariesRepository(context)
         .getCategoriesIncomes(
             categoriesIncomesStartDate!, categoriesIncomesEndDate!);
-    final labelsList = categoriesIncomesData['chartLabels'] as List;
 
-    for (var i = 0; i < labelsList.length; i++) {
-      categoriesIncomesLabels[i.toDouble()] = labelsList[i];
+    final List<String> labelsList = [];
+    final List<String> currencies = [];
+
+    for (var currency in categoriesIncomesData['chartCurrencies']) {
+      currencies.add(currency.toString());
     }
 
-    final List<String> datasetLabelsList = [];
-
-    final chartDatasetsLabelsList =
-        categoriesIncomesData['chartDatasetsLabels'] as List;
-
-    for (final label in chartDatasetsLabelsList) {
-      datasetLabelsList.add(label);
+    for (var i = 0; i < categoriesIncomesData['chartLabels'].length; i++) {
+      labelsList.add(categoriesIncomesData['chartLabels'][i]);
     }
 
-    final chartDataList = categoriesIncomesData['chartData'] as List;
-    final chartColorList = categoriesIncomesData['chartColors'] as List;
+    categoriesIncomesLegendLables = labelsList;
 
-    for (var byAccount = 0; byAccount < datasetLabelsList.length; byAccount++) {
-      final List<FlSpot> spotsList = [];
+    final chartData =
+        categoriesIncomesData['chartData'] as Map<String, dynamic>;
 
-      for (var periodValue = 0;
-          periodValue < (chartDataList[byAccount] as List).length;
-          periodValue++) {
-        spotsList.add(FlSpot(
-            periodValue.toDouble(), chartDataList[byAccount][periodValue]));
+    for (final entry in chartData.entries) {
+      final List<String> categories = (entry.value['category'] as List)
+          .map((category) => category.toString())
+          .toList();
+      final List<String> colors = (entry.value['color'] as List)
+          .map((color) => color.toString())
+          .toList();
+
+      final List<List<double>> chartAmounts = [];
+
+      for (final amounts in entry.value['amount']) {
+        final List<double> responseAmount =
+            (amounts as List).map((amount) => amount as double).toList();
+
+        chartAmounts.add(responseAmount);
       }
 
-      categoriesIncomes[datasetLabelsList[byAccount]] = spotsList;
-      categoriesIncomesColors[datasetLabelsList[byAccount]] =
-          chartColorList[byAccount];
+      categoriesIncomesChartInfo[entry.key] = SummaryCurrencyInfo(
+          category: categories, amount: chartAmounts, color: colors);
     }
 
+    if (isIncomesTabControllerInitialized) {
+      _incomesCategoryTabController.dispose();
+    }
+
+    _incomesCategoryTabController = TabController(
+        length: categoriesIncomesData['chartCurrencies'].length, vsync: this);
+    isIncomesTabControllerInitialized = true;
+
+    categoriesIncomesCurrencies = currencies;
+
     setState(() {
-      categoriesIncomesLegendLables = datasetLabelsList;
+      areIncomesLoaded = true;
     });
   }
 
@@ -259,7 +293,7 @@ class _SummariesPageState extends State<SummariesPage> {
   Widget build(BuildContext context) {
     return BaseLoggedWidget(
         body: Center(
-            child: isLoading
+            child: isLoading || !areExpensesLoaded
                 ? const CircularProgressIndicator()
                 : error != null
                     ? Text(error!)
@@ -293,20 +327,20 @@ class _SummariesPageState extends State<SummariesPage> {
         ),
         datesWidget('categoriesExpenses', categoriesExpensesStartDate,
             categoriesExpensesEndDate, getCategoriesExpenses),
-        chartWidget(categoriesExpensesLabels, categoriesExpenses,
-            categoriesExpensesLegendLables, categoriesExpensesColors),
-        chartLegendWidget(
-            categoriesExpensesLegendLables, categoriesExpensesColors),
+        categoriesTabSelector(
+            _expensesCategoryTabController, categoriesExpensesCurrencies),
+        categoriesTabs(
+            _expensesCategoryTabController, categoriesExpensesCurrencies),
         Text(
           context.tr('__COMPONENTS__.SUMMARIES.CATEGORIES_INCOMES_CHART'),
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         datesWidget('categoriesIncomes', categoriesIncomesStartDate,
             categoriesIncomesEndDate, getCategoriesIncomes),
-        chartWidget(categoriesIncomesLabels, categoriesIncomes,
-            categoriesIncomesLegendLables, categoriesIncomesColors),
-        chartLegendWidget(
-            categoriesIncomesLegendLables, categoriesIncomesColors),
+        categoriesTabSelector(
+            _incomesCategoryTabController, categoriesIncomesCurrencies),
+        categoriesTabs(
+            _incomesCategoryTabController, categoriesIncomesCurrencies),
       ],
     );
   }
@@ -518,7 +552,7 @@ class _SummariesPageState extends State<SummariesPage> {
     return Card(
       elevation: 3,
       child: Container(
-        height: 400,
+        height: 600,
         width: double.infinity,
         padding: const EdgeInsets.all(16.0),
         child: LineChart(
@@ -627,5 +661,224 @@ class _SummariesPageState extends State<SummariesPage> {
         ),
       ),
     );
+  }
+
+  Widget categoriesTabSelector(
+      TabController tabController, List<String> currenciesList) {
+    return Card(
+      elevation: 3,
+      child: Container(
+        padding: EdgeInsets.all(16),
+        child: TabBar(
+            controller: tabController,
+            tabs: currenciesList
+                .map((currency) =>
+                    Tab(text: utf8.decode(context.tr(currency).codeUnits)))
+                .toList()),
+      ),
+    );
+  }
+
+  Widget categoriesTabs(
+      TabController tabController, List<String> currenciesList) {
+    if (currenciesList.isEmpty) {
+      return Container();
+    }
+    return SizedBox(
+        height: 605,
+        child: TabBarView(
+          controller: tabController,
+          children: currenciesList
+              .map((currency) => Tab(
+                      child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      categoryTab(
+                          currency,
+                          SummaryChartModel(
+                              chartData: categoriesExpensesChartInfo,
+                              chartLabels: categoriesExpensesLegendLables,
+                              chartCurrencies: categoriesExpensesCurrencies)),
+                      categoryTabLegend(currency, categoriesExpensesChartInfo)
+                    ],
+                  )))
+              .toList(),
+        ));
+  }
+
+  Widget categoryTabLegend(
+      String currency, Map<String, SummaryCurrencyInfo> chartData) {
+    final chartInformation = chartData[currency];
+
+    if (chartInformation == null) {
+      return Container();
+    }
+
+    Map<String, String> categoryColorMap = {};
+
+    for (var i = 0; i < chartInformation.category.length; i++) {
+      categoryColorMap[chartInformation.category[i]] =
+          chartInformation.color[i];
+    }
+
+    return Card(
+      elevation: 3,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8.0, bottom: 8.0, right: 8.0),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minWidth: MediaQuery.of(context).size.width),
+            child: Row(
+              children: chartInformation.category.map((category) {
+                if (categoryColorMap[category] == null) {
+                  return Container();
+                }
+                final color = categoryColorMap[category].toString();
+                final List<String> rgb =
+                    color.substring(4, color.length - 1).split(', ');
+                return Row(
+                  children: [
+                    SizedBox(width: 8),
+                    Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: Color.fromARGB(255, int.parse(rgb[0]),
+                            int.parse(rgb[1]), int.parse(rgb[2])),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(utf8.decode(category.codeUnits))
+                  ],
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget categoryTab(String currency, SummaryChartModel chartData) {
+    final summaryChartData = chartData.chartData[currency]!;
+
+    double reservedSizeAmount = 50;
+
+    final legendLabels = summaryChartData.category;
+    final chartLabels = chartData.chartLabels;
+
+    Map<double, String> chartLabelsMap = {};
+    Map<String, List<FlSpot>> chartDataMap = {};
+    Map<String, String> chartLabelsColorsMap = {};
+
+    for (var i = 0; i < chartLabels.length; i++) {
+      chartLabelsMap[i.toDouble()] = chartLabels[i];
+    }
+
+    for (var i = 0; i < legendLabels.length; i++) {
+      final categoryName = legendLabels[i];
+      int counter = 0;
+      chartDataMap[categoryName] = summaryChartData.amount[i].map((amount) {
+        final spot = FlSpot(counter.toDouble(), amount);
+        counter++;
+        return spot;
+      }).toList();
+      chartLabelsColorsMap[categoryName] = summaryChartData.color[i];
+    }
+
+    if (legendLabels.isEmpty) {
+      reservedSizeAmount = 0;
+    }
+    if (legendLabels.isNotEmpty && chartLabelsMap[0.0] != null) {
+      if (chartLabelsMap[0.0]!.contains('Week')) {
+        reservedSizeAmount = 80;
+      }
+    }
+    return Card(
+      elevation: 3,
+      child: SizedBox(
+        height: 550,
+        child: Container(
+          height: 550,
+          width: double.infinity,
+          padding: const EdgeInsets.all(16.0),
+          child: LineChart(
+            LineChartData(
+                titlesData: FlTitlesData(
+                    leftTitles: AxisTitles(
+                      sideTitles:
+                          SideTitles(showTitles: true, reservedSize: 41),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: reservedSizeAmount,
+                        getTitlesWidget: (value, meta) {
+                          if (legendLabels.isEmpty) {
+                            return Container();
+                          }
+                          final labelValue = chartLabelsMap[value] == null
+                              ? ''
+                              : chartLabelsMap[value]!.replaceAll('Week ', '');
+                          return Transform.rotate(
+                            angle: -0.8,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.only(top: 20, right: 48),
+                              child: Text(
+                                labelValue,
+                                style: TextStyle(
+                                    fontSize: 10, fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    topTitles: AxisTitles(
+                        sideTitles: SideTitles(
+                      showTitles: false,
+                    )),
+                    rightTitles: AxisTitles(sideTitles: SideTitles())),
+                borderData: FlBorderData(
+                  show: true,
+                  border: Border.all(color: Colors.black),
+                ),
+                lineBarsData: legendLabels.map((label) {
+                  if (chartLabelsColorsMap[label] == null) {
+                    return LineChartBarData();
+                  }
+                  final color = chartLabelsColorsMap[label].toString();
+                  final List<String> rgb =
+                      color.substring(4, color.length - 1).split(', ');
+                  return LineChartBarData(
+                    spots: chartDataMap[label]!,
+                    isCurved: false,
+                    color: Color.fromARGB(255, int.parse(rgb[0]),
+                        int.parse(rgb[1]), int.parse(rgb[2])),
+                    barWidth: 3,
+                    isStrokeCapRound: true,
+                    belowBarData: BarAreaData(
+                      show: false,
+                    ),
+                  );
+                }).toList()),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _expensesCategoryTabController.dispose();
+    _incomesCategoryTabController.dispose();
+    super.dispose();
   }
 }

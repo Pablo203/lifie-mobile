@@ -412,8 +412,12 @@ class _EditWidgetState extends State<EditWidget> {
   }
 
   dropdownField(EditField field) {
+    final dropdownValue = _dropdownValues[field.name] == 'null'
+        ? null
+        : _dropdownValues[field.name];
+
     return DropdownButtonFormField<String>(
-      value: _dropdownValues[field.name],
+      value: dropdownValue,
       isExpanded: true,
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,

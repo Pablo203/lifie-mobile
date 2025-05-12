@@ -12,7 +12,7 @@ class DashboardRepository {
     _api = Api(context: repoContext);
   }
 
-  Future<double> getAccountsState() async {
+  Future<Map<String, dynamic>> getAccountsState() async {
     final response = await _api.dashboard.getAccountsStateRequest();
 
     if (response.statusCode == 401) {
@@ -25,10 +25,10 @@ class DashboardRepository {
       var data = json.decode(response.body);
       return data['data'] == 0 ? 0.0 : data['data'];
     }
-    return 0;
+    return {};
   }
 
-  Future<double> getTotalExpensesForMonth() async {
+  Future<Map<String, dynamic>> getTotalExpensesForMonth() async {
     final response = await _api.dashboard.getTotalExpensesForMonthRequest();
 
     if (response.statusCode == 401) {
@@ -41,10 +41,10 @@ class DashboardRepository {
       var data = json.decode(response.body);
       return data['data'] == 0 ? 0.0 : data['data'];
     }
-    return 0;
+    return {};
   }
 
-  Future<double> getTotalIncomessForMonth() async {
+  Future<Map<String, dynamic>> getTotalIncomessForMonth() async {
     final response = await _api.dashboard.getTotalIncomesForMonthRequest();
 
     if (response.statusCode == 401) {
@@ -58,7 +58,7 @@ class DashboardRepository {
 
       return data['data'] == 0 ? 0.0 : data['data'];
     }
-    return 0.0;
+    return {};
   }
 
   Future<dynamic> getDashboardChartData() async {

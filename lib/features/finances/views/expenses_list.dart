@@ -121,7 +121,7 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
           }
         },
         title: Text(utf8.decode(expense['description'].toString().codeUnits)),
-        subtitle: Text(expense['amount'].toString()),
+        subtitle: Text(utf8.decode(expense['amount'].toString().codeUnits)),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline, color: Colors.red),
           onPressed: () async {

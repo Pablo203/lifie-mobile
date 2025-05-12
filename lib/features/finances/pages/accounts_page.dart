@@ -102,6 +102,9 @@ class _AccountsPageState extends State<AccountsPage> {
     final List<String> rgb = color.substring(4, color.length - 1).split(', ');
     final String accountID = account['id'];
 
+    String currencySymbol =
+        utf8.decode(account['currencySymbol'].toString().codeUnits);
+
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
       child: InkWell(
@@ -157,13 +160,12 @@ class _AccountsPageState extends State<AccountsPage> {
                 ),
               ),
               Container(
-                decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(50))),
-                child: const Icon(
-                  Icons.attach_money,
-                  size: 40,
-                ),
-              ),
+                  padding: EdgeInsets.only(left: 8, right: 8),
+                  decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.all(Radius.circular(50))),
+                  child: Text(currencySymbol,
+                      style: TextStyle(
+                          fontSize: 28, fontWeight: FontWeight.w500))),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

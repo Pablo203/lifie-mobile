@@ -33,6 +33,10 @@ class _ExpensesPageState extends State<ExpensesPage> {
   Map<String, String> categoryColor = {};
   double totalExpenses = 0;
 
+  List<String> displayedCategories = [];
+  int touchedIndex = -1;
+  Map<String, Map<String, double>> categoriesCurrencyExpenses = {};
+
   @override
   void initState() {
     super.initState();
@@ -70,13 +74,33 @@ class _ExpensesPageState extends State<ExpensesPage> {
 
         for (final expense in data['data']) {
           if (!responseCategories.contains(expense['category'])) {
+            categoriesCurrencyExpenses[expense['category']] = {};
             responseCategories.add(expense['category']);
           }
 
           if (!categoryColor.containsKey(expense['category'])) {
             categoryColor[expense['category']] = expense['categoryColor'];
           }
-          summedExpenses += expense['amount'];
+
+          final splittedAmount = expense['amount'].toString().split(' ');
+          final parsedAmount = double.parse(splittedAmount[0]);
+
+          summedExpenses += parsedAmount;
+
+          final containsCurrency =
+              categoriesCurrencyExpenses[expense['category']]!
+                  .containsKey(splittedAmount[1]);
+
+          if (!containsCurrency) {
+            categoriesCurrencyExpenses[expense['category']]![
+                splittedAmount[1]] = parsedAmount;
+          } else {
+            final categoryCurrencyAmount = categoriesCurrencyExpenses[
+                expense['category']]![splittedAmount[1]]!;
+
+            categoriesCurrencyExpenses[expense['category']]![
+                splittedAmount[1]] = categoryCurrencyAmount + parsedAmount;
+          }
         }
 
         setState(() {
@@ -317,43 +341,128 @@ class _ExpensesPageState extends State<ExpensesPage> {
     return Container(
       height: 300,
       padding: EdgeInsets.all(8),
-      child: Row(
+      child: Stack(
         children: [
-          Expanded(
-            child: PieChart(
-              PieChartData(sections: _getSections()),
-              duration: Duration(milliseconds: 150),
-              curve: Curves.linear,
+          Row(
+            children: [
+              Expanded(
+                child: PieChart(
+                  PieChartData(
+                    sections: _getSections(),
+                    pieTouchData: PieTouchData(
+                      enabled: true,
+                      touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                        if (!event.isInterestedForInteractions ||
+                            pieTouchResponse == null ||
+                            pieTouchResponse.touchedSection == null) {
+                          setState(() {
+                            touchedIndex = -1;
+                          });
+                          return;
+                        }
+
+                        setState(() {
+                          touchedIndex = pieTouchResponse
+                              .touchedSection!.touchedSectionIndex;
+                        });
+                      },
+                    ),
+                  ),
+                  duration: Duration(milliseconds: 150),
+                  curve: Curves.linear,
+                ),
+              ),
+              SizedBox(width: 8),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ...expensesCategories.map((category) {
+                    final String color = categoryColor[category] as String;
+                    final List<String> rgb =
+                        color.substring(4, color.length - 1).split(', ');
+
+                    return Row(
+                      children: [
+                        Container(
+                          width: 4,
+                          height: 15,
+                          margin: EdgeInsets.only(right: 4),
+                          decoration: BoxDecoration(
+                            color: Color.fromARGB(
+                              255,
+                              int.parse(rgb[0]),
+                              int.parse(rgb[1]),
+                              int.parse(rgb[2]),
+                            ),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                        Text(utf8.decode(category.codeUnits)),
+                      ],
+                    );
+                  }),
+                ],
+              ),
+            ],
+          ),
+          if (touchedIndex != -1 &&
+              selectedAccount == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS')
+            Positioned(
+              top: 20,
+              left: 20,
+              child: _buildTooltip(touchedIndex),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTooltip(int index) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final category = displayedCategories[index];
+    final String color = categoryColor[category] as String;
+    final List<String> rgb = color.substring(4, color.length - 1).split(', ');
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: isDark ? Colors.black : Colors.white,
+        border: Border.all(color: Colors.black12),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 4,
+            offset: Offset(2, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            margin: EdgeInsets.only(right: 6),
+            decoration: BoxDecoration(
+              color: Color.fromARGB(
+                255,
+                int.parse(rgb[0]),
+                int.parse(rgb[1]),
+                int.parse(rgb[2]),
+              ),
+              shape: BoxShape.circle,
             ),
           ),
-          SizedBox(
-            width: 8,
-          ),
           Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ...expensesCategories.map((category) {
-                final String color = categoryColor[category] as String;
-                final List<String> rgb =
-                    color.substring(4, color.length - 1).split(', ');
-
-                return Row(
-                  children: [
-                    Container(
-                      width: 4,
-                      height: 15,
-                      margin: EdgeInsets.only(right: 4),
-                      decoration: BoxDecoration(
-                        color: Color.fromARGB(255, int.parse(rgb[0]),
-                            int.parse(rgb[1]), int.parse(rgb[2])),
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    Text(utf8.decode(category.codeUnits)),
-                  ],
-                );
-              }),
+              Text(utf8.decode(category.codeUnits)),
+              ...categoriesCurrencyExpenses[category]!.entries.map((entry) {
+                return Text(
+                    '${entry.value} ${utf8.decode(entry.key.codeUnits)}');
+              })
             ],
           ),
         ],
@@ -367,7 +476,8 @@ class _ExpensesPageState extends State<ExpensesPage> {
       double totalExpenses = 0;
       final categoryExpenses = expenses
           .where((expense) => expense['category'] == category)
-          .map((expense) => expense['amount']);
+          .map((expense) =>
+              double.parse(expense['amount'].toString().split(' ')[0]));
 
       for (final expense in categoryExpenses) {
         totalExpenses += expense;
@@ -384,6 +494,8 @@ class _ExpensesPageState extends State<ExpensesPage> {
       if (((totalExpense! / totalExpenses) * 100) < 5) {
         continue;
       }
+
+      displayedCategories.add(category);
 
       final String color = categoryColor[category] as String;
       final List<String> rgb = color.substring(4, color.length - 1).split(', ');
