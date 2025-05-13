@@ -121,6 +121,7 @@ class AuthRepository extends ChangeNotifier {
       } else {
         LoadingService().hide();
         final errorMessage = json.decode(response.body)['error'];
+        print(errorMessage);
         if (context.mounted) {
           showSnackbar(context, context.tr(errorMessage), 'warning');
         }

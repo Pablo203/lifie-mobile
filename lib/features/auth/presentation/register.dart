@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/data/services/register_service.dart';
 import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 import 'package:lifie_mobile/core/utils/validators.dart';
@@ -245,22 +246,23 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void _register() {
-    if (_formKey.currentState!.validate()) {
-      if (_passwordController.text == _passwordConfirmController.text) {
-        final registerForm = {
-          'username': _usernameController.text,
-          'password': _passwordController.text,
-          'password2': _passwordConfirmController.text,
-          'email': _emailController.text,
-        };
-        AuthRepository(context).register(context, registerForm);
-        return;
-      }
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Passwords doesn\'t match!'),
-        backgroundColor: Colors.red,
-      ));
+    bool isDataValid = RegisterService(context).validateRegisterData(
+        _usernameController.text,
+        _emailController.text,
+        _passwordController.text,
+        _passwordConfirmController.text);
+
+    if (!isDataValid) {
+      return;
     }
+
+    final registerForm = {
+      'username': _usernameController.text,
+      'password': _passwordController.text,
+      'password2': _passwordConfirmController.text,
+      'email': _emailController.text,
+    };
+    AuthRepository(context).register(context, registerForm);
   }
 
   @override

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/data/repositories/auth_repository.dart';
 import 'package:lifie_mobile/shared/widgets/no_login_appbar.dart';
 import 'package:lifie_mobile/core/utils/validators.dart';
@@ -138,9 +139,12 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   }
 
   void _restorePassword() {
-    if (_formKey.currentState!.validate()) {
-      AuthRepository(context).restorePassword(context, _emailController.text);
+    if (_emailController.text == '') {
+      showSnackbar(
+          context, context.tr('__RESPONSES__.ERRORS.REQUIRED.EMAIL'), 'error');
+      return;
     }
+    AuthRepository(context).restorePassword(context, _emailController.text);
   }
 
   @override
