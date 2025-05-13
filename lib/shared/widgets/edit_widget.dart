@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/api/base_http_client.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/core/utils/validators.dart';
 import 'package:lifie_mobile/shared/models/edit.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
@@ -517,8 +518,62 @@ class _EditWidgetState extends State<EditWidget> {
     );
   }
 
+  bool _checkRequiredFields() {
+    final emptyTypeValues = {
+      'text': '',
+      'number': 0,
+    };
+
+    for (var field in editConfig.fields) {
+      if (field.type == 'text') {
+        if (!field.isClass &&
+            _controllers[field.name]?.text == emptyTypeValues['text']) {
+          showSnackbar(
+              context,
+              context
+                  .tr('__ACTION_TEXT__.FILL_FIELD.${field.name.toUpperCase()}'),
+              'warning');
+          return false;
+        } else if (field.isClass &&
+            _dropdownValues[field.name] == emptyTypeValues['text']) {
+          showSnackbar(
+              context,
+              context
+                  .tr('__ACTION_TEXT__.FILL_FIELD.${field.name.toUpperCase()}'),
+              'warning');
+          return false;
+        }
+      } else if (field.type == 'number') {
+        if (_controllers[field.name]?.text == '' ||
+            _controllers[field.name]?.text == '0') {
+          showSnackbar(
+              context,
+              context
+                  .tr('__ACTION_TEXT__.FILL_FIELD.${field.name.toUpperCase()}'),
+              'warning');
+          return false;
+        }
+      } else if (field.type == 'date' &&
+          _controllers[field.name]!.text.toString() ==
+              emptyTypeValues['text']) {
+        showSnackbar(
+            context,
+            context
+                .tr('__ACTION_TEXT__.FILL_FIELD.${field.name.toUpperCase()}'),
+            'warning');
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   Future<void> _handleSubmit() async {
     final insideContext = context;
+    if (!_checkRequiredFields()) {
+      return;
+    }
+
     if (_formKey.currentState?.validate() ?? false) {
       setState(() => isLoading = true);
       try {

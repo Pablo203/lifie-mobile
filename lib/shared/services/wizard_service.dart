@@ -42,7 +42,6 @@ class WizardService {
   }
 
   Future<WizardDestroyed> destroy() async {
-    print(savedFields);
     if (save() && requiredSave()) {
       return WizardDestroyed(
         save: isSaved,
