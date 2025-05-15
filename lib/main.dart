@@ -1,5 +1,6 @@
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/utils/connection.dart';
 import 'package:lifie_mobile/data/providers/notifications_provider.dart';
 import 'package:lifie_mobile/data/providers/profile_provider.dart';
@@ -64,6 +65,8 @@ class _MyAppState extends State<MyApp> {
   late final AppLinks _appLinks;
   final _logger = AppLogger();
 
+  bool redirectToSubscription = false;
+
   @override
   void initState() {
     super.initState();
@@ -83,28 +86,33 @@ class _MyAppState extends State<MyApp> {
       _logger.info('Received deep link: $uri');
 
       if (uri.toString().contains('success')) {
-        // Payment successful logic
+        redirectToSubscription = true;
         _logger.info('Payment success!');
       } else if (uri.toString().contains('cancel')) {
-        // Payment cancelled logic
+        redirectToSubscription = true;
         _logger.info('Payment cancelled.');
       }
     });
 
     // Optional: handle app launch with initial link
-    final initialUri = await _appLinks.getInitialLink();
-    if (initialUri != null) {
-      _logger.info('Initial deep link: $initialUri');
-      if (initialUri.toString().contains('success')) {
-        _logger.info('Initial link: Payment success!');
-      } else if (initialUri.toString().contains('cancel')) {
-        _logger.info('Initial link: Payment cancelled.');
-      }
-    }
+    // final initialUri = await _appLinks.getInitialLink();
+    // if (initialUri != null) {
+    //   _logger.info('Initial deep link: $initialUri');
+    //   if (initialUri.toString().contains('success')) {
+    //     _logger.info('Initial link: Payment success!');
+    //   } else if (initialUri.toString().contains('cancel')) {
+    //     _logger.info('Initial link: Payment cancelled.');
+    //   }
+    // }
   }
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (redirectToSubscription) {
+        context.go('/subscriptions');
+      }
+    });
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileProvider()),

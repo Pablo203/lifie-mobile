@@ -50,11 +50,12 @@ class SubscriptionsApi {
   }
 
   Future<void> redirectToCheckout(String url) async {
-    if (await canLaunchUrl(Uri.parse(url))) {
-      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-    } else {
-      throw 'Could not launch $url';
-    }
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    // if (await canLaunchUrl(Uri.parse(url))) {
+    //   await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    // } else {
+    //   throw 'Could not launch $url';
+    // }
   }
 
   Future<Response> cancelAllUserSubscriptionsRequest() async {
