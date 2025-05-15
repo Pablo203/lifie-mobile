@@ -14,6 +14,8 @@ final GoRouter appRouter = GoRouter(
   redirect: (context, state) async {
     final loc = state.matchedLocation;
 
+    final isDeepLink = state.uri.toString() != '/';
+
     final authGuardPaths = ['/dashboard', '/user-profile'];
     final loginGuardPaths = ['/', '/register', '/password-reset-request'];
     // final financesPaths = [];
@@ -27,17 +29,12 @@ final GoRouter appRouter = GoRouter(
         await AuthRepository(context).refreshToken();
       }
 
-      return '/dashboard';
+      return isDeepLink ? '/subscriptions' : '/dashboard';
     }
 
     if (authGuardPaths.contains(loc) && !isLoggedIn) {
       return '/';
     }
-
-    // SubscriptionGuard (block premium areas if no subscription)
-    // if (isLoggedIn() && loc.startsWith('/premium') && !hasSubscription()) {
-    //   return '/subscribe';
-    // }
 
     return null;
   },
