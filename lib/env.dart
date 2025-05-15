@@ -1,1 +1,1 @@
-bool isDevMode = false;
+bool isDevMode = true;

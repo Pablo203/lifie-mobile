@@ -233,7 +233,8 @@ class _DashboardPageState extends State<DashboardPage> {
           child: Container(
             height: 300,
             width: double.infinity,
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.only(
+                left: 16.0, right: 48.0, top: 16.0, bottom: 16.0),
             child: LineChart(
               LineChartData(
                   lineTouchData: LineTouchData(
