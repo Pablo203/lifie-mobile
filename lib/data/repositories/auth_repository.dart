@@ -159,8 +159,11 @@ class AuthRepository extends ChangeNotifier {
 
         LoadingService().hide();
         if (context.mounted) {
-          showPopupDialog(context, Icons.check_circle_outline_outlined,
-              context.tr('__RESPONSES__.SUCCESS.PASSWORD_RESET_EMAIL_SENT'));
+          showPopupDialog(
+              context,
+              Icons.check_circle_outline_outlined,
+              context.tr(
+                  '__RESPONSES__.SUCCESS.AUTHORIZATION.PASSWORD_RESET_EMAIL_SENT'));
         }
       }
 
