@@ -52,6 +52,12 @@ const sidebarConfig = {
       'requiresSubscription': true,
       'subscriptionTypeRequired': SubscriptionsTypes.finances
     },
+    'reccuring_incomes': {
+      'name': '__MENUS_NAMES__.FINANCES_MENU.RECCURING_INCOMES',
+      'path': '/finances/reccuring-incomes',
+      'requiresSubscription': true,
+      'subscriptionTypeRequired': SubscriptionsTypes.finances
+    },
     'credits': {
       'name': '__MENUS_NAMES__.FINANCES_MENU.CREDITS',
       'path': '/finances/credits',

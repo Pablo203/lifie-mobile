@@ -1,27 +1,23 @@
 {
   "__ACTIONS_NAMES__": {
     "__FINANCES__": {
+      "ACTN_ADD_ACCOUNT": "Dodaj konto",
+      "ACTN_ADD_ACCOUNTS_TRANSFER": "Dodaj transfer między kontami",
+      "ACTN_ADD_BUDGET": "Dodaj budżet",
       "ACTN_ADD_CATEGORY": "Utwórz kategorię",
-      "ACTN_DELETE_CATEGORY": "Usuń kategorię",
-      "ACTN_ADD_INCOME": "Utwórz przychód",
-      "ACTN_DELETE_INCOME": "Usuń przychód",
-      "ACTN_CHANGE_INCOME_ACCOUNT": "Zmień konto przychodów",
-      "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię przychodów",
+      "ACTN_ADD_CREDIT": "Dodaj kredyt",
       "ACTN_ADD_EXPENSE": "Dodaj wydatek",
+      "ACTN_ADD_INCOME": "Utwórz przychód",
+      "ACTN_ADD_RECCURING_EXPENSE": "Dodaj powtarzalną płatność",
+      "ACTN_ADD_RECCURING_INCOME": "Dodaj powtarzalny przychód",
+
+      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Wyłącz z ogólnego balansu",
       "ACTN_CHANGE_EXPENSE_ACCOUNT": "Zmień konto wydatków",
       "ACTN_CHANGE_EXPENSE_CATEGORY": "Zmień kategorię wydatków",
-      "ACTN_DELETE_EXPENSE": "Usuń wydatek",
-      "ACTN_ADD_ACCOUNT": "Dodaj konto",
-      "ACTN_DELETE_ACCOUNT": "Usuń konto",
-      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Wyłącz z ogólnego balansu",
-      "ACTN_ADD_BUDGET": "Dodaj budżet",
-      "ACTN_DELETE_BUDGET": "Usuń budżet",
-      "ACTN_ADD_CREDIT": "Dodaj kredyt",
-      "ACTN_DELETE_CREDIT": "Usuń kredyt",
-      "ACTN_MARK_CREDIT_AS_PAID": "Oznacz kredyt jako opłacony",
-      "ACTN_ADD_RECCURING_EXPENSE": "Dodaj powtarzalną płatność",
-      "ACTN_DELETE_RECCURING_EXPENSE": "Usuń powtarzalną płatność",
-      "ACTN_ADD_ACCOUNTS_TRANSFER": "Dodaj transfer między kontami"
+      "ACTN_CHANGE_INCOME_ACCOUNT": "Zmień konto przychodów",
+      "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię przychodów",
+      
+      "ACTN_MARK_CREDIT_AS_PAID": "Oznacz kredyt jako opłacony"
     }
   },
 
@@ -92,6 +88,9 @@
       },
       "RECCURING_EXPENSE": {
         "DELETE_RECCURING_EXPENSE_QUESTION": "Usunąć powtarzalną płatność?"
+      },
+      "RECCURING_INCOME": {
+        "DELETE_RECCURING_INCOME_QUESTION": "Usunąć powtarzalny przychód?"
       }
     },
     "SUBSCRIPTIONS": {
@@ -332,6 +331,7 @@
     "NAMES": {
       "ACCOUNTS": "Konta",
       "ACCOUNTS_TRANSFERS": "Transfery między kontami",
+      "ADD_EVERYDAY": "Dodawaj codziennie",
       "BUDGETS": "Budżety",
       "BUDGET_HISTORY": "Historia budżetu",
       "CATEGORIES": "Kategorie",
@@ -340,7 +340,8 @@
       "EXPENSES": "Wydatki",
       "INCOMES": "Przychody",
       "NOTIFICATIONS": "Powiadomienia",
-      "RECCURING_EXPENSES": "Powtarzalne płatności"
+      "RECCURING_EXPENSES": "Powtarzalne płatności",
+      "RECCURING_INCOMES": "Powtarzalne przychody"
     },
     "TITLES": {
       "ACCOUNT": "Konto",
@@ -391,6 +392,7 @@
     },
     "LABELS": {
       "ACCOUNT": "Konto",
+      "ADD_EVERYDAY": "Dodawaj codziennie",
       "AMOUNT": "Kwota",
       "CATEGORY": "Kategoria",
       "COLOR": "Kolor",
@@ -415,7 +417,8 @@
         "CREDITS": "Edycja kredytu",
         "EXPENSES": "Edycja wydatku",
         "INCOMES": "Edycja przychodu",
-        "RECCURING_EXPENSES": "Edycja powtarzalnego wydatku"
+        "RECCURING_EXPENSES": "Edycja powtarzalnego wydatku",
+        "RECCURING_INCOMES": "Edycja powtarzalnego przychodu"
       }
     }
   },
@@ -485,6 +488,7 @@
       "INCOMES": "Przychody",
       "MAIN_TITLE": "Finanse",
       "RECCURING_EXPENSES": "Powtarzalne płatności",
+      "RECCURING_INCOMES": "Powtarzalne przychody",
       "SETTINGS": "Ustawienia",
       "SUMMARIES": "Podsumowania"
     },
@@ -502,13 +506,14 @@
       "BUDGET_WAS_CROSSED": "Maksymalny budżet został przekroczony dla kategorii ",
       "CREDIT_HAVE_BEEN_PAID_OFF": "Kredyt został spłacony",
       "RECCURING_EXPENSE_CREATED": "Do wydatków został dodany wpis na podstawie powtarzalnego wydatku",
+      "RECCURING_INCOME_CREATED": "Do przychodów został dodany wpis na podstawie powtarzalnego przychodu",
       "SUBSCRIPTION_ACTIVATED": "Gratulacje, Twoja subskrypcja jest teraz aktywna!"
     },
     "TITLE": {
       "BUDGET_CROSSED": "Budżet został przekroczony",
       "CREDIT_PAID_OFF": "Kredyt został spłacony",
       "EXPENSE_CREATED_FROM_CREDIT": "Utworzono wydatek z kredytu",
-      "RECCURING_EXPENSE_CREATED": "Utworzono wydatek z powtarzalnego wydatku",
+      "RECCURING_EXPENSE_CREATED": "Utworzono wydatek z powtarzalnego wydatku","RECCURING_INCOME_CREATED": "Utworzono przychód z powtarzalnego przychodu",
       "SUBSCRIPTION_BOUGHT": "Subskrypcja wykupiona",
       "SUBSCRIPTION_TRIAL_STARTED": "Okres próbny subskrypcji rozpoczęty"
     }
@@ -543,6 +548,7 @@
         "EXPENSE": "Nie znaleziono wydatku",
         "INCOME": "Nie znaleziono przychodu",
         "RECCURING_EXPENSE": "Nie znaleziono powtarzalnej płatności",
+        "RECCURING_INCOME": "Nie znaleziono powtarzalnego przychodu",
         "USER": "Nie znaleziono użytkownika",
         "USER_2FA": "Nie znaleziono 2FA Użytkownika"
       },
@@ -605,6 +611,7 @@
       "IS_ADMIN": "Sprawdzono czy user jest adminem",
       "NOTIFICATIONS": "Powiadomienia pobrane",
       "RECCURING_EXPENSE": "Powtarzalne płatności pobrane",
+      "RECCURING_INCOME": "Powtarzalne przychody pobrane",
       "STATISTICS": "Statystyki pobrane",
       "USER_2FA": "2FA użytkownika pobrane",
       "USER_PREFERENCES": "Preferencje użytkownika pobrane",
@@ -631,6 +638,7 @@
         "INCOME": "Przychód został utworzony pomyślnie",
         "NOTIFICATION": "Powiadomienie utworzone pomyślnie",
         "RECCURING_EXPENSE": "Powtarzalna płatność utworzona pomyślnie",
+        "RECCURING_INCOME": "Powtarzalny przychód utworzony pomyślnie",
         "TRIAL_SUBSCRIPTION": "Okres próbny utworzony pomyślnie",
         "USER_PREFERENCES": "Preferencje użykownika zostały utworzone pomyślnie"
       },
@@ -645,6 +653,7 @@
         "EXPENSE": "Wydatek został usunięty pomyślnie",
         "INCOME": "Przychód został usunięty pomyślnie",
         "RECCURING_EXPENSE": "Powtarzalna płatność usunięta pomyślnie",
+        "RECCURING_INCOME": "Powtarzalny przychód usunięty pomyślnie",
         "SUBSCRIPTION": "Subskrypcja została anulowana pomyślnie",
         "USER": "Użytkownik został usunięty",
         "USER_PREFERENCES": "Preferencje użytkownika zostały usunięte pomyślnie"
@@ -665,6 +674,7 @@
         "INCOMES_CATEGORY": "Kategoria przychodów zaktualizowana pomyślnie",
         "NOTIFICATIONS": "Powiadomienia oznaczone jako odczytane",
         "RECCURING_EXPENSE": "Powtarzalna płatność zaktualizowana pomyślnie",
+        "RECCURING_INCOME": "Powtarzalny przychód zaktualizowany pomyślnie",
         "USER_PREFERENCES": "Preferencje użytkownika zostały zaktualizowane pomyślnie",
         "USER_PROFILE_PIC": "Zdjęcie użytkownika zostało zaktualizowane pomyślnie",
         "USER_2FA": "2FA użytkownika zaktualizowane pomyślnie"
@@ -694,11 +704,13 @@
       "ADD_FINANCES_EXPENSE": "Dodaj wydatek",
       "ADD_FINANCES_INCOME": "Dodaj przychód",
       "ADD_FINANCES_RECCURING_EXPENSE": "Dodaj powtarzalną płatność",
+      "ADD_FINANCES_RECCURING_INCOME": "Dodaj powtarzalny przychód",
       "SELECT_NEW_CATEGORY": "Wybierz nową kategorię",
       "SELECT_NEW_ACCOUNT": "Wybierz nowe konto"
     },
     "LABELS": {
       "ACCOUNT": "Konto",
+      "ADD_EVERYDAY": "Dodawaj codziennie",
       "AMOUNT": "Kwota",
       "CATEGORY": "Kategoria",
       "COLOR": "Kolor",

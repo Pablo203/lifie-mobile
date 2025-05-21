@@ -7,6 +7,7 @@ import 'package:lifie_mobile/data/repositories/finances/credits_repository.dart'
 import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/reccuring_expenses_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/reccuring_incomes_repository.dart';
 
 class ActionService {
   final BuildContext context;
@@ -37,6 +38,14 @@ class ActionService {
           onStateChanged!();
         }
         break;
+      case 'addReccuringIncome':
+        final response = await FinancesReccuringIncomesRepository(context)
+            .addReccuringIncome();
+        if (response && onStateChanged != null) {
+          onStateChanged!();
+        }
+        break;
+
       case 'addBudget':
         final response = await FinancesBudgetRepository(context).addBudget();
         if (response && onStateChanged != null) {

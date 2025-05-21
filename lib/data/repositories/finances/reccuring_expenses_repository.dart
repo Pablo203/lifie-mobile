@@ -40,8 +40,8 @@ class FinancesReccuringExpensesRepository {
   Future<bool> deleteReccuringExpense(String reccuringExpenseID) async {
     final response = await showConfirmationDialog(
         context: repoContext,
-        title: repoContext
-            .tr('__ACTION_TEXT__.FINANCES.ACCOUNT.DELETE_ACCOUNT_QUESTION'),
+        title: repoContext.tr(
+            '__ACTION_TEXT__.FINANCES.RECCURING_EXPENSE.DELETE_RECCURING_EXPENSE_QUESTION'),
         message: repoContext
             .tr('__ACTION_TEXT__.GENERAL.OPERATION_CANNOT_BE_UNDONE'),
         confirmButton: repoContext.tr('__ACTION_TEXT__.GENERAL.DELETE'),

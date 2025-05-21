@@ -12,6 +12,7 @@ import 'package:lifie_mobile/features/finances/pages/expenses_page.dart';
 import 'package:lifie_mobile/features/finances/pages/finances_settings_page.dart';
 import 'package:lifie_mobile/features/finances/pages/incomes_page.dart';
 import 'package:lifie_mobile/features/finances/pages/reccuring_expenses_page.dart';
+import 'package:lifie_mobile/features/finances/pages/reccuring_incomes_page.dart';
 import 'package:lifie_mobile/features/finances/pages/summaries_page.dart';
 import 'package:lifie_mobile/shared/widgets/edit_widget.dart';
 
@@ -127,6 +128,17 @@ final financesRoutes = [
       return EditWidget(
           objectID: id, editConfigID: 'financesReccuringExpenses');
     },
+  ),
+  GoRoute(
+    path: '/finances/reccuring-incomes/:id',
+    builder: (context, state) {
+      final id = state.pathParameters['id']!;
+      return EditWidget(objectID: id, editConfigID: 'financesReccuringIncomes');
+    },
+  ),
+  GoRoute(
+    path: '/finances/reccuring-incomes',
+    builder: (context, state) => ReccuringIncomesPage(),
   ),
   GoRoute(
     path: '/finances/credits',

@@ -11,6 +11,7 @@ class Finances {
   final Expenses expenses = Expenses();
   final Incomes incomes = Incomes();
   final String reccuringExpenses = '$baseApiUrl/finances/reccuring-expenses/';
+  final String reccuringIncomes = '$baseApiUrl/finances/reccuring-incomes/';
   final Summaries summaries = Summaries();
   final String userPrefrences = '$baseApiUrl/finances/user-preferences/';
 }

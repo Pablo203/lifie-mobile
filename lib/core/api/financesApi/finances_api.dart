@@ -8,6 +8,7 @@ import 'package:lifie_mobile/core/api/financesApi/credit_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/expense_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/income_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/reccuring_expenses_api.dart';
+import 'package:lifie_mobile/core/api/financesApi/reccuring_incomes_api.dart';
 import 'package:lifie_mobile/core/api/financesApi/summary_api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 
@@ -22,6 +23,7 @@ class FinancesApi {
   ExpenseApi expense = ExpenseApi();
   IncomeApi income = IncomeApi();
   ReccuringExpensesApi reccuringExpenses = ReccuringExpensesApi();
+  ReccuringIncomesApi reccuringIncomes = ReccuringIncomesApi();
   SummaryApi summary = SummaryApi();
 
   Future<Response> getUserPrefrences() async {
