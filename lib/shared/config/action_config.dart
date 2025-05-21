@@ -135,4 +135,16 @@ final actionConfig = {
       },
     ],
   },
+  'financesReccuringIncomes': {
+    'actions': [
+      {
+        'displayName':
+            '__ACTIONS_NAMES__.__FINANCES__.ACTN_ADD_RECCURING_INCOME',
+        'actionName': 'addReccuringIncome',
+        'buttonClass': 'btn-success',
+        'subscriptionRequired': true,
+        'subscriptionTypeRequired': 'finances',
+      },
+    ],
+  },
 };

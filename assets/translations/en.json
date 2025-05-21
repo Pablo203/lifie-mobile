@@ -1,27 +1,23 @@
 {
   "__ACTIONS_NAMES__": {
     "__FINANCES__": {
+      "ACTN_ADD_ACCOUNT": "Add account",
+      "ACTN_ADD_ACCOUNTS_TRANSFER": "Add accounts transfer",
+      "ACTN_ADD_BUDGET": "Add budget",
       "ACTN_ADD_CATEGORY": "Add category",
-      "ACTN_DELETE_CATEGORY": "Delete category",
-      "ACTN_ADD_INCOME": "Add income",
-      "ACTN_DELETE_INCOME": "Delete income",
-      "ACTN_CHANGE_INCOME_ACCOUNT": "Change incomes account",
-      "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes category",
+      "ACTN_ADD_CREDIT": "Add credit",
       "ACTN_ADD_EXPENSE": "Add expense",
+      "ACTN_ADD_INCOME": "Add income",
+      "ACTN_ADD_RECCURING_EXPENSE": "Add reccuring expense",
+      "ACTN_ADD_RECCURING_INCOME": "Add reccuring income",
+
+      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Exclude from total balance",
       "ACTN_CHANGE_EXPENSE_ACCOUNT": "Change expenses account",
       "ACTN_CHANGE_EXPENSE_CATEGORY": "Change expenses category",
-      "ACTN_DELETE_EXPENSE": "Delete expense",
-      "ACTN_ADD_ACCOUNT": "Add account",
-      "ACTN_DELETE_ACCOUNT": "Delete account",
-      "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Exclude from total balance",
-      "ACTN_ADD_BUDGET": "Add budget",
-      "ACTN_DELETE_BUDGET": "Delete budget",
-      "ACTN_ADD_CREDIT": "Add credit",
-      "ACTN_DELETE_CREDIT": "Delete credit",
-      "ACTN_MARK_CREDIT_AS_PAID": "Mark credit as paid",
-      "ACTN_ADD_RECCURING_EXPENSE": "Add reccuring expense",
-      "ACTN_DELETE_RECCURING_EXPENSE": "Delete reccuring expense",
-      "ACTN_ADD_ACCOUNTS_TRANSFER": "Add accounts transfer"
+      "ACTN_CHANGE_INCOME_ACCOUNT": "Change incomes account",
+      "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes category",
+      
+      "ACTN_MARK_CREDIT_AS_PAID": "Mark credit as paid"
     }
   },
 
@@ -92,6 +88,9 @@
       },
       "RECCURING_EXPENSE": {
         "DELETE_RECCURING_EXPENSE_QUESTION": "Delete reccuring expense?"
+      },
+      "RECCURING_INCOME": {
+        "DELETE_RECCURING_INCOME_QUESTION": "Delete reccuring income?"
       }
     },
     "SUBSCRIPTIONS": {
@@ -340,11 +339,13 @@
       "EXPENSES": "Expenses",
       "INCOMES": "Incomes",
       "NOTIFICATIONS": "Notifications",
-      "RECCURING_EXPENSES": "Reccuring expenses"
+      "RECCURING_EXPENSES": "Reccuring expenses",
+      "RECCURING_INCOMES": "Reccuring incomes"
     },
     "TITLES": {
       "ACCOUNT": "Account",
       "ACCOUNT_STATE": "Account state",
+      "ADD_EVERYDAY": "Add everyday",
       "AMOUNT": "Amount",
       "CATEGORY": "Category",
       "COLOR": "Color",
@@ -391,6 +392,7 @@
     },
     "LABELS": {
       "ACCOUNT": "Account",
+      "ADD_EVERYDAY": "Add everyday",
       "AMOUNT": "Amount",
       "CATEGORY": "Category",
       "COLOR": "Color",
@@ -415,7 +417,8 @@
         "CREDITS": "Edit credit",
         "EXPENSES": "Edit expense",
         "INCOMES": "Edit income",
-        "RECCURING_EXPENSES": "Edit reccuring expense"
+        "RECCURING_EXPENSES": "Edit reccuring expense",
+        "RECCURING_INCOMES": "Edit reccuring income"
       }
     }
   },
@@ -485,6 +488,7 @@
       "INCOMES": "Incomes",
       "MAIN_TITLE": "Finances",
       "RECCURING_EXPENSES": "Reccuring expenses",
+      "RECCURING_INCOMES": "Reccuring incomes",
       "SETTINGS": "Settings",
       "SUMMARIES": "Summaries"
     },
@@ -502,13 +506,14 @@
       "BUDGET_WAS_CROSSED": "Maximum budget was exceeded for category ",
       "CREDIT_HAVE_BEEN_PAID_OFF": "Credit have been paid off",
       "RECCURING_EXPENSE_CREATED": "Record was added to expenses based on reccuring expense",
+      "RECCURING_INCOME_CREATED": "Record was added to incomes based on reccuring income",
       "SUBSCRIPTION_ACTIVATED": "Congratulations, your subscription is now acitve!"
     },
     "TITLE": {
       "BUDGET_CROSSED": "Budget was crossed",
       "CREDIT_PAID_OFF": "Credit have been paid off",
       "EXPENSE_CREATED_FROM_CREDIT": "Expense created from credit",
-      "RECCURING_EXPENSE_CREATED": "Expense created from reccuring expense",
+      "RECCURING_EXPENSE_CREATED": "Expense created from reccuring expense","RECCURING_INCOME_CREATED": "Income created from reccuring income",
       "SUBSCRIPTION_BOUGHT": "Subscription bought",
       "SUBSCRIPTION_TRIAL_STARTED": "Subscription trial started"
     }
@@ -543,6 +548,7 @@
         "EXPENSE": "Expense not found",
         "INCOME": "Income not found",
         "RECCURING_EXPENSE": "Reccuring expense not found",
+        "RECCURING_INCOME": "Reccuring income not found",
         "USER": "User not found",
         "USER_2FA": "User 2FA not found"
       },
@@ -605,6 +611,7 @@
       "IS_ADMIN": "Checked if user is admin",
       "NOTIFICATIONS": "Notifications fetched",
       "RECCURING_EXPENSE": "Reccuring expenses fetched",
+      "RECCURING_INCOME": "Reccuring incomes fetched",
       "STATISTICS": "Statistics fetched",
       "USER_2FA": "User 2FA fetched",
       "USER_PREFERENCES": "User preferences fetched",
@@ -631,6 +638,7 @@
         "INCOME": "Income created successfully",
         "NOTIFICATION": "Notification created successfully",
         "RECCURING_EXPENSE": "Reccuring expense created successfully",
+        "RECCURING_INCOME": "Reccuring income created successfully",
         "TRIAL_SUBSCRIPTION": "Trial subscription created",
         "USER_PREFERENCES": "User preferences created successfully"
       },
@@ -645,6 +653,7 @@
         "EXPENSE": "Expense deleted successfully",
         "INCOME": "Income deleted successfully",
         "RECCURING_EXPENSE": "Reccuring expense deleted successfully",
+        "RECCURING_INCOME": "Reccuring income deleted successfully",
         "SUBSCRIPTION": "Subscription canceled successfully",
         "USER": "User deleted",
         "USER_PREFERENCES": "User preferences deleted successfully"
@@ -665,6 +674,7 @@
         "INCOMES_CATEGORY": "Incomes category updated successfully",
         "NOTIFICATIONS": "Notifications marked as read",
         "RECCURING_EXPENSE": "Reccuring expenses updated successfully",
+        "RECCURING_INCOME": "Reccuring income updated successfully",
         "USER_PREFERENCES": "User preferences updated successfully",
         "USER_PROFILE_PIC": "User profile picture updated successfully",
         "USER_2FA": "User 2FA updated successfully"
@@ -694,11 +704,13 @@
       "ADD_FINANCES_EXPENSE": "Add expense",
       "ADD_FINANCES_INCOME": "Add income",
       "ADD_FINANCES_RECCURING_EXPENSE": "Add reccuring expense",
+      "ADD_FINANCES_RECCURING_INCOME": "Add reccuring income",
       "SELECT_NEW_CATEGORY": "Select new category",
       "SELECT_NEW_ACCOUNT": "Select new account"
     },
     "LABELS": {
       "ACCOUNT": "Account",
+      "ADD_EVERYDAY": "Add everyday",
       "AMOUNT": "Amount",
       "CATEGORY": "Category",
       "COLOR": "Color",
