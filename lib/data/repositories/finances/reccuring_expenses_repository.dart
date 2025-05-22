@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
@@ -22,7 +23,16 @@ class FinancesReccuringExpensesRepository {
   }
 
   Future<bool> addReccuringExpense() async {
-    await _wizardService.create(repoContext, 'addFinancesReccuringExpense');
+    final response = await _api.finances.getUserPrefrences();
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body)['data'][0];
+      _wizardService.setValue('category', data['finance_category']);
+      _wizardService.setValue('account', data['finance_account']);
+    }
+
+    if (repoContext.mounted) {
+      await _wizardService.create(repoContext, 'addFinancesReccuringExpense');
+    }
 
     final wizardDestroyed = await _wizardService.destroy();
 
