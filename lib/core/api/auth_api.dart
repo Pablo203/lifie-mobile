@@ -19,7 +19,8 @@ class AuthApi {
         'password2': registerFormData['password2'],
         'email': registerFormData['email'],
         'lang': 'en',
-        'timezone': timezone
+        'timezone': timezone,
+        'referralLink': ''
       },
       requiresAuth: false,
     );
