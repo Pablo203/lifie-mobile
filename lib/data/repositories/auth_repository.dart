@@ -115,8 +115,11 @@ class AuthRepository extends ChangeNotifier {
             context,
             MaterialPageRoute(builder: (context) => const LoginPage()),
           );
-          showPopupDialog(context, Icons.check_circle_outline_outlined,
-              context.tr('__COMPONENTS__.REGISTER.EMAIL_WITH_LINK_WAS_SENT'));
+          showPopupDialog(
+              context,
+              Icons.check_circle_outline_outlined,
+              context.tr('__COMPONENTS__.REGISTER.EMAIL_WITH_LINK_WAS_SENT'),
+              Colors.green);
         }
       } else {
         LoadingService().hide();
@@ -163,7 +166,8 @@ class AuthRepository extends ChangeNotifier {
               context,
               Icons.check_circle_outline_outlined,
               context.tr(
-                  '__RESPONSES__.SUCCESS.AUTHORIZATION.PASSWORD_RESET_EMAIL_SENT'));
+                  '__RESPONSES__.SUCCESS.AUTHORIZATION.PASSWORD_RESET_EMAIL_SENT'),
+              Colors.green);
         }
       }
 

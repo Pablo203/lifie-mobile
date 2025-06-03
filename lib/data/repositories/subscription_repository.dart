@@ -57,7 +57,8 @@ class SubscriptionRepository {
           insideContext,
           Icons.check_circle_outline_outlined,
           insideContext
-              .tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ACTIVATED'));
+              .tr('__COMPONENTS__.SUBSCRIPTIONS.TRIAL_SUBSCRIPTION_ACTIVATED'),
+          Colors.green);
     }
     await _api.subscription
         .startTrialSubscriptionForUserByTypeRequest(subscriptionType);

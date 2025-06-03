@@ -75,7 +75,8 @@ class UserProfileRepository {
           insideContext,
           Icons.check_circle_outline_outlined,
           insideContext.tr(
-              '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'));
+              '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'),
+          Colors.green);
     }
   }
 
@@ -99,7 +100,8 @@ class UserProfileRepository {
           insideContext,
           Icons.check_circle_outline_outlined,
           insideContext
-              .tr('__RESPONSES__.SUCCESS.PASSWORD_CHANGED_SUCCESSFULLY'));
+              .tr('__RESPONSES__.SUCCESS.PASSWORD_CHANGED_SUCCESSFULLY'),
+          Colors.green);
       return;
     }
     if (!updated && insideContext.mounted) {
@@ -175,7 +177,8 @@ class UserProfileRepository {
           insideContext,
           Icons.check_circle_outline_outlined,
           insideContext.tr(
-              '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'));
+              '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'),
+          Colors.green);
       return;
     }
 
@@ -193,7 +196,8 @@ class UserProfileRepository {
             insideContext,
             Icons.check_circle_outline_outlined,
             insideContext.tr(
-                '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'));
+                '__COMPONENTS__.USER_PROFILE.PREFRENCES_UPDATED_SUCCESSFULLY'),
+            Colors.green);
       }
     }
   }

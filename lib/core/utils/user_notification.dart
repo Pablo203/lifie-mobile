@@ -1,7 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-void showPopupDialog(BuildContext context, IconData icon, String boxText) {
+void showPopupDialog(
+    BuildContext context, IconData icon, String boxText, Color? color) {
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -10,7 +11,7 @@ void showPopupDialog(BuildContext context, IconData icon, String boxText) {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.green, size: 50),
+            Icon(icon, color: color, size: 50),
             const SizedBox(
               height: 20,
             ),
