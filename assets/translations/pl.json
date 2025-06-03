@@ -257,7 +257,9 @@
       "STATUSES": {
         "active": "Aktywna",
         "cancelled": "Anulowano",
-        "not activated": "Nie aktywowano"
+        "not activated": "Nie aktywowano",
+        "promo": "Promo",
+        "trial": "Okres próbny"
       },
       "SUBSCRIBE": "Subskrybuj",
       "SUBSCRIPTIONS": "Subskrypcje",

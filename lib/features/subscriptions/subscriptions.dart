@@ -61,10 +61,21 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
 
           Color? buttonColor;
 
-          if (status == 'active') {
-            buttonColor = Colors.green;
-          } else if (status == 'cancelled') {
-            buttonColor = Colors.red;
+          switch (status) {
+            case 'active':
+              buttonColor = Colors.green;
+              break;
+            case 'cancelled':
+              buttonColor = Colors.red;
+              break;
+            case 'trial':
+              buttonColor = Colors.amber;
+              break;
+            case 'promo':
+              buttonColor = Colors.blue;
+              break;
+            default:
+              buttonColor = Colors.white;
           }
 
           if (insideContext.mounted) {
