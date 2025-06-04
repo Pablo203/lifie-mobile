@@ -51,7 +51,8 @@
       },
       "ACCOUNT_TRANSFER": {
         "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Pole Z konta nie może być takie same jak pole Do konta",
-        "DELETE_ACCOUNT_TRANSFER": "Usunąć transfer między kontami?"
+        "DELETE_ACCOUNT_TRANSFER": "Usunąć transfer między kontami?",
+        "DIFFERENT_CURRENCIES_FILL_FIELD_AMOUNT_TO": "Konta mają różne waluty, uzupełnij pole Kwota na konto"
       },
       "BUDGET": {
         "DELETE_BUDGET_QUESTION": "Usunąć budżet?",
@@ -396,6 +397,8 @@
       "ACCOUNT": "Konto",
       "ADD_EVERYDAY": "Dodawaj codziennie",
       "AMOUNT": "Kwota",
+      "AMOUNT_FROM": "Kwota z konta",
+      "AMOUNT_TO": "Kwota na konto",
       "CATEGORY": "Kategoria",
       "COLOR": "Kolor",
       "CURRENCY": "Waluta",
@@ -714,6 +717,8 @@
       "ACCOUNT": "Konto",
       "ADD_EVERYDAY": "Dodawaj codziennie",
       "AMOUNT": "Kwota",
+      "AMOUNT_FROM": "Kwota z konta",
+      "AMOUNT_TO": "Kwota na konto",
       "CATEGORY": "Kategoria",
       "COLOR": "Kolor",
       "CURRENCY": "Waluta",
