@@ -19,12 +19,6 @@ class WizardService {
   bool Function() save = () => true;
   bool Function() requiredSave = () => true;
 
-  void resetSave() {
-    isSaved = false;
-    save = () => false;
-    requiredSave = () => false;
-  }
-
   void allowSave(bool Function() condition) {
     save = condition;
   }
@@ -42,6 +36,12 @@ class WizardService {
   }
 
   Future<WizardDestroyed> destroy() async {
+    if (!isSaved) {
+      return WizardDestroyed(
+        save: isSaved,
+        savedFields: savedFields,
+      );
+    }
     if (save() && requiredSave()) {
       return WizardDestroyed(
         save: isSaved,
@@ -86,8 +86,6 @@ class WizardService {
 
   Future<void> create(BuildContext context, String wizardId,
       {String? excludeId}) async {
-    resetSave();
-
     final wizardConfig = await getWizardConfig(context, wizardId);
 
     Map<String, dynamic> classData = {};
@@ -165,6 +163,7 @@ class WizardService {
           onCancel: () {
             isSaved = false;
           },
+          getAllowSave: save,
         ),
       );
     }
