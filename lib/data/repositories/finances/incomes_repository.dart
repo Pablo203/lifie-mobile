@@ -9,6 +9,7 @@ import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
+import 'package:lifie_mobile/data/services/finances_service.dart';
 
 class FinancesIncomesRepository {
   ViewService vs = ViewService();
@@ -32,11 +33,30 @@ class FinancesIncomesRepository {
   }
 
   Future<bool> addIncome() async {
+    final FinancesService fs = FinancesService();
     final response = await _api.finances.getUserPrefrences();
+    final accountsResponse = await _api.finances.account.getAccountsRequest();
+
     if (response.statusCode == 200) {
       final data = json.decode(response.body)['data'][0];
+
+      dynamic selectedAccount = '';
+
+      if (accountsResponse.statusCode == 200) {
+        final accountData = json.decode(accountsResponse.body)['data'];
+        for (final account in accountData) {
+          if (account['name'] == fs.selectedAccount) {
+            selectedAccount = account['id'];
+          }
+        }
+      }
+
+      if (selectedAccount == '') {
+        selectedAccount = data['finance_account'];
+      }
+
       _wizardService.setValue('category', data['finance_category']);
-      _wizardService.setValue('account', data['finance_account']);
+      _wizardService.setValue('account', selectedAccount);
     }
 
     if (repoContext.mounted) {

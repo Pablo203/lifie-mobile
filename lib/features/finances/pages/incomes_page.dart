@@ -9,6 +9,7 @@ import 'package:lifie_mobile/features/finances/views/incomes_list.dart';
 import 'package:lifie_mobile/shared/services/view_service.dart';
 import 'package:lifie_mobile/shared/widgets/action_bar_widget.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
+import 'package:lifie_mobile/data/services/finances_service.dart';
 
 class IncomesPage extends StatefulWidget {
   const IncomesPage({super.key});
@@ -18,6 +19,7 @@ class IncomesPage extends StatefulWidget {
 }
 
 class _IncomesPageState extends State<IncomesPage> {
+  FinancesService fs = FinancesService();
   ViewService vs = ViewService();
   bool isLoading = true;
   String? error;
@@ -42,6 +44,8 @@ class _IncomesPageState extends State<IncomesPage> {
     super.initState();
 
     selectedAccount = accountsOptions[0];
+
+    fs.selectedAccount = accountsOptions[0];
 
     final now = DateTime.now();
     startDate = DateTime(now.year, now.month, 1);
@@ -292,7 +296,9 @@ class _IncomesPageState extends State<IncomesPage> {
             }).toList(),
             onChanged: (value) {
               setState(() {
-                selectedAccount = value!;
+                final account = value!;
+                fs.selectedAccount = account;
+                selectedAccount = account;
               });
               getIncomes();
             }),
