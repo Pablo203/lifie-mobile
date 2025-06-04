@@ -12,6 +12,7 @@ class WizardDialog extends StatefulWidget {
   final String title;
   final List<WizardField> fields;
   final Map<String, dynamic> formData;
+  final bool Function()? getAllowSave;
   final Function(Map<String, dynamic>) onSave;
   final VoidCallback onCancel;
 
@@ -22,6 +23,7 @@ class WizardDialog extends StatefulWidget {
     required this.formData,
     required this.onSave,
     required this.onCancel,
+    this.getAllowSave,
   });
 
   @override
@@ -35,7 +37,7 @@ class _WizardDialogState extends State<WizardDialog> {
   @override
   void initState() {
     super.initState();
-    _formData = Map.from(widget.formData);
+    _formData = widget.formData;
   }
 
   void _changeCheckboxValue(String fieldName) {
@@ -147,6 +149,10 @@ class _WizardDialogState extends State<WizardDialog> {
 
   void _save() {
     if (_checkRequiredFields()) {
+      if (widget.getAllowSave != null && !widget.getAllowSave!()) {
+        return;
+      }
+
       if (_formData.containsKey('color')) {
         _formData['color'] = ColorUtils().hexToRgb(_formData['color']);
       }
