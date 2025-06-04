@@ -51,7 +51,8 @@
       },
       "ACCOUNT_TRANSFER": {
         "ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO": "Field From account cannot be the same as field To account",
-        "DELETE_ACCOUNT_TRANSFER": "Delete accounts transfer?"
+        "DELETE_ACCOUNT_TRANSFER": "Delete accounts transfer?",
+        "DIFFERENT_CURRENCIES_FILL_FIELD_AMOUNT_TO": "Accounts have different currencies. Fill field Amount to account"
       },
       "BUDGET": {
         "DELETE_BUDGET_QUESTION": "Delete budget?",
@@ -396,6 +397,8 @@
       "ACCOUNT": "Account",
       "ADD_EVERYDAY": "Add everyday",
       "AMOUNT": "Amount",
+      "AMOUNT_FROM": "Amount from account",
+      "AMOUNT_TO": "Amount to account",
       "CATEGORY": "Category",
       "COLOR": "Color",
       "CURRENCY": "Currency",
@@ -714,6 +717,8 @@
       "ACCOUNT": "Account",
       "ADD_EVERYDAY": "Add everyday",
       "AMOUNT": "Amount",
+      "AMOUNT_FROM": "Amount from account",
+      "AMOUNT_TO": "Amount to account",
       "CATEGORY": "Category",
       "COLOR": "Color",
       "CURRENCY": "Currency",

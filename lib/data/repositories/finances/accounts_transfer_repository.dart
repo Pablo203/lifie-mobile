@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
+import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 
@@ -27,7 +30,55 @@ class FinancesAccountsTransferRepository {
   }
 
   Future<bool> addAccountsTransfer() async {
-    await _wizardService.create(repoContext, 'addFinancesAccountsTransfer');
+    final accountsResponse = await _api.finances.account.getAccountsRequest();
+    if (accountsResponse.statusCode == 200) {
+      final accounts = json.decode(accountsResponse.body)['data'];
+
+      _wizardService.allowSave(() {
+        final fromAccountID = _wizardService.getValue('from_account');
+        final toAccountID = _wizardService.getValue('to_account');
+
+        if (fromAccountID == toAccountID) {
+          if (repoContext.mounted) {
+            showSnackbar(
+                repoContext,
+                repoContext.tr(
+                    '__ACTION_TEXT__.FINANCES.ACCOUNT_TRANSFER.ACCOUNT_FROM_CANNOT_BE_SAME_AS_ACCOUNT_TO'),
+                'warning');
+          }
+          return false;
+        }
+
+        dynamic fromAccount;
+        dynamic toAccount;
+
+        final amountTo = _wizardService.getValue('amount_to');
+
+        for (final account in accounts) {
+          if (account['id'] == fromAccountID) {
+            fromAccount = account;
+          }
+          if (account['id'] == toAccountID) {
+            toAccount = account;
+          }
+        }
+
+        if (fromAccount['currencySymbol'] != toAccount['currencySymbol'] &&
+            (double.parse(amountTo.toString()).toStringAsFixed(2) == '0.00')) {
+          showSnackbar(
+              repoContext,
+              repoContext.tr(
+                  '__ACTION_TEXT__.FINANCES.ACCOUNT_TRANSFER.DIFFERENT_CURRENCIES_FILL_FIELD_AMOUNT_TO'),
+              'warning');
+          return false;
+        }
+        return true;
+      });
+    }
+
+    if (repoContext.mounted) {
+      await _wizardService.create(repoContext, 'addFinancesAccountsTransfer');
+    }
     final wizardDestroyed = await _wizardService.destroy();
 
     if (!wizardDestroyed.save) {

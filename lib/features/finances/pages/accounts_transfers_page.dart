@@ -180,7 +180,7 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
               SizedBox(
                 width: 60,
                 child: Text(
-                  accountsTransfer['amount'].toStringAsFixed(2),
+                  accountsTransfer['amount_from'].toStringAsFixed(2),
                   style: const TextStyle(fontSize: 14),
                 ),
               ),

@@ -565,9 +565,17 @@ final editConfigs = {
         'classDataUrl': '',
       },
       {
-        'fieldLabel': '__EDITS__.LABELS.AMOUNT',
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT_FROM',
         'fieldType': 'number',
-        'fieldName': 'amount',
+        'fieldName': 'amount_from',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+      },
+      {
+        'fieldLabel': '__EDITS__.LABELS.AMOUNT_TO',
+        'fieldType': 'number',
+        'fieldName': 'amount_to',
         'isClass': false,
         'isRequired': true,
         'classDataUrl': '',
@@ -583,7 +591,11 @@ final editConfigs = {
         'fieldValue': '',
       },
       {
-        'fieldKey': 'amount',
+        'fieldKey': 'amount_from',
+        'fieldValue': '',
+      },
+      {
+        'fieldKey': 'amount_to',
         'fieldValue': '',
       },
       {
