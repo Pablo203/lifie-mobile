@@ -182,7 +182,7 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
                       accountsTransfer['amount_to'].toStringAsFixed(2) == '0.00'
                           ? Center(
                               child: Text(
-                                '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${utf8.decode(accountsTransfer['from_account_currency'].codeUnits)}',
+                                '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${accountsTransfer['from_account_currency'] != null ? utf8.decode(accountsTransfer['from_account_currency'].codeUnits) : ''}',
                                 style: const TextStyle(fontSize: 14),
                               ),
                             )
@@ -190,11 +190,11 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
                               spacing: 12,
                               children: [
                                 Text(
-                                  '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${utf8.decode(accountsTransfer['from_account_currency'].codeUnits)}',
+                                  '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${accountsTransfer['from_account_currency'] != null ? utf8.decode(accountsTransfer['from_account_currency'].codeUnits) : ''}',
                                   style: const TextStyle(fontSize: 14),
                                 ),
                                 Text(
-                                  '${accountsTransfer['amount_to'].toStringAsFixed(2)} ${utf8.decode(accountsTransfer['to_account_currency'].codeUnits)}',
+                                  '${accountsTransfer['amount_to'].toStringAsFixed(2)} ${accountsTransfer['to_account_currency'] != null ? utf8.decode(accountsTransfer['to_account_currency'].codeUnits) : ''}',
                                   style: const TextStyle(fontSize: 14),
                                 ),
                               ],
