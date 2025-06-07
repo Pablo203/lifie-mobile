@@ -38,7 +38,7 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-
+      print(data['data']);
       setState(() {
         accountsTransfers = data['data'];
       });
@@ -178,12 +178,28 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
           child: Row(
             children: [
               SizedBox(
-                width: 60,
-                child: Text(
-                  accountsTransfer['amount_from'].toStringAsFixed(2),
-                  style: const TextStyle(fontSize: 14),
-                ),
-              ),
+                  width: 80,
+                  child:
+                      accountsTransfer['amount_to'].toStringAsFixed(2) == '0.00'
+                          ? Center(
+                              child: Text(
+                                '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${utf8.decode(accountsTransfer['from_account_currency'].codeUnits)}',
+                                style: const TextStyle(fontSize: 14),
+                              ),
+                            )
+                          : Column(
+                              spacing: 12,
+                              children: [
+                                Text(
+                                  '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${utf8.decode(accountsTransfer['from_account_currency'].codeUnits)}',
+                                  style: const TextStyle(fontSize: 14),
+                                ),
+                                Text(
+                                  '${accountsTransfer['amount_to'].toStringAsFixed(2)} ${utf8.decode(accountsTransfer['to_account_currency'].codeUnits)}',
+                                  style: const TextStyle(fontSize: 14),
+                                ),
+                              ],
+                            )),
               Expanded(
                 child: Column(
                   children: [

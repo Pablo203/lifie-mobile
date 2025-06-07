@@ -177,8 +177,7 @@ class _AccountsPageState extends State<AccountsPage> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      double.parse(account['state'].toString())
-                          .toStringAsFixed(2),
+                      '${double.parse(account['state'].toString()).toStringAsFixed(2)} ${utf8.decode(account['currencySymbol'].codeUnits)}',
                       style: const TextStyle(fontSize: 14),
                     )
                   ],
