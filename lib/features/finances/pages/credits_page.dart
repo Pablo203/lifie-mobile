@@ -88,6 +88,8 @@ class _CreditsPageState extends State<CreditsPage> {
         utf8.decode((credit['account'].toString()).codeUnits);
     String creditInfo = '$decodedName - $decodedAccount';
     final creditID = credit['id'];
+    String paymentsLeft = context.tr('__DATAGRIDS__.TITLES.PAYMENTS_LEFT');
+    String dayOfPayment = context.tr('__DATAGRIDS__.TITLES.DAY_OF_MONTH');
 
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
@@ -154,6 +156,10 @@ class _CreditsPageState extends State<CreditsPage> {
                     Text(
                       creditInfo,
                       softWrap: true,
+                    ),
+                    Text(
+                      '$paymentsLeft - ${credit['payments_left']}, $dayOfPayment - ${credit['day_of_month']}',
+                      style: const TextStyle(fontSize: 14),
                     ),
                     Text(
                       credit['amount'].toString(),
