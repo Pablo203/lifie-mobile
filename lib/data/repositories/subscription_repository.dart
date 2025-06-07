@@ -89,10 +89,6 @@ class SubscriptionRepository {
     final checkoutSessionResponse =
         await _api.subscription.createCheckoutSessionRequest(subscriptionType);
 
-    // if (checkoutSessionResponse.statusCode)
-    print(checkoutSessionResponse.statusCode);
-    print(checkoutSessionResponse.body);
-
     final checkoutSessionData = jsonDecode(checkoutSessionResponse.body);
     final checkoutUrl = checkoutSessionData['url'];
 

@@ -54,8 +54,6 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
     if (response.statusCode == 200) {
       final data = json.decode(response.body)['data'];
 
-      print(data);
-
       setState(() {
         categoryExpenses = double.tryParse(data['expenses'].toString())!;
         categoryIncomes = double.tryParse(data['incomes'].toString())!;

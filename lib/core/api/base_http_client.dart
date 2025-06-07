@@ -21,7 +21,6 @@ class BaseHttpClient {
   }
 
   Future<Response> get(Uri url, {bool requiresAuth = true}) async {
-    print(requiresAuth);
     final Map<String, String> headers =
         await _getHeaders(requiresAuth: requiresAuth);
 
