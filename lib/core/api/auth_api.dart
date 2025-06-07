@@ -46,15 +46,12 @@ class AuthApi {
     final queryParameters = {'username': username};
     Uri url = Uri();
     if (isDevMode) {
-      print(noHttpBaseApp);
-      print(URLS.authorization.checkUsername);
       url = Uri.http(
           noHttpBaseApp, URLS.authorization.checkUsername, queryParameters);
     } else {
       url = Uri.https(
           noHttpBaseApp, URLS.authorization.checkUsername, queryParameters);
     }
-    print(url);
 
     return _client.get(url, requiresAuth: false);
   }

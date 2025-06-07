@@ -59,7 +59,6 @@ class RegisterService {
         password2: password2);
 
     if (_checkForSql(formData)) {
-      print('_checkForSql');
       return false;
     }
 
@@ -76,7 +75,6 @@ class RegisterService {
     }
 
     if (!_validatePassword(password)) {
-      print('_validatePassword');
       return false;
     }
 

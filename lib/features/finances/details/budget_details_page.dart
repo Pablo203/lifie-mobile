@@ -55,7 +55,6 @@ class _BudgetDetailsPageState extends State<BudgetDetailsPage> {
             .getTotalExpensesForMonthByCategoryRequest(budgetCategoryID);
         if (expensesResponse.statusCode == 200) {
           final expensesData = json.decode(expensesResponse.body);
-          print(expensesData);
 
           setState(() {
             expensesForMonth = double.tryParse(

@@ -63,7 +63,6 @@ class DashboardRepository {
 
   Future<dynamic> getDashboardChartData() async {
     final response = await _api.dashboard.getDashboardChartDataRequest();
-    print(response.statusCode);
     if (response.statusCode == 401) {
       if (repoContext.mounted) {
         AuthRepository(repoContext).logout(repoContext);
