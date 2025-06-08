@@ -28,34 +28,61 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: const NoLoginAppBar(),
-        body: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  margin: const EdgeInsetsDirectional.only(
-                      start: 50, top: 5, end: 50, bottom: 35),
-                  child: Image.asset('assets/img/logo.png'),
-                ),
-                Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        usernameField(),
-                        emailField(),
-                        passwordField(),
-                        passwordConfirmField(),
-                        registerButton(),
-                        loginRestoreButtons(),
-                      ],
-                    )),
-              ],
-            ),
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              logo(),
+              welcomeText(),
+              createYourAccountText(),
+              Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      usernameField(),
+                      emailField(),
+                      passwordField(),
+                      passwordConfirmField(),
+                      registerButton(),
+                    ],
+                  )),
+              alreadyHaveAccount()
+            ],
           ),
         ));
+  }
+
+  Widget logo() {
+    return Container(
+      margin: const EdgeInsetsDirectional.only(
+          start: 75, top: 85, end: 75, bottom: 20),
+      child: Image.asset('assets/img/logo.png'),
+    );
+  }
+
+  Widget welcomeText() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(context.tr('__COMPONENTS__.REGISTER.WELCOME'),
+            style: TextStyle(fontSize: 24)),
+      ],
+    );
+  }
+
+  Widget createYourAccountText() {
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(context.tr('__COMPONENTS__.REGISTER.CREATE_AN_ACCOUNT'),
+              style: TextStyle(fontSize: 14)),
+        ],
+      ),
+    );
   }
 
   usernameField() {
@@ -67,16 +94,20 @@ class _RegisterPageState extends State<RegisterPage> {
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.REGISTER.USERNAME'),
           enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
           ),
           focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide:
                 BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
           ),
           errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
           focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
         ),
@@ -93,16 +124,20 @@ class _RegisterPageState extends State<RegisterPage> {
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.REGISTER.EMAIL'),
           enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
           ),
           focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide:
                 BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
           ),
           errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
           focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
         ),
@@ -120,16 +155,20 @@ class _RegisterPageState extends State<RegisterPage> {
         decoration: InputDecoration(
             labelText: context.tr('__COMPONENTS__.REGISTER.PASSWORD'),
             enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
             ),
             focusedBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(
                   color: Color.fromARGB(255, 165, 165, 165), width: 2),
             ),
             errorBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             focusedErrorBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             suffixIcon: IconButton(
@@ -155,16 +194,20 @@ class _RegisterPageState extends State<RegisterPage> {
         decoration: InputDecoration(
             labelText: context.tr('__COMPONENTS__.REGISTER.PASSWORD_CONFIRM'),
             enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
             ),
             focusedBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(
                   color: Color.fromARGB(255, 165, 165, 165), width: 2),
             ),
             errorBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             focusedErrorBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             suffixIcon: IconButton(
@@ -182,7 +225,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
   registerButton() {
     return Container(
-      margin: EdgeInsets.only(left: 16, right: 16),
+      margin: EdgeInsets.only(left: 16, right: 16, top: 8),
       child: TextButton(
         style: TextButton.styleFrom(
             foregroundColor: Colors.white,
@@ -200,48 +243,21 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 
-  loginRestoreButtons() {
+  Widget alreadyHaveAccount() {
     return Container(
-      margin: const EdgeInsets.only(top: 15),
+      margin: EdgeInsets.only(top: 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Container(
-              margin: EdgeInsets.only(left: 16, right: 8),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    textStyle: const TextStyle(color: Colors.white)),
-                onPressed: () => context.go('/'),
-                child: Text(
-                  context.tr('__COMPONENTS__.LOGIN.LOGIN'),
-                ),
-              ),
+          Text(
+              '${context.tr('__COMPONENTS__.REGISTER.ALREADY_HAVE_AN_ACCOUNT')}  '),
+          InkWell(
+            onTap: () => context.go('/'),
+            child: Text(
+              context.tr('__COMPONENTS__.REGISTER.LOGIN'),
+              style: TextStyle(color: const Color.fromARGB(255, 87, 154, 255)),
             ),
-          ),
-          Expanded(
-            child: Container(
-              margin: EdgeInsets.only(left: 8, right: 16),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    textStyle: const TextStyle(color: Colors.white)),
-                onPressed: () => context.go('/password-reset-request'),
-                child: Text(
-                  context.tr('__COMPONENTS__.LOGIN.RESTORE_PASSWORD'),
-                ),
-              ),
-            ),
-          ),
+          )
         ],
       ),
     );

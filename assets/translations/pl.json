@@ -223,7 +223,8 @@
       "PASSWORD_ERROR": "Proszę wprowadzić swoje hasło",
       "USERNAME": "Nazwa użytkownika",
       "USERNAME_ALREADY_EXISTS": "Nazwa użytkownika już jest zajęta",
-      "USERNAME_ERROR": "Proszę wprowadzić swoją nazwę użytkownika"
+      "USERNAME_ERROR": "Proszę wprowadzić swoją nazwę użytkownika",
+      "WELCOME": "Witaj!"
     },
     "SCROLL_TABLE": {
       "STATUSES": {
