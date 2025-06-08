@@ -313,7 +313,7 @@ class _IncomesPageState extends State<IncomesPage> {
         isScrollControlled: true,
         builder: (ctx) => FinancesIncomesList(
               refreshMethod: getIncomes,
-              totalIncomes: totalIncomes.toString(),
+              totalIncomes: totalIncomes.toStringAsFixed(2),
               incomes: incomes,
               incomesCategories: incomesCategories,
               categoryColor: categoryColor,
@@ -334,8 +334,8 @@ class _IncomesPageState extends State<IncomesPage> {
               margin: EdgeInsets.all(8),
               alignment: Alignment.center,
               decoration: BoxDecoration(color: Colors.lightGreen),
-              child:
-                  Text(totalIncomes.toString(), style: TextStyle(fontSize: 18)),
+              child: Text(totalIncomes.toStringAsFixed(2),
+                  style: TextStyle(fontSize: 18)),
             ),
           ),
           Icon(Icons.menu),

@@ -312,7 +312,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
         isScrollControlled: true,
         builder: (ctx) => FinancesExpensesList(
               refreshMethod: getExpenses,
-              totalExpenses: totalExpenses.toString(),
+              totalExpenses: totalExpenses.toStringAsFixed(2),
               expenses: expenses,
               expensesCategories: expensesCategories,
               categoryColor: categoryColor,
@@ -333,7 +333,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
               margin: EdgeInsets.all(8),
               alignment: Alignment.center,
               decoration: BoxDecoration(color: Colors.lightGreen),
-              child: Text(totalExpenses.toString(),
+              child: Text(totalExpenses.toStringAsFixed(2),
                   style: TextStyle(fontSize: 18)),
             ),
           ),
