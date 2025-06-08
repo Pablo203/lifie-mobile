@@ -33,6 +33,7 @@ class WizardDialog extends StatefulWidget {
 class _WizardDialogState extends State<WizardDialog> {
   late Map<String, dynamic> _formData;
   final _formKey = GlobalKey<FormState>();
+  final Map<String, TextEditingController> _controllers = {};
 
   @override
   void initState() {
@@ -82,8 +83,19 @@ class _WizardDialogState extends State<WizardDialog> {
             _formData[fieldName] = '0';
           });
         } else {
+          String newValue = value.replaceAll(',', '.');
+          if (newValue.endsWith('.') &&
+              newValue.indexOf('.') != newValue.lastIndexOf('.')) {
+            newValue = newValue.substring(0, newValue.length - 1);
+          }
+          List<String> splittedValue = newValue.split('.');
+
+          splittedValue[1] = splittedValue[1].padLeft(2, '0').substring(0, 2);
+          final formattedValue = splittedValue.join('.');
+          _controllers[fieldName]!.text = formattedValue;
+
           setState(() {
-            _formData[fieldName] = value.substring(0, value.length - 1);
+            _formData[fieldName] = formattedValue;
           });
         }
       } else {
@@ -360,8 +372,13 @@ class _WizardDialogState extends State<WizardDialog> {
   }
 
   decimalField(WizardField field, WizardField currentField) {
+    if (!_controllers.containsKey(field.name)) {
+      _controllers[field.name] = TextEditingController();
+      _controllers[field.name]!.text = _formData[field.name]?.toString() ?? '';
+    }
+
     return TextFormField(
-      initialValue: _formData[field.name]?.toString() ?? '',
+      controller: _controllers[field.name],
       decoration: InputDecoration(
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -490,5 +507,11 @@ class _WizardDialogState extends State<WizardDialog> {
         }
       },
     );
+  }
+
+  @override
+  void dispose() {
+    _controllers.values.forEach((controller) => controller.dispose());
+    super.dispose();
   }
 }

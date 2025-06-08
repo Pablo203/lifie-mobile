@@ -331,38 +331,68 @@ class _EditWidgetState extends State<EditWidget> {
     );
   }
 
+  void _onDecimalInput(String fieldName, String value) {
+    final decimalPlaces = 2;
+    final pattern = r'^(\d+([.,]\d{0,' +
+        decimalPlaces.toString() +
+        r'})?|[.,]?\d{1,' +
+        decimalPlaces.toString() +
+        r'})$';
+    final valid = RegExp(pattern).hasMatch(value);
+    if (!valid) {
+      if ((double.tryParse(value) ?? 0) < 0) {
+        setState(() {
+          _controllers[fieldName]!.text = '0';
+        });
+      } else {
+        String newValue = value.replaceAll(',', '.');
+        if (newValue.endsWith('.') &&
+            newValue.indexOf('.') != newValue.lastIndexOf('.')) {
+          newValue = newValue.substring(0, newValue.length - 1);
+        }
+        List<String> splittedValue = newValue.split('.');
+
+        splittedValue[1] = splittedValue[1].padLeft(2, '0').substring(0, 2);
+        final formattedValue = splittedValue.join('.');
+        _controllers[fieldName]!.text = formattedValue;
+
+        setState(() {
+          _controllers[fieldName]!.text = formattedValue;
+        });
+      }
+    } else {
+      setState(() {
+        _controllers[fieldName]!.text = value;
+      });
+    }
+  }
+
   decimalField(EditField field) {
     if (!_controllers.containsKey(field.name)) {
       _controllers[field.name] = TextEditingController();
     }
 
     return TextFormField(
-      controller: _controllers[field.name],
-      keyboardType: TextInputType.number,
-      decoration: InputDecoration(
-        labelText: field.isRequired ? '${field.label}*' : field.label,
-        enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+        controller: _controllers[field.name],
+        keyboardType: TextInputType.number,
+        decoration: InputDecoration(
+          labelText: field.isRequired ? '${field.label}*' : field.label,
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderSide:
+                BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red, width: 2),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red, width: 2),
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderSide:
-              BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red, width: 2),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red, width: 2),
-        ),
-      ),
-      validator: validateDecimal,
-      onChanged: (value) {
-        if (value.isNotEmpty &&
-            value != _numberValues[field.name]?.toString()) {
-          _numberValues[field.name] = num.tryParse(value);
-        }
-      },
-    );
+        validator: validateDecimal,
+        onChanged: (value) => _onDecimalInput(field.name, value));
   }
 
   dateField(EditField field) {
