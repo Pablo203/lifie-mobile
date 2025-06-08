@@ -38,27 +38,58 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: const NoLoginAppBar(),
-        body: Center(
+        body: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                margin: const EdgeInsetsDirectional.only(
-                    start: 50, top: 5, end: 50, bottom: 35),
-                child: Image.asset('assets/img/logo.png'),
-              ),
+              logo(),
+              welcomeBackText(),
+              loginToAccountText(),
               usernameField(),
               passwordField(),
               if (showOtpField) otpField(),
+              forgotPassword(),
               loginButton(),
-              registerRestoreButtons()
+              createAccount()
+              // registerRestoreButtons()
             ],
           ),
         ));
   }
 
-  usernameField() {
+  Widget logo() {
+    return Container(
+      margin: const EdgeInsetsDirectional.only(
+          start: 75, top: 85, end: 75, bottom: 20),
+      child: Image.asset('assets/img/logo.png'),
+    );
+  }
+
+  Widget welcomeBackText() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(context.tr('__COMPONENTS__.LOGIN.WELCOME_BACK'),
+            style: TextStyle(fontSize: 24)),
+      ],
+    );
+  }
+
+  Widget loginToAccountText() {
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(context.tr('__COMPONENTS__.LOGIN.LOG_INTO_ACCOUNT'),
+              style: TextStyle(fontSize: 14)),
+        ],
+      ),
+    );
+  }
+
+  Widget usernameField() {
     return Container(
       margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
       child: TextFormField(
@@ -67,16 +98,20 @@ class _LoginPageState extends State<LoginPage> {
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.LOGIN.USERNAME'),
           enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
           ),
           focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide:
                 BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
           ),
           errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
           focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
         ),
@@ -84,9 +119,9 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  passwordField() {
+  Widget passwordField() {
     return Container(
-      margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
+      margin: const EdgeInsets.only(left: 15, right: 15, bottom: 4),
       child: TextFormField(
         obscureText: _isObscured,
         controller: _passwordController,
@@ -94,16 +129,20 @@ class _LoginPageState extends State<LoginPage> {
         decoration: InputDecoration(
             labelText: context.tr('__COMPONENTS__.LOGIN.PASSWORD'),
             enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
             ),
             focusedBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(
                   color: Color.fromARGB(255, 165, 165, 165), width: 2),
             ),
             errorBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             focusedErrorBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             suffixIcon: IconButton(
@@ -118,7 +157,7 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  otpField() {
+  Widget otpField() {
     return AnimatedSwitcher(
       duration: Duration(milliseconds: 300),
       child: showOtpField
@@ -151,15 +190,15 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  loginButton() {
+  Widget loginButton() {
     return Container(
-      margin: EdgeInsets.only(left: 16, right: 16),
+      margin: EdgeInsets.only(left: 16, right: 16, top: 4),
       child: TextButton(
         style: TextButton.styleFrom(
             foregroundColor: Colors.white,
             backgroundColor: const Color.fromARGB(255, 13, 110, 253),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(12),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
             textStyle: const TextStyle(color: Colors.white)),
@@ -172,52 +211,87 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  registerRestoreButtons() {
+  Widget forgotPassword() {
+    return InkWell(
+      onTap: () => context.go('/password-reset-request'),
+      child: Container(
+        margin: EdgeInsets.only(right: 8),
+        padding: EdgeInsets.all(8),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(context.tr('__COMPONENTS__.LOGIN.FORGOT_PASSWORD')),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget createAccount() {
     return Container(
-      margin: const EdgeInsets.only(top: 15),
+      margin: EdgeInsets.only(top: 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Container(
-              margin: EdgeInsets.only(left: 16, right: 8),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    textStyle: const TextStyle(color: Colors.white)),
-                onPressed: () => context.go('/register'),
-                child: Text(
-                  context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
-                ),
-              ),
+          Text('${context.tr('__COMPONENTS__.LOGIN.DONT_HAVE_ACCOUNT')}  '),
+          InkWell(
+            onTap: () => context.go('/register'),
+            child: Text(
+              context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
+              style: TextStyle(color: const Color.fromARGB(255, 87, 154, 255)),
             ),
-          ),
-          Expanded(
-            child: Container(
-              margin: EdgeInsets.only(left: 8, right: 16),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    textStyle: const TextStyle(color: Colors.white)),
-                onPressed: () => context.go('/password-reset-request'),
-                child: Text(
-                  context.tr('__COMPONENTS__.LOGIN.RESTORE_PASSWORD'),
-                ),
-              ),
-            ),
-          ),
+          )
         ],
       ),
     );
   }
+
+  // Widget registerRestoreButtons() {
+  //   return Container(
+  //     margin: const EdgeInsets.only(top: 15),
+  //     child: Row(
+  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //       children: [
+  //         Expanded(
+  //           child: Container(
+  //             margin: EdgeInsets.only(left: 16, right: 8),
+  //             child: TextButton(
+  //               style: TextButton.styleFrom(
+  //                   foregroundColor: Colors.white,
+  //                   backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+  //                   shape: RoundedRectangleBorder(
+  //                     borderRadius: BorderRadius.circular(6),
+  //                   ),
+  //                   textStyle: const TextStyle(color: Colors.white)),
+  //               onPressed: () => context.go('/register'),
+  //               child: Text(
+  //                 context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         Expanded(
+  //           child: Container(
+  //             margin: EdgeInsets.only(left: 8, right: 16),
+  //             child: TextButton(
+  //               style: TextButton.styleFrom(
+  //                   foregroundColor: Colors.white,
+  //                   backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+  //                   shape: RoundedRectangleBorder(
+  //                     borderRadius: BorderRadius.circular(6),
+  //                   ),
+  //                   textStyle: const TextStyle(color: Colors.white)),
+  //               onPressed: () => context.go('/password-reset-request'),
+  //               child: Text(
+  //                 context.tr('__COMPONENTS__.LOGIN.RESTORE_PASSWORD'),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   @override
   void dispose() {

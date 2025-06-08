@@ -151,7 +151,7 @@
       "TOOLTIP": "Select language"
     },
     "LOGIN": {
-      "CREATE_ACCOUNT": "Create account",
+      "CREATE_ACCOUNT": "Sign up",
       "DONT_HAVE_ACCOUNT": "Don't have account?",
       "ENTER_USERNAME_AND_PASSWORD": "Enter your username and password to login",
       "FORGOT_PASSWORD": "Forgot your password?",
@@ -166,7 +166,8 @@
       "SHOW_EMAIL_INFO": "Check your email for one time code",
       "SHOW_TOPT_INFO": "Open your authenticatior app to get code",
       "USERNAME": "Username",
-      "USERNAME_ERROR": "Please enter your username."
+      "USERNAME_ERROR": "Please enter your username",
+      "WELCOME_BACK": "Welcome back!"
     },
     "NAVBAR_USER": {
       "MY_PROFILE": "My Profile",

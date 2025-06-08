@@ -166,7 +166,8 @@
       "SHOW_EMAIL_INFO": "Sprawdź swój email po jednorazowy kod",
       "SHOW_TOPT_INFO": "Otwórz swoją apkę autoryzacyjną aby dostać kod",
       "USERNAME": "Nazwa użytkownika",
-      "USERNAME_ERROR": "Proszę wprowadzić swoją nazwę użytkownika"
+      "USERNAME_ERROR": "Proszę wprowadzić swoją nazwę użytkownika",
+      "WELCOME_BACK": "Witaj z powrotem!"
     },
     "NAVBAR_USER": {
       "MY_PROFILE": "Mój profil",

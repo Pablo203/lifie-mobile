@@ -29,29 +29,31 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
         appBar: const NoLoginAppBar(),
         body: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                margin: const EdgeInsetsDirectional.only(
-                    start: 50, top: 5, end: 50, bottom: 35),
-                child: Image.asset('assets/img/logo.png'),
-              ),
-              Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      usernameField(),
-                      emailField(),
-                      passwordField(),
-                      passwordConfirmField(),
-                      registerButton(),
-                      loginRestoreButtons(),
-                    ],
-                  )),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  margin: const EdgeInsetsDirectional.only(
+                      start: 50, top: 5, end: 50, bottom: 35),
+                  child: Image.asset('assets/img/logo.png'),
+                ),
+                Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        usernameField(),
+                        emailField(),
+                        passwordField(),
+                        passwordConfirmField(),
+                        registerButton(),
+                        loginRestoreButtons(),
+                      ],
+                    )),
+              ],
+            ),
           ),
         ));
   }
