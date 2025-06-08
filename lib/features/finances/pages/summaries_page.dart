@@ -330,7 +330,7 @@ class _SummariesPageState extends State<SummariesPage>
         categoriesTabSelector(
             _expensesCategoryTabController, categoriesExpensesCurrencies),
         categoriesTabs(
-            _expensesCategoryTabController, categoriesExpensesCurrencies),
+            _expensesCategoryTabController, categoriesExpensesCurrencies, true),
         Text(
           context.tr('__COMPONENTS__.SUMMARIES.CATEGORIES_INCOMES_CHART'),
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -340,7 +340,7 @@ class _SummariesPageState extends State<SummariesPage>
         categoriesTabSelector(
             _incomesCategoryTabController, categoriesIncomesCurrencies),
         categoriesTabs(
-            _incomesCategoryTabController, categoriesIncomesCurrencies),
+            _incomesCategoryTabController, categoriesIncomesCurrencies, false),
       ],
     );
   }
@@ -679,8 +679,8 @@ class _SummariesPageState extends State<SummariesPage>
     );
   }
 
-  Widget categoriesTabs(
-      TabController tabController, List<String> currenciesList) {
+  Widget categoriesTabs(TabController tabController,
+      List<String> currenciesList, bool isExpenses) {
     if (currenciesList.isEmpty) {
       return Container();
     }
@@ -693,15 +693,29 @@ class _SummariesPageState extends State<SummariesPage>
                       child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      categoryTab(
-                          currency,
-                          SummaryChartModel(
-                              chartData: categoriesExpensesChartInfo,
-                              chartLabels: categoriesExpensesLegendLables,
-                              chartCurrencies: categoriesExpensesCurrencies)),
-                      categoryTabLegend(currency, categoriesExpensesChartInfo)
-                    ],
+                    children: isExpenses
+                        ? [
+                            categoryTab(
+                                currency,
+                                SummaryChartModel(
+                                    chartData: categoriesExpensesChartInfo,
+                                    chartLabels: categoriesExpensesLegendLables,
+                                    chartCurrencies:
+                                        categoriesExpensesCurrencies)),
+                            categoryTabLegend(
+                                currency, categoriesExpensesChartInfo)
+                          ]
+                        : [
+                            categoryTab(
+                                currency,
+                                SummaryChartModel(
+                                    chartData: categoriesIncomesChartInfo,
+                                    chartLabels: categoriesIncomesLegendLables,
+                                    chartCurrencies:
+                                        categoriesIncomesCurrencies)),
+                            categoryTabLegend(
+                                currency, categoriesIncomesChartInfo)
+                          ],
                   )))
               .toList(),
         ));
@@ -766,6 +780,9 @@ class _SummariesPageState extends State<SummariesPage>
   }
 
   Widget categoryTab(String currency, SummaryChartModel chartData) {
+    if (!chartData.chartData.containsKey(currency)) {
+      return Card();
+    }
     final summaryChartData = chartData.chartData[currency]!;
 
     double reservedSizeAmount = 50;
