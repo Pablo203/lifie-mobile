@@ -203,8 +203,10 @@
       "EMAIL_ERROR": "Proszę wprowadzić prawidłowy adres email",
       "EMAIL_SEND": "Wyślij email",
       "EMAIL_TO_SEND_LINK": "Wprowadź email na którego wyślemy maila z linkiem do zresetowania hasła",
+      "FORGOT_PASSWORD": "Zapomniałeś swojego hasła?",
       "LOG_INTO_ACCOUNT": "Zaloguj się do swojego konta",
       "REMINDED_PASSWORD": "Przypomniałeś sobie hasło?",
+      "RESET_IT_HERE": "Zresetuj je tutaj",
       "RESET_PASSWORD": "Resetuj hasło"
     },
     "REGISTER": {

@@ -22,28 +22,60 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     return Scaffold(
         appBar: const NoLoginAppBar(),
         body: Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                margin: const EdgeInsetsDirectional.only(
-                    start: 50, top: 5, end: 50, bottom: 35),
-                child: Image.asset('assets/img/logo.png'),
-              ),
-              Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      emailField(),
-                      restoreButton(),
-                      loginRegisterButtons()
-                    ],
-                  ))
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                logo(),
+                resetPasswordText(),
+                createYourAccountText(),
+                Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        emailField(),
+                        restoreButton(),
+                      ],
+                    )),
+                remindedPassword()
+              ],
+            ),
           ),
         ));
+  }
+
+  Widget logo() {
+    return Container(
+      margin: const EdgeInsetsDirectional.only(start: 75, end: 75, bottom: 20),
+      child: Image.asset('assets/img/logo.png'),
+    );
+  }
+
+  Widget resetPasswordText() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+            context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.FORGOT_PASSWORD'),
+            style: TextStyle(fontSize: 24)),
+      ],
+    );
+  }
+
+  Widget createYourAccountText() {
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+              context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.RESET_IT_HERE'),
+              style: TextStyle(fontSize: 14)),
+        ],
+      ),
+    );
   }
 
   emailField() {
@@ -55,16 +87,20 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.EMAIL'),
           enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
           ),
           focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide:
                 BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
           ),
           errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
           focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Colors.red, width: 2),
           ),
         ),
@@ -91,52 +127,73 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     );
   }
 
-  loginRegisterButtons() {
+  Widget remindedPassword() {
     return Container(
-      margin: const EdgeInsets.only(top: 15),
+      margin: EdgeInsets.only(top: 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Container(
-              margin: EdgeInsets.only(left: 16, right: 8),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    textStyle: const TextStyle(color: Colors.white)),
-                onPressed: () => context.go('/'),
-                child: Text(
-                  context.tr('__COMPONENTS__.LOGIN.LOGIN'),
-                ),
-              ),
+          Text(
+              '${context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.REMINDED_PASSWORD')}  '),
+          InkWell(
+            onTap: () => context.go('/'),
+            child: Text(
+              context
+                  .tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.LOG_INTO_ACCOUNT'),
+              style: TextStyle(color: const Color.fromARGB(255, 87, 154, 255)),
             ),
-          ),
-          Expanded(
-            child: Container(
-              margin: EdgeInsets.only(left: 8, right: 16),
-              child: TextButton(
-                style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    textStyle: const TextStyle(color: Colors.white)),
-                onPressed: () => context.go('/register'),
-                child: Text(
-                  context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
-                ),
-              ),
-            ),
-          ),
+          )
         ],
       ),
     );
   }
+
+  // loginRegisterButtons() {
+  //   return Container(
+  //     margin: const EdgeInsets.only(top: 15),
+  //     child: Row(
+  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //       children: [
+  //         Expanded(
+  //           child: Container(
+  //             margin: EdgeInsets.only(left: 16, right: 8),
+  //             child: TextButton(
+  //               style: TextButton.styleFrom(
+  //                   foregroundColor: Colors.white,
+  //                   backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+  //                   shape: RoundedRectangleBorder(
+  //                     borderRadius: BorderRadius.circular(6),
+  //                   ),
+  //                   textStyle: const TextStyle(color: Colors.white)),
+  //               onPressed: () => context.go('/'),
+  //               child: Text(
+  //                 context.tr('__COMPONENTS__.LOGIN.LOGIN'),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //         Expanded(
+  //           child: Container(
+  //             margin: EdgeInsets.only(left: 8, right: 16),
+  //             child: TextButton(
+  //               style: TextButton.styleFrom(
+  //                   foregroundColor: Colors.white,
+  //                   backgroundColor: const Color.fromARGB(255, 13, 110, 253),
+  //                   shape: RoundedRectangleBorder(
+  //                     borderRadius: BorderRadius.circular(6),
+  //                   ),
+  //                   textStyle: const TextStyle(color: Colors.white)),
+  //               onPressed: () => context.go('/register'),
+  //               child: Text(
+  //                 context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 
   void _restorePassword() {
     if (_emailController.text == '') {
