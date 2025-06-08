@@ -38,29 +38,30 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: const NoLoginAppBar(),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              logo(),
-              welcomeBackText(),
-              loginToAccountText(),
-              usernameField(),
-              passwordField(),
-              if (showOtpField) otpField(),
-              forgotPassword(),
-              loginButton(),
-              createAccount()
-            ],
+        body: Center(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                logo(),
+                welcomeBackText(),
+                loginToAccountText(),
+                usernameField(),
+                passwordField(),
+                if (showOtpField) otpField(),
+                forgotPassword(),
+                loginButton(),
+                createAccount()
+              ],
+            ),
           ),
         ));
   }
 
   Widget logo() {
     return Container(
-      margin: const EdgeInsetsDirectional.only(
-          start: 75, top: 85, end: 75, bottom: 20),
+      margin: const EdgeInsetsDirectional.only(start: 75, end: 75, bottom: 20),
       child: Image.asset('assets/img/logo.png'),
     );
   }

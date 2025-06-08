@@ -28,36 +28,37 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: const NoLoginAppBar(),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              logo(),
-              welcomeText(),
-              createYourAccountText(),
-              Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      usernameField(),
-                      emailField(),
-                      passwordField(),
-                      passwordConfirmField(),
-                      registerButton(),
-                    ],
-                  )),
-              alreadyHaveAccount()
-            ],
+        body: Center(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                logo(),
+                welcomeText(),
+                createYourAccountText(),
+                Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        usernameField(),
+                        emailField(),
+                        passwordField(),
+                        passwordConfirmField(),
+                        registerButton(),
+                      ],
+                    )),
+                alreadyHaveAccount()
+              ],
+            ),
           ),
         ));
   }
 
   Widget logo() {
     return Container(
-      margin: const EdgeInsetsDirectional.only(
-          start: 75, top: 85, end: 75, bottom: 20),
+      margin: const EdgeInsetsDirectional.only(start: 75, end: 75, bottom: 20),
       child: Image.asset('assets/img/logo.png'),
     );
   }
