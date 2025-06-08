@@ -148,53 +148,6 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
     );
   }
 
-  // loginRegisterButtons() {
-  //   return Container(
-  //     margin: const EdgeInsets.only(top: 15),
-  //     child: Row(
-  //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  //       children: [
-  //         Expanded(
-  //           child: Container(
-  //             margin: EdgeInsets.only(left: 16, right: 8),
-  //             child: TextButton(
-  //               style: TextButton.styleFrom(
-  //                   foregroundColor: Colors.white,
-  //                   backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-  //                   shape: RoundedRectangleBorder(
-  //                     borderRadius: BorderRadius.circular(6),
-  //                   ),
-  //                   textStyle: const TextStyle(color: Colors.white)),
-  //               onPressed: () => context.go('/'),
-  //               child: Text(
-  //                 context.tr('__COMPONENTS__.LOGIN.LOGIN'),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //         Expanded(
-  //           child: Container(
-  //             margin: EdgeInsets.only(left: 8, right: 16),
-  //             child: TextButton(
-  //               style: TextButton.styleFrom(
-  //                   foregroundColor: Colors.white,
-  //                   backgroundColor: const Color.fromARGB(255, 13, 110, 253),
-  //                   shape: RoundedRectangleBorder(
-  //                     borderRadius: BorderRadius.circular(6),
-  //                   ),
-  //                   textStyle: const TextStyle(color: Colors.white)),
-  //               onPressed: () => context.go('/register'),
-  //               child: Text(
-  //                 context.tr('__COMPONENTS__.LOGIN.CREATE_ACCOUNT'),
-  //               ),
-  //             ),
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
-
   void _restorePassword() {
     if (_emailController.text == '') {
       showSnackbar(
