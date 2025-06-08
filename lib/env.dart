@@ -1,2 +1,2 @@
-bool isDevMode = false;
+bool isDevMode = true;
 bool isProdMode = true;
