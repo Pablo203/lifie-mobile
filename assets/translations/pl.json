@@ -376,9 +376,13 @@
   },
   "__DETAILS__": {
     "ACCOUNT": {
+      "EXPENSES": "Wydatki",
       "EXPENSES_MONTH": "Wydatki w tym miesiącu dla konta ",
+      "INCOMES": "Przychody",
       "INCOMES_MONTH": "Przychody w tym miesiącu dla konta",
-      "STATE": "Stan konta "
+      "NO_TRANSFERS": "Brak transferów",
+      "STATE": "Stan",
+      "TRANSFERS": "Transfery"
     },
     "BUDGET": {
       "BUDGET_AMOUNT": "Budżet na ten miesiąc",

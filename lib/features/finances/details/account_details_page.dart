@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/data/repositories/details/details_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/accounts_transfer_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
 import 'package:lifie_mobile/features/finances/views/details_expenses_list.dart';
@@ -36,6 +37,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
   double accountPercentageIncomes = 0.0;
   String remainingAccountsName = '';
   String accountName = '';
+  List<String> accountColor = [];
 
   bool isLoading = true;
   String? error;
@@ -48,6 +50,8 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
 
   Map<String, String> expensesCategoryColor = {};
   Map<String, String> incomesCategoryColor = {};
+
+  dynamic accountsTransferData;
 
   DateTime? startDate;
   DateTime? endDate;
@@ -64,6 +68,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
     if (widget.objectID != null) {
       getAccountDetails();
       getAccount();
+      getAccountsTransfers();
     }
     isLoading = false;
   }
@@ -90,6 +95,22 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
     }
   }
 
+  Future<void> getAccountsTransfers() async {
+    final now = DateTime.now();
+    startDate = DateTime(now.year, now.month, 1);
+    endDate = DateTime(now.year, now.month + 1, 0);
+
+    final response = await FinancesAccountsTransferRepository(context)
+        .getAccountsTransfers(startDate, endDate);
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      setState(() {
+        accountsTransferData = data['data'];
+      });
+    }
+  }
+
   Future<void> getAccount() async {
     List<dynamic> expensesData = [];
     List<String> expensesCategoriesData = [];
@@ -100,12 +121,17 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         .getEditObjectByID(URLS.finances.accounts.byID, widget.objectID!);
 
     if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      final accountNameData = data['data'][0]['name'];
+      final data = json.decode(response.body)['data'][0];
+      final accountNameData = data['name'];
+      String dataColor = data['color'];
+      dataColor = dataColor.replaceAll(' ', '');
+      dataColor = dataColor.substring(4, dataColor.length - 1);
+      final List<String> rgb = dataColor.split(',');
 
       if (!context.mounted) {
         setState(() {
           accountName = accountNameData;
+          accountColor = rgb;
         });
         return;
       }
@@ -139,6 +165,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
       if (!context.mounted) {
         setState(() {
           accountName = accountNameData;
+          accountColor = rgb;
           expenses = expensesData;
           expensesCategories = expensesCategoriesData;
         });
@@ -173,6 +200,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
 
       setState(() {
         accountName = accountNameData;
+        accountColor = rgb;
         expenses = expensesData;
         expensesCategories = expensesCategoriesData;
         incomes = incomesData;
@@ -207,131 +235,358 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
             },
             child: Icon(Icons.arrow_back),
           ),
-          accountExpensesCard(),
-          accountStateCard(),
-          accountIncomesCard(),
-          tabSelector(),
-          tabs()
+          accountInfoCard(),
+          accountInformations(),
+          accountCharts(),
+          accountTransfers(),
         ],
       ),
     );
   }
 
-  tabSelector() {
+  accountInfoCard() {
+    TextDecoration textDecor = TextDecoration.none;
+    Color textDecorColor = Color.fromARGB(0, 0, 0, 0);
+    if (accountColor.isNotEmpty) {
+      textDecor = TextDecoration.underline;
+      textDecorColor = Color.fromARGB(255, int.parse(accountColor[0]),
+          int.parse(accountColor[1]), int.parse(accountColor[2]));
+    }
+
+    return Center(
+      child: Text(
+        accountName,
+        style: TextStyle(
+            decoration: textDecor,
+            decorationColor: textDecorColor,
+            fontSize: 28,
+            decorationThickness: 2.5),
+      ),
+    );
+  }
+
+  accountInformations() {
     return Container(
-      padding: EdgeInsets.only(left: 16, right: 16, bottom: 16),
-      child: TabBar(
-          controller: _tabController,
-          tabs: [Tab(text: 'Expenses'), Tab(text: 'Incomes')]),
-    );
-  }
-
-  tabs() {
-    return SizedBox(
-      height: 300,
-      child: TabBarView(
-        controller: _tabController,
-        children: [
-          accountExpensesTab(),
-          accountIncomesTab(),
-        ],
-      ),
-    );
-  }
-
-  void _openExpensesIconButtonPressed() {
-    showModalBottomSheet(
-        context: context,
-        isScrollControlled: true,
-        builder: (ctx) => DetailsExpensesList(
-              totalExpenses: accountExpenses.toString(),
-              expenses: expenses,
-              expensesCategories: expensesCategories,
-              categoryColor: expensesCategoryColor,
-            ));
-  }
-
-  Widget expensesList() {
-    return InkWell(
-      onTap: _openExpensesIconButtonPressed,
+      margin: EdgeInsets.only(top: 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.menu),
-          SizedBox(
-            height: 50,
-            width: 150,
-            child: Container(
-              margin: EdgeInsets.all(8),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: Colors.lightGreen),
-              child: Text(accountExpenses.toString(),
-                  style: TextStyle(fontSize: 18)),
-            ),
-          ),
-          Icon(Icons.menu),
-        ],
-      ),
-    );
-  }
-
-  Widget accountExpensesTab() {
-    return Container(
-      height: 300,
-      padding: EdgeInsets.only(left: 8, right: 8, bottom: 8),
-      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Expanded(
+            child: Card(
+              elevation: 3,
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: Colors.red, width: 2))),
+                    ),
+                    Text(
+                      context.tr('__DETAILS__.ACCOUNT.EXPENSES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      accountExpenses.toString(),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Card(
+              elevation: 3,
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: Colors.green, width: 2))),
+                    ),
+                    Text(
+                      context.tr('__DETAILS__.ACCOUNT.INCOMES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      accountIncomes.toString(),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Card(
+              elevation: 3,
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: Colors.lightBlue, width: 2))),
+                    ),
+                    Text(
+                      context.tr('__DETAILS__.ACCOUNT.STATE'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      accountState.toString(),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  accountCharts() {
+    return Container(
+      margin: EdgeInsets.only(top: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Card(
+              child: Column(
+                children: [
+                  Text(context.tr('__DETAILS__.ACCOUNT.EXPENSES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  SizedBox(
+                    height: 200,
+                    child: Container(
+                      margin: EdgeInsets.all(8),
+                      child: PieChart(
+                        PieChartData(sections: _getExpenseSections()),
+                        duration: Duration(milliseconds: 150),
+                        curve: Curves.linear,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 15,
+                        margin: EdgeInsets.only(right: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text(utf8.decode(accountName.codeUnits)),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 15,
+                        margin: EdgeInsets.only(right: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text(utf8.decode(remainingAccountsName.codeUnits)),
+                    ],
+                  ),
+                  SizedBox(height: 8),
+                  expensesList(),
+                ],
+              ),
+            ),
+          ),
+          Expanded(
+            child: Card(
+              child: Column(
+                children: [
+                  Text(context.tr('__DETAILS__.ACCOUNT.INCOMES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  SizedBox(
+                    height: 200,
+                    child: Container(
+                      margin: EdgeInsets.all(8),
+                      child: PieChart(
+                        PieChartData(sections: _getIncomeSections()),
+                        duration: Duration(milliseconds: 150),
+                        curve: Curves.linear,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 15,
+                        margin: EdgeInsets.only(right: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text(utf8.decode(accountName.codeUnits)),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 15,
+                        margin: EdgeInsets.only(right: 4),
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text(utf8.decode(remainingAccountsName.codeUnits)),
+                    ],
+                  ),
+                  SizedBox(height: 8),
+                  incomesList(),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  List<Widget> getAccountsTransfersData() {
+    List<Widget> elements = [];
+    for (final row in accountsTransferData) {
+      if (row['from_account'] == accountName ||
+          row['to_account'] == accountName) {
+        final fromCurrency =
+            utf8.decode(row['from_account_currency'].toString().codeUnits);
+        final toCurrency =
+            utf8.decode(row['to_account_currency'].toString().codeUnits);
+
+        Widget arrowElement = Row();
+
+        if (fromCurrency == toCurrency) {
+          arrowElement = Row(
+            children: [
+              Row(
+                children: [
+                  Text(row['amount_from'].toString()),
+                  SizedBox(width: 2),
+                  Text(fromCurrency)
+                ],
+              ),
+              SizedBox(width: 4),
+              Icon(Icons.arrow_forward),
+              SizedBox(width: 4),
+              Row(
+                children: [
+                  Text(row['amount_from'].toString()),
+                  SizedBox(width: 2),
+                  Text(fromCurrency)
+                ],
+              ),
+            ],
+          );
+        } else {
+          arrowElement = Expanded(
             child: Row(
               children: [
-                Expanded(
-                  child: PieChart(
-                    PieChartData(sections: _getExpenseSections()),
-                    duration: Duration(milliseconds: 150),
-                    curve: Curves.linear,
-                  ),
-                ),
-                SizedBox(width: 8),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 4,
-                          height: 15,
-                          margin: EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.red,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        Text(utf8.decode(accountName.codeUnits)),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Container(
-                          width: 4,
-                          height: 15,
-                          margin: EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.grey,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        Text(utf8.decode(remainingAccountsName.codeUnits)),
-                      ],
-                    ),
+                    Text(row['amount_from'].toString()),
+                    SizedBox(width: 2),
+                    Text(fromCurrency)
+                  ],
+                ),
+                Icon(Icons.arrow_forward),
+                Row(
+                  children: [
+                    Text(row['amount_to'].toString()),
+                    SizedBox(width: 2),
+                    Text(toCurrency)
                   ],
                 ),
               ],
             ),
-          ),
-          SizedBox(height: 8),
-          expensesList(),
-        ],
+          );
+        }
+
+        elements.add(Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Expanded(
+                child: Text(
+              utf8.decode(row['from_account'].toString().codeUnits),
+              textAlign: TextAlign.center,
+            )),
+            arrowElement,
+            Expanded(
+                child: Text(
+              utf8.decode(row['to_account'].toString().codeUnits),
+              textAlign: TextAlign.center,
+            ))
+          ],
+        ));
+      }
+    }
+
+    return elements.isEmpty
+        ? [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('__DETAILS__.ACCOUNT.NO_TRANSFERS'),
+              ],
+            )
+          ]
+        : elements;
+  }
+
+  Widget accountTransfers() {
+    return Card(
+      elevation: 2,
+      child: Container(
+        margin: EdgeInsets.all(8),
+        child: Column(
+          children: [
+            Text(context.tr('__DETAILS__.ACCOUNT.TRANSFERS'),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            ...(accountsTransferData == null
+                ? [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('__DETAILS__.ACCOUNT.NO_TRANSFERS'),
+                      ],
+                    )
+                  ]
+                : getAccountsTransfersData()),
+          ],
+        ),
       ),
     );
   }
@@ -342,7 +597,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.red,
         value: accountPercentageExpenses,
         title: accountPercentageExpenses.toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -353,7 +608,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.grey,
         value: 100 - accountPercentageExpenses,
         title: (100 - accountPercentageExpenses).toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -385,7 +640,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
           Icon(Icons.menu),
           SizedBox(
             height: 50,
-            width: 150,
+            width: 120,
             child: Container(
               margin: EdgeInsets.all(8),
               alignment: Alignment.center,
@@ -400,76 +655,13 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
     );
   }
 
-  Widget accountIncomesTab() {
-    return Container(
-      height: 300,
-      padding: EdgeInsets.only(left: 8, right: 8, bottom: 8),
-      child: Column(
-        children: [
-          Expanded(
-            child: Row(
-              children: [
-                Expanded(
-                  child: PieChart(
-                    PieChartData(sections: _getIncomeSections()),
-                    duration: Duration(milliseconds: 150),
-                    curve: Curves.linear,
-                  ),
-                ),
-                SizedBox(
-                  width: 8,
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 4,
-                          height: 15,
-                          margin: EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.green,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        Text(utf8.decode(accountName.codeUnits)),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Container(
-                          width: 4,
-                          height: 15,
-                          margin: EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: Colors.grey,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        Text(utf8.decode(remainingAccountsName.codeUnits)),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          SizedBox(height: 8),
-          incomesList(),
-        ],
-      ),
-    );
-  }
-
   List<PieChartSectionData> _getIncomeSections() {
     List<PieChartSectionData> sections = [
       PieChartSectionData(
         color: Colors.green,
         value: accountPercentageIncomes,
         title: accountPercentageIncomes.toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -480,7 +672,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         color: Colors.grey,
         value: 100 - accountPercentageIncomes,
         title: (100 - accountPercentageIncomes).toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -491,95 +683,38 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
     return sections;
   }
 
-  accountExpensesCard() {
-    return Card(
-      elevation: 3,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                decoration: const BoxDecoration(
-                    color: Color.fromARGB(255, 255, 187, 183),
-                    borderRadius: BorderRadius.all(Radius.circular(50))),
-                child: const Icon(Icons.attach_money,
-                    size: 40, color: Color.fromARGB(255, 144, 41, 34)),
-              ),
-              title: Text(
-                context.tr('__DETAILS__.ACCOUNT.EXPENSES_MONTH'),
-                style: TextStyle(fontSize: 18),
-              ),
-              subtitle: Text(
-                accountExpenses.toString(),
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+  void _openExpensesIconButtonPressed() {
+    showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        builder: (ctx) => DetailsExpensesList(
+              totalExpenses: accountExpenses.toString(),
+              expenses: expenses,
+              expensesCategories: expensesCategories,
+              categoryColor: expensesCategoryColor,
+            ));
   }
 
-  accountStateCard() {
-    return Card(
-      elevation: 3,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                decoration: const BoxDecoration(
-                    color: Color.fromARGB(255, 183, 229, 255),
-                    borderRadius: BorderRadius.all(Radius.circular(50))),
-                child: const Icon(Icons.attach_money,
-                    size: 40, color: Color.fromARGB(255, 25, 112, 184)),
-              ),
-              title: Text(
-                context.tr('__DETAILS__.ACCOUNT.STATE'),
-                style: TextStyle(fontSize: 18),
-              ),
-              subtitle: Text(
-                accountState.toString(),
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
+  Widget expensesList() {
+    return InkWell(
+      onTap: _openExpensesIconButtonPressed,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.menu),
+          SizedBox(
+            height: 50,
+            width: 120,
+            child: Container(
+              margin: EdgeInsets.all(8),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: Colors.lightGreen),
+              child: Text(accountExpenses.toString(),
+                  style: TextStyle(fontSize: 18)),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  accountIncomesCard() {
-    return Card(
-      elevation: 3,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                decoration: const BoxDecoration(
-                    color: Color.fromARGB(255, 183, 255, 190),
-                    borderRadius: BorderRadius.all(Radius.circular(50))),
-                child: const Icon(Icons.attach_money,
-                    size: 40, color: Color.fromARGB(255, 41, 131, 44)),
-              ),
-              title: Text(
-                context.tr('__DETAILS__.ACCOUNT.INCOMES_MONTH'),
-                style: TextStyle(fontSize: 18),
-              ),
-              subtitle: Text(
-                accountIncomes.toString(),
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ),
-          ],
-        ),
+          ),
+          Icon(Icons.menu),
+        ],
       ),
     );
   }
