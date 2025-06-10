@@ -141,6 +141,11 @@
       "BAR_CHART": "Wykres słupkowy",
       "DONUT_CHART": "Wykres kołowy"
     },
+    "FINANCES": {
+      "ACCOUNTS": {
+        "EXCLUDED_FROM_BALANCE": "Wyłączono z całkowitego balansu"
+      }
+    },
     "GENERAL_DASHBOARD": {
       "EXPENSES": "Wydatki",
       "FINANCES": "Finanse",

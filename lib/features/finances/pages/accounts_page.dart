@@ -98,6 +98,7 @@ class _AccountsPageState extends State<AccountsPage> {
   }
 
   Widget accountCard(account) {
+    print(account);
     final String color = account['color'];
     final List<String> rgb = color.substring(4, color.length - 1).split(', ');
     final String accountID = account['id'];
@@ -152,7 +153,7 @@ class _AccountsPageState extends State<AccountsPage> {
             children: [
               Container(
                 width: 4,
-                height: 40,
+                height: 64,
                 decoration: BoxDecoration(
                   color: Color.fromARGB(255, int.parse(rgb[0]),
                       int.parse(rgb[1]), int.parse(rgb[2])),
@@ -165,7 +166,7 @@ class _AccountsPageState extends State<AccountsPage> {
                       borderRadius: BorderRadius.all(Radius.circular(50))),
                   child: Text(currencySymbol,
                       style: TextStyle(
-                          fontSize: 28, fontWeight: FontWeight.w500))),
+                          fontSize: 32, fontWeight: FontWeight.w500))),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,10 +177,25 @@ class _AccountsPageState extends State<AccountsPage> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
+                    Row(
+                      children: [
+                        Text(context.tr(
+                            '__COMPONENTS__.FINANCES.ACCOUNTS.EXCLUDED_FROM_BALANCE')),
+                        Icon(
+                          account['exclude_from_total_balance']
+                              ? Icons.check
+                              : Icons.close,
+                          color: account['exclude_from_total_balance']
+                              ? Colors.green
+                              : Colors.red,
+                          size: 20,
+                        )
+                      ],
+                    ),
                     Text(
                       '${double.parse(account['state'].toString()).toStringAsFixed(2)} ${utf8.decode(account['currencySymbol'].codeUnits)}',
                       style: const TextStyle(fontSize: 14),
-                    )
+                    ),
                   ],
                 ),
               ),
