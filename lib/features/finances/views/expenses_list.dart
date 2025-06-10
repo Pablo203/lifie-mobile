@@ -83,8 +83,17 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
 
   List<Widget> getExpensesList(BuildContext context) {
     final Map<String, List<Widget>> categoryExpenses = {};
+    final Map<String, double> categoryTotalExpenses = {};
 
     for (final expense in widget.expenses) {
+      double numberAmount = 0;
+      String stringAmount = expense['amount'].toString();
+      if (stringAmount.contains((' '))) {
+        numberAmount = double.tryParse(stringAmount.split(' ')[0])!;
+      } else {
+        numberAmount = double.tryParse(stringAmount)!;
+      }
+
       final expenseID = expense['id'];
       final listTileElement = ListTile(
         tileColor: vs.objID.contains(expenseID)
@@ -140,12 +149,16 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
 
       if (categoryExpenses.containsKey(expense['category'])) {
         categoryExpenses[expense['category']]?.add(listTileElement);
+        categoryTotalExpenses[expense['category']] =
+            categoryTotalExpenses[expense['category']]! + numberAmount;
       } else {
         categoryExpenses[expense['category']] = [listTileElement];
+        categoryTotalExpenses[expense['category']] = numberAmount;
       }
     }
 
     final List<Widget> categoriesExpenses = [];
+    print(categoryTotalExpenses);
 
     for (final category in widget.expensesCategories) {
       final String color = widget.categoryColor[category] as String;
