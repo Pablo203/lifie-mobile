@@ -68,7 +68,7 @@ class _DetailsExpensesListState extends State<DetailsExpensesList> {
     for (final expense in widget.expenses) {
       final listTileElement = ListTile(
         title: Text(utf8.decode(expense['description'].toString().codeUnits)),
-        subtitle: Text(expense['amount'].toString()),
+        subtitle: Text(utf8.decode(expense['amount'].toString().codeUnits)),
       );
 
       if (categoryExpenses.containsKey(expense['category'])) {

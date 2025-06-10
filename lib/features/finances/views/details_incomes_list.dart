@@ -68,7 +68,7 @@ class _DetailsIncomesListState extends State<DetailsIncomesList> {
     for (final income in widget.incomes) {
       final listTileElement = ListTile(
         title: Text(utf8.decode(income['description'].toString().codeUnits)),
-        subtitle: Text(income['amount'].toString()),
+        subtitle: Text(utf8.decode(income['amount'].toString().codeUnits)),
       );
 
       if (categoryIncomes.containsKey(income['category'])) {

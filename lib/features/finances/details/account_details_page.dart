@@ -255,7 +255,8 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
 
     return Center(
       child: Text(
-        accountName,
+        utf8.decode(accountName.codeUnits),
+        textAlign: TextAlign.center,
         style: TextStyle(
             decoration: textDecor,
             decorationColor: textDecorColor,
@@ -290,7 +291,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      accountExpenses.toString(),
+                      accountExpenses.toStringAsFixed(2),
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w400),
                     ),
@@ -318,7 +319,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      accountIncomes.toString(),
+                      accountIncomes.toStringAsFixed(2),
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w400),
                     ),
@@ -347,7 +348,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      accountState.toString(),
+                      accountState.toStringAsFixed(2),
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w400),
                     ),
@@ -389,22 +390,31 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                     children: [
                       Container(
                         width: 4,
-                        height: 15,
-                        margin: EdgeInsets.only(right: 4),
+                        height: 16 *
+                            ((utf8.decode(accountName.codeUnits).length / 19) <
+                                    1
+                                ? 1
+                                : utf8.decode(accountName.codeUnits).length /
+                                    19),
+                        margin: EdgeInsets.only(right: 4, left: 8),
                         decoration: BoxDecoration(
                           color: Colors.red,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
-                      Text(utf8.decode(accountName.codeUnits)),
+                      Expanded(
+                        child: Text(
+                          utf8.decode(accountName.codeUnits),
+                        ),
+                      ),
                     ],
                   ),
                   Row(
                     children: [
                       Container(
                         width: 4,
-                        height: 15,
-                        margin: EdgeInsets.only(right: 4),
+                        height: 16,
+                        margin: EdgeInsets.only(right: 4, left: 8),
                         decoration: BoxDecoration(
                           color: Colors.grey,
                           borderRadius: BorderRadius.circular(2),
@@ -442,14 +452,23 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                     children: [
                       Container(
                         width: 4,
-                        height: 15,
-                        margin: EdgeInsets.only(right: 4),
+                        height: 16 *
+                            ((utf8.decode(accountName.codeUnits).length / 19) <
+                                    1
+                                ? 1
+                                : utf8.decode(accountName.codeUnits).length /
+                                    19),
+                        margin: EdgeInsets.only(right: 4, left: 8),
                         decoration: BoxDecoration(
                           color: Colors.green,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
-                      Text(utf8.decode(accountName.codeUnits)),
+                      Expanded(
+                        child: Text(
+                          utf8.decode(accountName.codeUnits),
+                        ),
+                      ),
                     ],
                   ),
                   Row(
@@ -457,7 +476,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                       Container(
                         width: 4,
                         height: 15,
-                        margin: EdgeInsets.only(right: 4),
+                        margin: EdgeInsets.only(right: 4, left: 8),
                         decoration: BoxDecoration(
                           color: Colors.grey,
                           borderRadius: BorderRadius.circular(2),
@@ -494,7 +513,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
             children: [
               Row(
                 children: [
-                  Text(row['amount_from'].toString()),
+                  Text(row['amount_from'].toStringAsFixed(2)),
                   SizedBox(width: 2),
                   Text(fromCurrency)
                 ],
@@ -504,7 +523,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
               SizedBox(width: 4),
               Row(
                 children: [
-                  Text(row['amount_from'].toString()),
+                  Text(row['amount_from'].toStringAsFixed(2)),
                   SizedBox(width: 2),
                   Text(fromCurrency)
                 ],
@@ -517,7 +536,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
               children: [
                 Row(
                   children: [
-                    Text(row['amount_from'].toString()),
+                    Text(row['amount_from'].toStringAsFixed(2)),
                     SizedBox(width: 2),
                     Text(fromCurrency)
                   ],
@@ -525,7 +544,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                 Icon(Icons.arrow_forward),
                 Row(
                   children: [
-                    Text(row['amount_to'].toString()),
+                    Text(row['amount_to'].toStringAsFixed(2)),
                     SizedBox(width: 2),
                     Text(toCurrency)
                   ],
