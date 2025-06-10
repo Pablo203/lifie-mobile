@@ -361,6 +361,7 @@ class _EditWidgetState extends State<EditWidget> {
         });
       }
     } else {
+      value = value.replaceAll(',', '.');
       setState(() {
         _controllers[fieldName]!.text = value;
       });
