@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
+import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/data/repositories/details/details_repository.dart';
 import 'package:lifie_mobile/data/repositories/finances/budget_repository.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
@@ -27,6 +28,8 @@ class _BudgetDetailsPageState extends State<BudgetDetailsPage> {
   List<dynamic> budgetHistoryRecords = [];
   bool isLoading = true;
   String? error;
+  Color categoryColor = Colors.transparent;
+  String categoryName = '';
 
   @override
   void initState() {
@@ -46,6 +49,8 @@ class _BudgetDetailsPageState extends State<BudgetDetailsPage> {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
+      Color catColor = Colors.transparent;
+      String catName = '';
 
       budgetCategoryID = data['data'][0]['category'];
       if (pageContext.mounted) {
@@ -53,12 +58,30 @@ class _BudgetDetailsPageState extends State<BudgetDetailsPage> {
             .finances
             .expense
             .getTotalExpensesForMonthByCategoryRequest(budgetCategoryID);
+        final categoryResponse = await Api(context: pageContext)
+            .getEditObjectByID(URLS.finances.categories.byID, budgetCategoryID);
+
+        if (categoryResponse.statusCode == 200) {
+          final categoryData = json.decode(categoryResponse.body);
+
+          catName = categoryData['data'][0]['name'];
+          String dataColor = categoryData['data'][0]['color'];
+          dataColor = dataColor.replaceAll(' ', '');
+          dataColor = dataColor.substring(4, dataColor.length - 1);
+          final List<String> rgb = dataColor.split(',');
+
+          catColor = Color.fromARGB(
+              255, int.parse(rgb[0]), int.parse(rgb[1]), int.parse(rgb[2]));
+        }
+
         if (expensesResponse.statusCode == 200) {
           final expensesData = json.decode(expensesResponse.body);
 
           setState(() {
             expensesForMonth = double.tryParse(
                 expensesData['data']['total_expenses'].toString())!;
+            categoryName = catName;
+            categoryColor = catColor;
           });
         }
       }
@@ -93,10 +116,10 @@ class _BudgetDetailsPageState extends State<BudgetDetailsPage> {
                 ? const CircularProgressIndicator()
                 : error != null
                     ? Text(error!)
-                    : financesBudgetHistory()));
+                    : financesBudgetDetails()));
   }
 
-  financesBudgetHistory() {
+  financesBudgetDetails() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -106,76 +129,81 @@ class _BudgetDetailsPageState extends State<BudgetDetailsPage> {
           },
           child: Icon(Icons.arrow_back),
         ),
-        Card(
-          elevation: 3,
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              children: [
-                ListTile(
-                  leading: Container(
-                    decoration: const BoxDecoration(
-                        color: Color.fromARGB(255, 183, 229, 255),
-                        borderRadius: BorderRadius.all(Radius.circular(50))),
-                    child: const Icon(Icons.attach_money,
-                        size: 40, color: Color.fromARGB(255, 25, 112, 184)),
-                  ),
-                  title: Text(
-                    context.tr('__DETAILS__.BUDGET.BUDGET_AMOUNT'),
-                    style: TextStyle(fontSize: 20),
-                  ),
-                  subtitle: Text(
-                    budgetForMonth.toString(),
-                    style: const TextStyle(
-                        fontSize: 17, fontWeight: FontWeight.w500),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Card(
-          elevation: 3,
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              children: [
-                ListTile(
-                  leading: Container(
-                    decoration: const BoxDecoration(
-                        color: Color.fromARGB(255, 255, 187, 183),
-                        borderRadius: BorderRadius.all(Radius.circular(50))),
-                    child: const Icon(Icons.attach_money,
-                        size: 40, color: Color.fromARGB(255, 144, 41, 34)),
-                  ),
-                  title: Text(
-                    context.tr('__DETAILS__.BUDGET.EXPENSES_MONTH'),
-                    style: TextStyle(fontSize: 20),
-                  ),
-                  subtitle: Text(
-                    expensesForMonth.toString(),
-                    style: const TextStyle(
-                        fontSize: 17, fontWeight: FontWeight.w500),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.only(top: 8, left: 12, bottom: 4),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.BUDGET_HISTORY'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        Expanded(
-            child: ListView(
-          children: [
-            ...budgetHistoryRecords
-                .map((budgetHistory) => budgetHistoryCard(budgetHistory))
-          ],
-        ))
+        budgetHistoryCategoryInfo(),
+        budgetProgressInfo(),
+        budgetProgress(),
+        ...budgetHistory()
       ],
     );
+  }
+
+  budgetHistoryCategoryInfo() {
+    return Center(
+      child: Text(
+        utf8.decode(categoryName.codeUnits),
+        textAlign: TextAlign.center,
+        style: TextStyle(
+            decoration: TextDecoration.underline,
+            decorationColor: categoryColor,
+            fontSize: 32,
+            decorationThickness: 2.5),
+      ),
+    );
+  }
+
+  budgetProgressInfo() {
+    return Container(
+      margin: EdgeInsets.only(top: 16),
+      child: Center(
+        child: Text(
+            '${expensesForMonth.toString()} / ${budgetForMonth.toString()}',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+      ),
+    );
+  }
+
+  budgetProgress() {
+    MaterialColor color;
+    double progress =
+        double.parse((expensesForMonth / budgetForMonth).toStringAsFixed(2));
+
+    if (progress.isNaN) {
+      progress = 0;
+    }
+    if (progress >= 1.0) {
+      color = Colors.red;
+    } else if (progress >= 0.66) {
+      color = Colors.amber;
+    } else if (progress >= 0.33) {
+      color = Colors.blue;
+    } else {
+      color = Colors.green;
+    }
+    return Container(
+        margin: EdgeInsets.only(left: 32, right: 32),
+        child: LinearProgressIndicator(
+          value: progress,
+          color: color,
+          minHeight: 15,
+          borderRadius: BorderRadius.all(Radius.circular(32)),
+        ));
+  }
+
+  List<Widget> budgetHistory() {
+    return [
+      Container(
+        padding: const EdgeInsets.only(top: 8, left: 12, bottom: 4),
+        child: Text(context.tr('__DATAGRIDS__.NAMES.BUDGET_HISTORY'),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+      ),
+      Expanded(
+          child: ListView(
+        children: [
+          ...budgetHistoryRecords
+              .map((budgetHistory) => budgetHistoryCard(budgetHistory))
+        ],
+      ))
+    ];
   }
 
   budgetHistoryCard(budgetHistory) {
