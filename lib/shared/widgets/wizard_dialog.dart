@@ -47,7 +47,7 @@ class _WizardDialogState extends State<WizardDialog> {
     });
   }
 
-  void _onInput(String fieldName, String value) {
+  void _onInput(String fieldName, String value, String fieldType) {
     if (value.isEmpty) {
       setState(() {
         _formData[fieldName] = '';
@@ -99,6 +99,9 @@ class _WizardDialogState extends State<WizardDialog> {
           });
         }
       } else {
+        if (fieldType == 'number') {
+          value = value.replaceAll(',', '.');
+        }
         setState(() {
           _formData[fieldName] = value;
         });
@@ -366,7 +369,7 @@ class _WizardDialogState extends State<WizardDialog> {
       ),
       validator: validateInteger,
       keyboardType: TextInputType.number,
-      onChanged: (value) => _onInput(field.name, value),
+      onChanged: (value) => _onInput(field.name, value, field.type),
       onEditingComplete: () => _onBlur(field.name),
     );
   }
@@ -398,7 +401,7 @@ class _WizardDialogState extends State<WizardDialog> {
       ),
       validator: validateDecimal,
       keyboardType: TextInputType.numberWithOptions(decimal: true),
-      onChanged: (value) => _onInput(field.name, value),
+      onChanged: (value) => _onInput(field.name, value, field.type),
       onEditingComplete: () => _onBlur(field.name),
     );
   }
