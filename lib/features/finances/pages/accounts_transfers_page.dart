@@ -174,12 +174,24 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
         },
         child: Container(
           padding: EdgeInsets.all(8),
-          child: Row(
+          child: Column(
             children: [
-              SizedBox(
-                  width: 80,
-                  child:
-                      accountsTransfer['amount_to'].toStringAsFixed(2) == '0.00'
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    accountsTransfer['date_of_transfer'],
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 8)
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Container(
+                      child: accountsTransfer['amount_to'].toStringAsFixed(2) ==
+                              '0.00'
                           ? Center(
                               child: Text(
                                 '${accountsTransfer['amount_from'].toStringAsFixed(2)} ${accountsTransfer['from_account_currency'] != null ? utf8.decode(accountsTransfer['from_account_currency'].codeUnits) : ''}',
@@ -199,51 +211,57 @@ class _AccountsTransfersPageState extends State<AccountsTransfersPage> {
                                 ),
                               ],
                             )),
-              Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      utf8.decode(accountsTransfer['from_account']
-                          .toString()
-                          .codeUnits),
-                      style: const TextStyle(fontSize: 16),
-                      maxLines: 5,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
+                  Expanded(
+                    child: Container(
+                      margin: EdgeInsets.only(left: 8, right: 8),
+                      child: Column(
+                        children: [
+                          Text(
+                            utf8.decode(accountsTransfer['from_account']
+                                .toString()
+                                .codeUnits),
+                            style: const TextStyle(fontSize: 16),
+                            maxLines: 5,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                          ),
+                          Icon(Icons.arrow_downward),
+                          Text(
+                            utf8.decode(accountsTransfer['to_account']
+                                .toString()
+                                .codeUnits),
+                            style: const TextStyle(fontSize: 16),
+                            maxLines: 5,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
                     ),
-                    Icon(Icons.arrow_downward),
-                    Text(
-                      utf8.decode(
-                          accountsTransfer['to_account'].toString().codeUnits),
-                      style: const TextStyle(fontSize: 16),
-                      maxLines: 5,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                  final response =
-                      await FinancesAccountsTransferRepository(context)
-                          .deleteAccountsTransfer(accountsTransfer['id']);
+                  ),
+                  ElevatedButton(
+                    onPressed: () async {
+                      final response =
+                          await FinancesAccountsTransferRepository(context)
+                              .deleteAccountsTransfer(accountsTransfer['id']);
 
-                  if (response) {
-                    await getAccountsTransfers();
-                  }
-                },
-                child: Row(
-                  children: [
-                    const Icon(Icons.delete_outline, color: Colors.red),
-                    const SizedBox(width: 8),
-                    Text(
-                      context.tr('__COMPONENTS__.DATAGRID.DELETE'),
-                      style: const TextStyle(color: Colors.red),
+                      if (response) {
+                        await getAccountsTransfers();
+                      }
+                    },
+                    child: Row(
+                      children: [
+                        const Icon(Icons.delete_outline, color: Colors.red),
+                        const SizedBox(width: 8),
+                        Text(
+                          context.tr('__COMPONENTS__.DATAGRID.DELETE'),
+                          style: const TextStyle(color: Colors.red),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              )
+                  )
+                ],
+              ),
             ],
           ),
         ),
