@@ -7,6 +7,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/data/repositories/details/details_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
+import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
+import 'package:lifie_mobile/features/finances/views/details_category_expenses_list.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
 class CategoryDetailsPage extends StatefulWidget {
@@ -21,9 +24,7 @@ class CategoryDetailsPage extends StatefulWidget {
   State<CategoryDetailsPage> createState() => _CategoryDetailsPageState();
 }
 
-class _CategoryDetailsPageState extends State<CategoryDetailsPage>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+class _CategoryDetailsPageState extends State<CategoryDetailsPage> {
   double categoryExpenses = 0.0;
   double categoryIncomes = 0.0;
 
@@ -31,6 +32,10 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
   double categoryPercentageIncomes = 0.0;
   String remainingCategorysName = '';
   String categoryName = '';
+  List<String> categoryColor = [];
+
+  // List<dynamic> expenses = [];
+  // List<dynamic> incomes = [];
 
   bool isLoading = true;
   String? error;
@@ -38,11 +43,11 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
 
     if (widget.objectID != null) {
       getCategoryDetails();
       getCategory();
+      // getCategoryIncomesExpenses();
     }
     isLoading = false;
   }
@@ -75,11 +80,35 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
 
+      String dataColor = data['data'][0]['color'];
+      dataColor = dataColor.replaceAll(' ', '');
+      dataColor = dataColor.substring(4, dataColor.length - 1);
+      final List<String> rgb = dataColor.split(',');
+
       setState(() {
         categoryName = data['data'][0]['name'];
+        categoryColor = rgb;
       });
     }
   }
+
+  // Future<void> getCategoryIncomesExpenses() async {
+  //   final expensesResponse = await FinancesExpensesRepository(context)
+  //       .getExpensesByCategory(widget.objectID!);
+  //   final incomesResponse = await FinancesIncomesRepository(context)
+  //       .getIncomesByCategory(widget.objectID!);
+
+  //   if (expensesResponse.statusCode == 200 &&
+  //       incomesResponse.statusCode == 200) {
+  //     final expensesData = json.decode(expensesResponse.body)['data'];
+  //     final incomesData = json.decode(incomesResponse.body)['data'];
+  //     print(expensesData);
+  //     setState(() {
+  //       expenses = expensesData;
+  //       incomes = incomesData;
+  //     });
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -93,10 +122,10 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
                 ? const Center(child: CircularProgressIndicator())
                 : error != null
                     ? Center(child: Text(error!))
-                    : financesCategoryHistory()));
+                    : financesCategoryDetails()));
   }
 
-  financesCategoryHistory() {
+  financesCategoryDetails() {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,87 +136,231 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
             },
             child: Icon(Icons.arrow_back),
           ),
-          categoryExpensesCard(),
-          categoryIncomesCard(),
-          tabSelector(),
-          tabs()
+          categoryInfoCard(),
+          categoryInformations(),
+          categoryCharts()
         ],
       ),
     );
   }
 
-  tabSelector() {
-    return Container(
-      padding: EdgeInsets.all(16),
-      child: TabBar(
-          controller: _tabController,
-          tabs: [Tab(text: 'Expenses'), Tab(text: 'Incomes')]),
+  categoryInfoCard() {
+    TextDecoration textDecor = TextDecoration.none;
+    Color textDecorColor = Color.fromARGB(0, 0, 0, 0);
+    if (categoryColor.isNotEmpty) {
+      textDecor = TextDecoration.underline;
+      textDecorColor = Color.fromARGB(255, int.parse(categoryColor[0]),
+          int.parse(categoryColor[1]), int.parse(categoryColor[2]));
+    }
+
+    return Center(
+      child: Text(
+        utf8.decode(categoryName.codeUnits),
+        textAlign: TextAlign.center,
+        style: TextStyle(
+            decoration: textDecor,
+            decorationColor: textDecorColor,
+            fontSize: 28,
+            decorationThickness: 2.5),
+      ),
     );
   }
 
-  tabs() {
-    return SizedBox(
-      height: 300,
-      child: TabBarView(
-        controller: _tabController,
+  categoryInformations() {
+    return Container(
+      margin: EdgeInsets.only(top: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          categoryExpensesTab(),
-          categoryIncomesTab(),
+          Expanded(
+            child: Card(
+              elevation: 3,
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: Colors.red, width: 2))),
+                    ),
+                    Text(
+                      context.tr('__DETAILS__.ACCOUNT.EXPENSES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      categoryExpenses.toStringAsFixed(2),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Card(
+              elevation: 3,
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                child: Column(
+                  children: [
+                    Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(color: Colors.green, width: 2))),
+                    ),
+                    Text(
+                      context.tr('__DETAILS__.ACCOUNT.INCOMES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      categoryIncomes.toStringAsFixed(2),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget categoryExpensesTab() {
+  categoryCharts() {
     return Container(
-      height: 300,
-      padding: EdgeInsets.all(8),
+      margin: EdgeInsets.only(top: 8),
       child: Row(
         children: [
           Expanded(
-            child: PieChart(
-              PieChartData(sections: _getExpenseSections()),
-              duration: Duration(milliseconds: 150),
-              curve: Curves.linear,
+            child: Card(
+              child: Column(
+                children: [
+                  Text(context.tr('__DETAILS__.ACCOUNT.EXPENSES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  SizedBox(
+                    height: 200,
+                    child: Container(
+                      margin: EdgeInsets.all(8),
+                      child: PieChart(
+                        PieChartData(sections: _getExpenseSections()),
+                        duration: Duration(milliseconds: 150),
+                        curve: Curves.linear,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 16 *
+                            ((utf8.decode(categoryName.codeUnits).length / 19) <
+                                    1
+                                ? 1
+                                : utf8.decode(categoryName.codeUnits).length /
+                                    19),
+                        margin: EdgeInsets.only(right: 4, left: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.red,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          utf8.decode(categoryName.codeUnits),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 16,
+                        margin: EdgeInsets.only(right: 4, left: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text(utf8.decode(remainingCategorysName.codeUnits)),
+                    ],
+                  ),
+                  SizedBox(height: 8),
+                  // expensesList()
+                ],
+              ),
             ),
           ),
-          SizedBox(
-            width: 8,
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+          Expanded(
+            child: Card(
+              child: Column(
                 children: [
-                  Container(
-                    width: 4,
-                    height: 15,
-                    margin: EdgeInsets.only(right: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.red,
-                      borderRadius: BorderRadius.circular(2),
+                  Text(context.tr('__DETAILS__.ACCOUNT.INCOMES'),
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  SizedBox(
+                    height: 200,
+                    child: Container(
+                      margin: EdgeInsets.all(8),
+                      child: PieChart(
+                        PieChartData(sections: _getIncomeSections()),
+                        duration: Duration(milliseconds: 150),
+                        curve: Curves.linear,
+                      ),
                     ),
                   ),
-                  Text(utf8.decode(categoryName.codeUnits)),
-                ],
-              ),
-              Row(
-                children: [
-                  Container(
-                    width: 4,
-                    height: 15,
-                    margin: EdgeInsets.only(right: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.grey,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
+                  SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 16 *
+                            ((utf8.decode(categoryName.codeUnits).length / 19) <
+                                    1
+                                ? 1
+                                : utf8.decode(categoryName.codeUnits).length /
+                                    19),
+                        margin: EdgeInsets.only(right: 4, left: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          utf8.decode(categoryName.codeUnits),
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(utf8.decode(remainingCategorysName.codeUnits)),
+                  Row(
+                    children: [
+                      Container(
+                        width: 4,
+                        height: 15,
+                        margin: EdgeInsets.only(right: 4, left: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.grey,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      Text(utf8.decode(remainingCategorysName.codeUnits)),
+                    ],
+                  ),
+                  SizedBox(height: 8),
                 ],
               ),
-            ],
-          ),
+            ),
+          )
         ],
       ),
     );
@@ -199,7 +372,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.red,
         value: categoryPercentageExpenses,
         title: categoryPercentageExpenses.toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -210,7 +383,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.grey,
         value: 100 - categoryPercentageExpenses,
         title: (100 - categoryPercentageExpenses).toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -221,60 +394,38 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
     return sections;
   }
 
-  Widget categoryIncomesTab() {
-    return Container(
-      height: 300,
-      padding: EdgeInsets.all(8),
-      child: Row(
-        children: [
-          Expanded(
-            child: PieChart(
-              PieChartData(sections: _getIncomeSections()),
-              duration: Duration(milliseconds: 150),
-              curve: Curves.linear,
-            ),
-          ),
-          SizedBox(
-            width: 8,
-          ),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    width: 4,
-                    height: 15,
-                    margin: EdgeInsets.only(right: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  Text(utf8.decode(categoryName.codeUnits)),
-                ],
-              ),
-              Row(
-                children: [
-                  Container(
-                    width: 4,
-                    height: 15,
-                    margin: EdgeInsets.only(right: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.grey,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  Text(utf8.decode(remainingCategorysName.codeUnits)),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+  // void _openExpensesIconButtonPressed() {
+  //   showModalBottomSheet(
+  //       context: context,
+  //       isScrollControlled: true,
+  //       builder: (ctx) => DetailsCategoryExpensesList(
+  //             totalExpenses: categoryExpenses.toString(),
+  //             expenses: expenses,
+  //           ));
+  // }
+
+  // Widget expensesList() {
+  //   return InkWell(
+  //       onTap: _openExpensesIconButtonPressed,
+  //       child: Row(
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           Icon(Icons.menu),
+  //           SizedBox(
+  //             height: 50,
+  //             width: 120,
+  //             child: Container(
+  //               margin: EdgeInsets.all(8),
+  //               alignment: Alignment.center,
+  //               decoration: BoxDecoration(color: Colors.lightGreen),
+  //               child: Text(categoryExpenses.toStringAsFixed(2),
+  //                   style: TextStyle(fontSize: 18)),
+  //             ),
+  //           ),
+  //           Icon(Icons.menu),
+  //         ],
+  //       ));
+  // }
 
   List<PieChartSectionData> _getIncomeSections() {
     List<PieChartSectionData> sections = [
@@ -282,7 +433,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.green,
         value: categoryPercentageIncomes,
         title: categoryPercentageIncomes.toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -293,7 +444,7 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
         color: Colors.grey,
         value: 100 - categoryPercentageIncomes,
         title: (100 - categoryPercentageIncomes).toStringAsFixed(2),
-        radius: 80,
+        radius: 60,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -302,73 +453,5 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage>
       )
     ];
     return sections;
-  }
-
-  categoryExpensesCard() {
-    return Card(
-      elevation: 3,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                decoration: const BoxDecoration(
-                    color: Color.fromARGB(255, 255, 187, 183),
-                    borderRadius: BorderRadius.all(Radius.circular(50))),
-                child: const Icon(Icons.attach_money,
-                    size: 40, color: Color.fromARGB(255, 144, 41, 34)),
-              ),
-              title: Text(
-                context.tr('__DETAILS__.ACCOUNT.EXPENSES_MONTH'),
-                style: TextStyle(fontSize: 18),
-              ),
-              subtitle: Text(
-                categoryExpenses.toString(),
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  categoryIncomesCard() {
-    return Card(
-      elevation: 3,
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            ListTile(
-              leading: Container(
-                decoration: const BoxDecoration(
-                    color: Color.fromARGB(255, 183, 255, 190),
-                    borderRadius: BorderRadius.all(Radius.circular(50))),
-                child: const Icon(Icons.attach_money,
-                    size: 40, color: Color.fromARGB(255, 41, 131, 44)),
-              ),
-              title: Text(
-                context.tr('__DETAILS__.ACCOUNT.INCOMES_MONTH'),
-                style: TextStyle(fontSize: 18),
-              ),
-              subtitle: Text(
-                categoryIncomes.toString(),
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
   }
 }

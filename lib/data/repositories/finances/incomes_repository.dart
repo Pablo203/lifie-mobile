@@ -32,6 +32,10 @@ class FinancesIncomesRepository {
     return response;
   }
 
+  Future<Response> getIncomesByCategory(String categoryID) async {
+    return await _api.finances.income.getIncomesByCategoryIdRequest(categoryID);
+  }
+
   Future<bool> addIncome() async {
     final FinancesService fs = FinancesService();
     final response = await _api.finances.getUserPrefrences();
