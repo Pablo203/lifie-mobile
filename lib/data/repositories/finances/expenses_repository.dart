@@ -34,6 +34,11 @@ class FinancesExpensesRepository {
     return response;
   }
 
+  Future<Response> getExpensesByCategory(String categoryID) async {
+    return await _api.finances.expense
+        .getExpensesByCategoryIdRequest(categoryID);
+  }
+
   Future<bool> addExpense() async {
     final FinancesService fs = FinancesService();
     final notificationProvider = repoContext.read<NotificationProvider>();

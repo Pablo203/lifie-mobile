@@ -26,9 +26,7 @@ class AccountDetailsPage extends StatefulWidget {
   State<AccountDetailsPage> createState() => _AccountDetailsPageState();
 }
 
-class _AccountDetailsPageState extends State<AccountDetailsPage>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+class _AccountDetailsPageState extends State<AccountDetailsPage> {
   double accountState = 0.0;
   double accountExpenses = 0.0;
   double accountIncomes = 0.0;
@@ -59,7 +57,6 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
 
     final now = DateTime.now();
     startDate = DateTime(now.year, now.month, 1);
@@ -311,15 +308,16 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                       height: 2,
                       decoration: BoxDecoration(
                           border: Border(
-                              top: BorderSide(color: Colors.green, width: 2))),
+                              top: BorderSide(
+                                  color: Colors.lightBlue, width: 2))),
                     ),
                     Text(
-                      context.tr('__DETAILS__.ACCOUNT.INCOMES'),
+                      context.tr('__DETAILS__.ACCOUNT.STATE'),
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      accountIncomes.toStringAsFixed(2),
+                      accountState.toStringAsFixed(2),
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w400),
                     ),
@@ -339,16 +337,15 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                       height: 2,
                       decoration: BoxDecoration(
                           border: Border(
-                              top: BorderSide(
-                                  color: Colors.lightBlue, width: 2))),
+                              top: BorderSide(color: Colors.green, width: 2))),
                     ),
                     Text(
-                      context.tr('__DETAILS__.ACCOUNT.STATE'),
+                      context.tr('__DETAILS__.ACCOUNT.INCOMES'),
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                     ),
                     Text(
-                      accountState.toStringAsFixed(2),
+                      accountIncomes.toStringAsFixed(2),
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w400),
                     ),
@@ -356,7 +353,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -736,11 +733,5 @@ class _AccountDetailsPageState extends State<AccountDetailsPage>
         ],
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
   }
 }
