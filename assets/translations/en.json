@@ -144,6 +144,9 @@
     "FINANCES": {
       "ACCOUNTS": {
         "EXCLUDED_FROM_BALANCE": "Excluded from total balance"
+      },
+      "RECCURING_EXPENSES": {
+        "DAY_OF_CHARGE": "Day of charge"
       }
     },
     "GENERAL_DASHBOARD": {
