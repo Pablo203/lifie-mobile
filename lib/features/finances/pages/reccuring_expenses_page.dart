@@ -84,6 +84,7 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
         double.parse(reccuringExpense['amount'].toString()).toStringAsFixed(2);
     final category =
         utf8.decode(reccuringExpense['category'].toString().codeUnits);
+    final dayOfMonth = reccuringExpense['day_of_month'].toString();
 
     return Card(
       margin: EdgeInsets.only(left: 8, right: 8, bottom: 12),
@@ -97,6 +98,7 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
           child: Row(
             children: [
               Container(
+                margin: EdgeInsets.only(right: 8),
                 decoration: const BoxDecoration(
                     borderRadius: BorderRadius.all(Radius.circular(50))),
                 child: Icon(
@@ -117,7 +119,7 @@ class _ReccuringExpensesPageState extends State<ReccuringExpensesPage> {
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
-                      amount,
+                      '$amount - ${context.tr('__COMPONENTS__.FINANCES.RECCURING_EXPENSES.DAY_OF_CHARGE')}: $dayOfMonth',
                       style: const TextStyle(fontSize: 14),
                     )
                   ],
