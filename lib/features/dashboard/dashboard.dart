@@ -114,115 +114,117 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   financesCards() {
-    return Column(
-      children: [
-        Card(
-          elevation: 3,
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              children: [
-                ListTile(
-                  leading: Container(
-                    decoration: const BoxDecoration(
-                        color: Color.fromARGB(255, 183, 229, 255),
-                        borderRadius: BorderRadius.all(Radius.circular(50))),
-                    child: const Icon(Icons.attach_money,
-                        size: 40, color: Color.fromARGB(255, 25, 112, 184)),
+    return Container(
+        margin: EdgeInsets.only(top: 16),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Expanded(
+              child: InkWell(
+                onTap: () => context.go('/finances/expenses'),
+                child: Card(
+                  elevation: 3,
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 2,
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  top:
+                                      BorderSide(color: Colors.red, width: 2))),
+                        ),
+                        Text(
+                          context
+                              .tr('__COMPONENTS__.GENERAL_DASHBOARD.EXPENSES'),
+                          style: TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w600),
+                        ),
+                        SizedBox(height: 8),
+                        ...totalMonthExpenses.entries.map((entry) {
+                          final String currency =
+                              entry.key == 'empty' ? '' : entry.key;
+                          return Text('${entry.value} $currency',
+                              style: const TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.w500));
+                        })
+                      ],
+                    ),
                   ),
-                  title: Text(
-                    context.tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
-                    style: TextStyle(fontSize: 20),
-                  ),
-                  subtitle: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: totalAccountsState.entries.map((entry) {
+                ),
+              ),
+            ),
+            Expanded(
+              child: Card(
+                elevation: 3,
+                child: Container(
+                  padding: const EdgeInsets.all(10),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: 2,
+                        decoration: BoxDecoration(
+                            border: Border(
+                                top: BorderSide(
+                                    color: Colors.lightBlue, width: 2))),
+                      ),
+                      Text(
+                        context.tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w600),
+                      ),
+                      SizedBox(height: 8),
+                      ...totalAccountsState.entries.map((entry) {
                         final String currency =
                             entry.key == 'empty' ? '' : entry.key;
                         return Text('${entry.value} $currency',
                             style: const TextStyle(
-                                fontSize: 17, fontWeight: FontWeight.w500));
-                      }).toList()),
+                                fontSize: 15, fontWeight: FontWeight.w500));
+                      })
+                    ],
+                  ),
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-        InkWell(
-          onTap: () => context.go('/finances/expenses'),
-          child: Card(
-            elevation: 3,
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: Container(
-                      decoration: const BoxDecoration(
-                          color: Color.fromARGB(255, 255, 187, 183),
-                          borderRadius: BorderRadius.all(Radius.circular(50))),
-                      child: const Icon(Icons.attach_money,
-                          size: 40, color: Color.fromARGB(255, 144, 41, 34)),
-                    ),
-                    title: Text(
-                      context.tr('__COMPONENTS__.GENERAL_DASHBOARD.EXPENSES'),
-                      style: TextStyle(fontSize: 20),
-                    ),
-                    subtitle: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: totalMonthExpenses.entries.map((entry) {
+            Expanded(
+              child: InkWell(
+                onTap: () => context.go('/finances/incomes'),
+                child: Card(
+                  elevation: 3,
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 2,
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  top: BorderSide(
+                                      color: Colors.green, width: 2))),
+                        ),
+                        Text(
+                          context
+                              .tr('__COMPONENTS__.GENERAL_DASHBOARD.INCOMES'),
+                          style: TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w600),
+                        ),
+                        SizedBox(height: 8),
+                        ...totalMonthIncomes.entries.map((entry) {
                           final String currency =
                               entry.key == 'empty' ? '' : entry.key;
                           return Text('${entry.value} $currency',
                               style: const TextStyle(
-                                  fontSize: 17, fontWeight: FontWeight.w500));
-                        }).toList()),
+                                  fontSize: 15, fontWeight: FontWeight.w500));
+                        })
+                      ],
+                    ),
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
-        InkWell(
-          onTap: () => context.go('/finances/incomes'),
-          child: Card(
-            elevation: 3,
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: Container(
-                      decoration: const BoxDecoration(
-                          color: Color.fromARGB(255, 183, 255, 190),
-                          borderRadius: BorderRadius.all(Radius.circular(50))),
-                      child: const Icon(Icons.attach_money,
-                          size: 40, color: Color.fromARGB(255, 41, 131, 44)),
-                    ),
-                    title: Text(
-                      context.tr('__COMPONENTS__.GENERAL_DASHBOARD.INCOMES'),
-                      style: TextStyle(fontSize: 20),
-                    ),
-                    subtitle: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: totalMonthIncomes.entries.map((entry) {
-                          final String currency =
-                              entry.key == 'empty' ? '' : entry.key;
-                          return Text('${entry.value} $currency',
-                              style: const TextStyle(
-                                  fontSize: 17, fontWeight: FontWeight.w500));
-                        }).toList()),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
+          ],
+        ));
   }
 
   dashboardChart() {
@@ -234,9 +236,10 @@ class _DashboardPageState extends State<DashboardPage> {
             height: 300,
             width: double.infinity,
             padding: const EdgeInsets.only(
-                left: 16.0, right: 48.0, top: 16.0, bottom: 16.0),
+                left: 12.0, right: 12.0, top: 16.0, bottom: 16.0),
             child: LineChart(
               LineChartData(
+                  minY: 0,
                   lineTouchData: LineTouchData(
                     touchTooltipData: LineTouchTooltipData(
                       getTooltipItems: (List<LineBarSpot> touchedSpots) {
@@ -264,7 +267,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   titlesData: FlTitlesData(
                       leftTitles: AxisTitles(
                         sideTitles:
-                            SideTitles(showTitles: true, reservedSize: 41),
+                            SideTitles(showTitles: true, reservedSize: 49),
                       ),
                       bottomTitles: AxisTitles(
                         sideTitles: SideTitles(
@@ -289,7 +292,8 @@ class _DashboardPageState extends State<DashboardPage> {
                       topTitles:
                           AxisTitles(sideTitles: SideTitles(showTitles: false)),
                       rightTitles: AxisTitles(
-                          sideTitles: SideTitles(showTitles: false))),
+                          sideTitles:
+                              SideTitles(showTitles: true, reservedSize: 49))),
                   borderData: FlBorderData(
                     show: true,
                     border: Border.all(color: Colors.black),
