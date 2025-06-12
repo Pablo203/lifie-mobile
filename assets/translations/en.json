@@ -147,6 +147,9 @@
       },
       "RECCURING_EXPENSES": {
         "DAY_OF_CHARGE": "Day of charge"
+      },
+      "RECCURING_INCOMES": {
+        "DAY_OF_DEPOSIT": "Day of deposit"
       }
     },
     "GENERAL_DASHBOARD": {

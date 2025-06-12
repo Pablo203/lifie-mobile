@@ -147,6 +147,9 @@
       },
       "RECCURING_EXPENSES": {
         "DAY_OF_CHARGE": "Dzień wydatku"
+      },
+      "RECCURING_INCOMES": {
+        "DAY_OF_DEPOSIT": "Dzień wpłaty"
       }
     },
     "GENERAL_DASHBOARD": {
