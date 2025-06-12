@@ -398,6 +398,12 @@
       "INCOMES_MONTH": "Incomes this month for category "
     },
     "CREDIT": {
+      "ACCOUNT": "Account",
+      "AMOUNT": "Amount",
+      "CATEGORY": "Category",
+      "DAY_OF_MONTH": "Day of month",
+      "PAYMENTS": "Payments",
+      "PAYMENTS_LEFT": "Payments left",
       "TOTAL_AMOUNT_PAID": "Total amount paid"
     }
   },

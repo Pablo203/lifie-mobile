@@ -398,6 +398,12 @@
       "INCOMES_MONTH": "Przychody w tym miesiącu dla kategorii "
     },
     "CREDIT": {
+      "ACCOUNT": "Konto",
+      "AMOUNT": "Kwota",
+      "CATEGORY": "Kategoria",
+      "DAY_OF_MONTH": "Dzień miesiąca",
+      "PAYMENTS": "Raty",
+      "PAYMENTS_LEFT": "Pozostałe raty",
       "TOTAL_AMOUNT_PAID": "Łącznie spłacono"
     }
   },
