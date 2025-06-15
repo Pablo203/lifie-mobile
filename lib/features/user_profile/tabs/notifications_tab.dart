@@ -62,7 +62,7 @@ class _NotificationsTabState extends State<NotificationsTab> {
                   ),
                 ),
                 SizedBox(
-                  width: 75,
+                  width: 85,
                   child: Text(
                     formatDate(notification['date']),
                     textAlign: TextAlign.left,
@@ -133,7 +133,7 @@ class _NotificationsTabState extends State<NotificationsTab> {
                             style: TextStyle(fontWeight: FontWeight.bold)),
                       ),
                       SizedBox(
-                        width: 75,
+                        width: 85,
                         child: Text(context.tr('__SCROLL_TABLES__.TITLES.DATE'),
                             textAlign: TextAlign.left,
                             style: TextStyle(fontWeight: FontWeight.bold)),
