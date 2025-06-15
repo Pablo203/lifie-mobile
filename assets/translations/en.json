@@ -358,7 +358,8 @@
       "INCOMES": "Incomes",
       "NOTIFICATIONS": "Notifications",
       "RECCURING_EXPENSES": "Reccuring expenses",
-      "RECCURING_INCOMES": "Reccuring incomes"
+      "RECCURING_INCOMES": "Reccuring incomes",
+      "SETTINGS": "Settings"
     },
     "TITLES": {
       "ACCOUNT": "Account",

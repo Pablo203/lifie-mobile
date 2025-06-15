@@ -98,7 +98,6 @@ class _AccountsPageState extends State<AccountsPage> {
   }
 
   Widget accountCard(account) {
-    print(account);
     final String color = account['color'];
     final List<String> rgb = color.substring(4, color.length - 1).split(', ');
     final String accountID = account['id'];
