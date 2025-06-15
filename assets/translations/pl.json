@@ -266,9 +266,10 @@
       "FINANCES_MODULE": "Moduł Finansów",
       "FINANCES_MODULE_SUBSCRIPTION": "Subskrypcja modułu finansów",
       "FINANCE_MODULE_DESCRIPTION": "Rozszerz obecne funkcjonalności modułu finansów i odblokuj kompletnie nowe rzeczy",
-      "FINANCE_MODULE_DETAILS": "Zakupienie tej subskrypcji rozszerzy następujące funkcje <ul><li>Zarządzanie kategoriami</li><li>Zarządzanie kontami</li></ul> i odblokuje nowe funkcjonalności takie jak <ul><li>Możliwość ustalania budżetów</li><li>Łatwiejsze śledzenie kredytów</li><li>Przypominanie o zbliżającej się płatności kredytu</li><li>Dodawanie i automatyczne tworzenie powtarzalnych wydatków</li><li>Masowe zmienianie konta wydatków i przychodów</li><li>Masowe zmienianie kategorii wydatków i przychodów</li><li>Dostęp do podsumowań</li></ul> Jeśli nie jesteś pewny zawsze możesz spróbować okresu próbnego. Nie wymagamy żadnych danych kart kredytowych",
+      "FINANCE_MODULE_DETAILS": "Zakupienie tej subskrypcji rozszerzy następujące funkcje <ul><li>Zarządzanie kategoriami</li><li>Zarządzanie kontami</li></ul> i odblokuje nowe funkcjonalności takie jak <ul><li>Możliwość ustalania budżetów</li><li>Łatwiejsze śledzenie kredytów</li><li>Przypominanie o zbliżającej się płatności kredytu</li><li>Dodawanie i automatyczne tworzenie powtarzalnych wydatków i przychodów</li><li>Masowe zmienianie konta wydatków i przychodów</li><li>Masowe zmienianie kategorii wydatków i przychodów</li><li>Dostęp do podsumowań</li></ul> Jeśli nie jesteś pewny zawsze możesz spróbować okresu próbnego. Nie wymagamy żadnych danych kart kredytowych",
       "LEARN_MORE": "Dowiedz się więcej",
       "MODULE": "Moduł",
+      "NO_ACTIVE_SUBSCRIPTIONS": "Nie masz aktywnych subskrypcji",
       "STATUS": "Status",
       "STATUSES": {
         "active": "Aktywna",

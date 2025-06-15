@@ -152,16 +152,26 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
     return Card(
         child: Container(
             margin: EdgeInsets.all(12),
-            child: Table(
-              children: tableData,
-              columnWidths: {
-                0: FlexColumnWidth(3),
-                1: FlexColumnWidth(4),
-                2: FlexColumnWidth(4),
-                3: FlexColumnWidth(1),
-                4: FlexColumnWidth(3),
-              },
-            )));
+            child: tableData.length == 1
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                          context.tr(
+                              '__COMPONENTS__.SUBSCRIPTIONS.NO_ACTIVE_SUBSCRIPTIONS'),
+                          style: TextStyle(fontWeight: FontWeight.w600))
+                    ],
+                  )
+                : Table(
+                    children: tableData,
+                    columnWidths: {
+                      0: FlexColumnWidth(3),
+                      1: FlexColumnWidth(4),
+                      2: FlexColumnWidth(4),
+                      3: FlexColumnWidth(1),
+                      4: FlexColumnWidth(3),
+                    },
+                  )));
   }
 
   subscriptionsCards() {
@@ -206,15 +216,19 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
   showFinanceSubscriptionDetails() {
     return showDialog(
       context: context,
-      barrierDismissible: false,
+      barrierDismissible: true,
       builder: (BuildContext context) {
         return AlertDialog(
+          scrollable: true,
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(context.tr(
-                    '__COMPONENTS__.SUBSCRIPTIONS.FINANCES_MODULE_SUBSCRIPTION')),
+                Text(
+                    context.tr(
+                        '__COMPONENTS__.SUBSCRIPTIONS.FINANCES_MODULE_SUBSCRIPTION'),
+                    style:
+                        TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
                 Divider(),
                 Html(
                   data: context.tr(
