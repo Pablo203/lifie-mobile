@@ -156,33 +156,36 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
             Expanded(
-              child: Card(
-                elevation: 3,
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  child: Column(
-                    children: [
-                      Container(
-                        height: 2,
-                        decoration: BoxDecoration(
-                            border: Border(
-                                top: BorderSide(
-                                    color: Colors.lightBlue, width: 2))),
-                      ),
-                      Text(
-                        context.tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
-                        style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.w600),
-                      ),
-                      SizedBox(height: 8),
-                      ...totalAccountsState.entries.map((entry) {
-                        final String currency =
-                            entry.key == 'empty' ? '' : entry.key;
-                        return Text('${entry.value} $currency',
-                            style: const TextStyle(
-                                fontSize: 15, fontWeight: FontWeight.w500));
-                      })
-                    ],
+              child: InkWell(
+                onTap: () => context.go('/finances/accounts'),
+                child: Card(
+                  elevation: 3,
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 2,
+                          decoration: BoxDecoration(
+                              border: Border(
+                                  top: BorderSide(
+                                      color: Colors.lightBlue, width: 2))),
+                        ),
+                        Text(
+                          context.tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
+                          style: TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w600),
+                        ),
+                        SizedBox(height: 8),
+                        ...totalAccountsState.entries.map((entry) {
+                          final String currency =
+                              entry.key == 'empty' ? '' : entry.key;
+                          return Text('${entry.value} $currency',
+                              style: const TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.w500));
+                        })
+                      ],
+                    ),
                   ),
                 ),
               ),

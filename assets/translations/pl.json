@@ -359,7 +359,8 @@
       "INCOMES": "Przychody",
       "NOTIFICATIONS": "Powiadomienia",
       "RECCURING_EXPENSES": "Powtarzalne płatności",
-      "RECCURING_INCOMES": "Powtarzalne przychody"
+      "RECCURING_INCOMES": "Powtarzalne przychody",
+      "SETTINGS": "Ustawienia"
     },
     "TITLES": {
       "ACCOUNT": "Konto",
