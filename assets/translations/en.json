@@ -12,8 +12,8 @@
       "ACTN_ADD_RECCURING_INCOME": "Add reccuring income",
 
       "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Exclude from total balance",
-      "ACTN_CHANGE_EXPENSE_ACCOUNT": "Change expenses account",
-      "ACTN_CHANGE_EXPENSE_CATEGORY": "Change expenses category",
+      "ACTN_CHANGE_EXPENSE_ACCOUNT": "Change account",
+      "ACTN_CHANGE_EXPENSE_CATEGORY": "Change category",
       "ACTN_CHANGE_INCOME_ACCOUNT": "Change incomes account",
       "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes category",
       

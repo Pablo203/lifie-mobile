@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
@@ -7,18 +8,16 @@ import 'package:lifie_mobile/shared/services/view_service.dart';
 
 class FinancesExpensesList extends StatefulWidget {
   final Future<void> Function() refreshMethod;
-  final String? totalExpenses;
-  final List<dynamic> expenses;
-  final List<String> expensesCategories;
-  final Map<String, String> categoryColor;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final String accountName;
 
   const FinancesExpensesList(
       {Key? key,
       this.refreshMethod = _defaultRefreshMethod,
-      this.totalExpenses,
-      this.expenses = const [],
-      this.expensesCategories = const [],
-      this.categoryColor = const {}})
+      this.startDate,
+      this.endDate,
+      this.accountName = ''})
       : super(key: key);
 
   static Future<void> _defaultRefreshMethod() async {}
@@ -31,13 +30,34 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
   final ViewService vs = ViewService();
   bool selectionEnabled = false;
   List<String> selectedIds = [];
+  bool deletedExpense = false;
+
+  List<dynamic> expenses = [];
+  List<String> expensesCategories = [];
+  double totalExpenses = 0;
+  Map<String, String> categoryColor = {};
 
   @override
   void initState() {
     super.initState();
 
+    getExpenses();
+
     selectionEnabled = vs.objID.isNotEmpty;
     selectedIds = vs.objID;
+  }
+
+  Future<void> getExpenses() async {
+    final response = await FinancesExpensesRepository(context)
+        .getExpensesInformations(widget.startDate, widget.endDate,
+            utf8.decode(widget.accountName.codeUnits));
+
+    setState(() {
+      expenses = response.expenses;
+      expensesCategories = response.expensesCategories;
+      totalExpenses = response.totalExpenses;
+      categoryColor = response.categoryColor;
+    });
   }
 
   @override
@@ -52,8 +72,9 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
               height: 16,
             ),
             InkWell(
-              onTap: () {
+              onTap: () async {
                 Navigator.pop(context);
+                await widget.refreshMethod();
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -66,7 +87,7 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
                       margin: EdgeInsets.all(8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: Colors.lightGreen),
-                      child: Text(widget.totalExpenses!,
+                      child: Text(totalExpenses.toStringAsFixed(2),
                           style: TextStyle(fontSize: 18)),
                     ),
                   ),
@@ -74,6 +95,7 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
                 ],
               ),
             ),
+            actions(context),
             ...getExpensesList(context)
           ],
         ),
@@ -81,11 +103,49 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
     );
   }
 
+  Widget actions(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(8),
+      child: Row(
+          spacing: 8,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                onPressed: () async {
+                  await FinancesExpensesRepository(context)
+                      .changeExpenseCategory();
+                  await getExpenses();
+                },
+                child: Text(context.tr(
+                    '__ACTIONS_NAMES__.__FINANCES__.ACTN_CHANGE_EXPENSE_CATEGORY'))),
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                onPressed: () async {
+                  await FinancesExpensesRepository(context)
+                      .changeExpenseAccount();
+                  await getExpenses();
+                },
+                child: Text(context.tr(
+                    '__ACTIONS_NAMES__.__FINANCES__.ACTN_CHANGE_EXPENSE_ACCOUNT')))
+          ]),
+    );
+  }
+
   List<Widget> getExpensesList(BuildContext context) {
     final Map<String, List<Widget>> categoryExpenses = {};
     final Map<String, double> categoryTotalExpenses = {};
 
-    for (final expense in widget.expenses) {
+    for (final expense in expenses) {
       double numberAmount = 0;
       String stringAmount = expense['amount'].toString();
       if (stringAmount.contains((' '))) {
@@ -138,10 +198,10 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
                 .deleteExpense(expenseID);
 
             if (response) {
-              await widget.refreshMethod();
-              if (context.mounted) {
-                Navigator.pop(context);
-              }
+              setState(() {
+                deletedExpense = true;
+              });
+              await getExpenses();
             }
           },
         ),
@@ -158,10 +218,9 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
     }
 
     final List<Widget> categoriesExpenses = [];
-    print(categoryTotalExpenses);
 
-    for (final category in widget.expensesCategories) {
-      final String color = widget.categoryColor[category] as String;
+    for (final category in expensesCategories) {
+      final String color = categoryColor[category] as String;
       final List<String> rgb = color.substring(4, color.length - 1).split(', ');
 
       categoriesExpenses.add(ExpansionTile(
@@ -182,7 +241,7 @@ class _FinancesExpensesListState extends State<FinancesExpensesList> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      utf8.decode(category.toString().codeUnits),
+                      '${utf8.decode(category.toString().codeUnits)} - ${categoryTotalExpenses[category]!.toStringAsFixed(2)}',
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w700),
                       maxLines: 2,

@@ -12,8 +12,8 @@
       "ACTN_ADD_RECCURING_INCOME": "Dodaj powtarzalny przychód",
 
       "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Wyłącz z ogólnego balansu",
-      "ACTN_CHANGE_EXPENSE_ACCOUNT": "Zmień konto wydatków",
-      "ACTN_CHANGE_EXPENSE_CATEGORY": "Zmień kategorię wydatków",
+      "ACTN_CHANGE_EXPENSE_ACCOUNT": "Zmień konto",
+      "ACTN_CHANGE_EXPENSE_CATEGORY": "Zmień kategorię",
       "ACTN_CHANGE_INCOME_ACCOUNT": "Zmień konto przychodów",
       "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię przychodów",
       

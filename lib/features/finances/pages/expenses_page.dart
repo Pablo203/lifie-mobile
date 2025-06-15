@@ -67,53 +67,15 @@ class _ExpensesPageState extends State<ExpensesPage> {
     }
 
     final response = await FinancesExpensesRepository(context)
-        .getExpenses(startDate, endDate, textValue);
+        .getExpensesInformations(startDate, endDate, textValue);
 
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-
-      if (data['data'] != null) {
-        final List<String> responseCategories = [];
-        double summedExpenses = 0;
-
-        for (final expense in data['data']) {
-          if (!responseCategories.contains(expense['category'])) {
-            categoriesCurrencyExpenses[expense['category']] = {};
-            responseCategories.add(expense['category']);
-          }
-
-          if (!categoryColor.containsKey(expense['category'])) {
-            categoryColor[expense['category']] = expense['categoryColor'];
-          }
-
-          final splittedAmount = expense['amount'].toString().split(' ');
-          final parsedAmount = double.parse(splittedAmount[0]);
-
-          summedExpenses += parsedAmount;
-
-          final containsCurrency =
-              categoriesCurrencyExpenses[expense['category']]!
-                  .containsKey(splittedAmount[1]);
-
-          if (!containsCurrency) {
-            categoriesCurrencyExpenses[expense['category']]![
-                splittedAmount[1]] = parsedAmount;
-          } else {
-            final categoryCurrencyAmount = categoriesCurrencyExpenses[
-                expense['category']]![splittedAmount[1]]!;
-
-            categoriesCurrencyExpenses[expense['category']]![
-                splittedAmount[1]] = categoryCurrencyAmount + parsedAmount;
-          }
-        }
-
-        setState(() {
-          expenses = data['data'];
-          expensesCategories = responseCategories;
-          totalExpenses = summedExpenses;
-        });
-      }
-    }
+    setState(() {
+      expenses = response.expenses;
+      expensesCategories = response.expensesCategories;
+      totalExpenses = response.totalExpenses;
+      categoryColor = response.categoryColor;
+      categoriesCurrencyExpenses = response.categoriesCurrencyExpenses;
+    });
   }
 
   Future<void> getAccountsOptions() async {
@@ -140,25 +102,19 @@ class _ExpensesPageState extends State<ExpensesPage> {
       body: Column(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: MediaQuery.of(context).size.height,
-                ),
-                child: IntrinsicHeight(
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    child: isLoading
-                        ? const Center(child: CircularProgressIndicator())
-                        : error != null
-                            ? Center(child: Text(error!))
-                            : financesExpenses(),
-                  ),
-                ),
-              ),
-            ),
+            child: isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : error != null
+                    ? Center(child: Text(error!))
+                    : SingleChildScrollView(
+                        padding: const EdgeInsets.all(8),
+                        child: financesExpenses(),
+                      ),
           ),
-          Container(padding: const EdgeInsets.all(16), child: expensesList())
+          Padding(
+            padding: const EdgeInsets.all(4),
+            child: expensesList(),
+          ),
         ],
       ),
     );
@@ -170,6 +126,62 @@ class _ExpensesPageState extends State<ExpensesPage> {
       children: [
         ActionBarWidget(
             viewName: 'financesExpenses', onStateChanged: getExpenses),
+        Container(
+          padding: const EdgeInsets.only(top: 2, left: 12),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.EXPENSES'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+            padding: EdgeInsets.only(top: 8),
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText:
+                  context.tr('__COMPONENTS__.EXPENSES_INCOMES.SELECT_ACCOUNT'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+              enabledBorder: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderSide:
+                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+              ),
+              focusedBorder: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderSide: BorderSide(
+                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
+              ),
+              errorBorder: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderSide: BorderSide(color: Colors.red, width: 2),
+              ),
+              focusedErrorBorder: const OutlineInputBorder(
+                borderRadius: BorderRadius.all(Radius.circular(12)),
+                borderSide: BorderSide(color: Colors.red, width: 2),
+              ),
+            ),
+            value: selectedAccount,
+            items: accountsOptions.map((account) {
+              String textValue = '';
+              if (account == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS') {
+                textValue = context.tr(account);
+              } else {
+                textValue = utf8.decode(account.codeUnits);
+              }
+              return DropdownMenuItem(
+                  value: account,
+                  child: Text(
+                    textValue,
+                    overflow: TextOverflow.ellipsis,
+                  ));
+            }).toList(),
+            onChanged: (value) {
+              setState(() {
+                final account = value!;
+                fs.selectedAccount = account;
+                selectedAccount = account;
+              });
+              getExpenses();
+            }),
+        SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -251,57 +263,8 @@ class _ExpensesPageState extends State<ExpensesPage> {
             ),
           ],
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 2, left: 12),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.EXPENSES'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        DropdownButtonFormField<String>(
-            padding: EdgeInsets.only(top: 8),
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText:
-                  context.tr('__COMPONENTS__.EXPENSES_INCOMES.SELECT_ACCOUNT'),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-              enabledBorder: const OutlineInputBorder(
-                borderSide:
-                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
-              ),
-              focusedBorder: const OutlineInputBorder(
-                borderSide: BorderSide(
-                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
-              ),
-              errorBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              ),
-              focusedErrorBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              ),
-            ),
-            value: selectedAccount,
-            items: accountsOptions.map((account) {
-              String textValue = '';
-              if (account == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS') {
-                textValue = context.tr(account);
-              } else {
-                textValue = utf8.decode(account.codeUnits);
-              }
-              return DropdownMenuItem(
-                  value: account,
-                  child: Text(
-                    textValue,
-                    overflow: TextOverflow.ellipsis,
-                  ));
-            }).toList(),
-            onChanged: (value) {
-              setState(() {
-                final account = value!;
-                fs.selectedAccount = account;
-                selectedAccount = account;
-              });
-              getExpenses();
-            }),
         expensesChart(),
+        chartLegend()
       ],
     );
   }
@@ -312,10 +275,9 @@ class _ExpensesPageState extends State<ExpensesPage> {
         isScrollControlled: true,
         builder: (ctx) => FinancesExpensesList(
               refreshMethod: getExpenses,
-              totalExpenses: totalExpenses.toStringAsFixed(2),
-              expenses: expenses,
-              expensesCategories: expensesCategories,
-              categoryColor: categoryColor,
+              startDate: startDate,
+              endDate: endDate,
+              accountName: selectedAccount,
             ));
   }
 
@@ -343,74 +305,82 @@ class _ExpensesPageState extends State<ExpensesPage> {
     );
   }
 
+  Widget chartLegend() {
+    return Card(
+      elevation: 3,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8.0, bottom: 8.0, right: 8.0),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minWidth: MediaQuery.of(context).size.width),
+            child: Row(
+              children: expensesCategories.map((category) {
+                final String color = categoryColor[category] as String;
+                final List<String> rgb =
+                    color.substring(4, color.length - 1).split(', ');
+
+                return Row(
+                  children: [
+                    SizedBox(width: 8),
+                    Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: Color.fromARGB(
+                          255,
+                          int.parse(rgb[0]),
+                          int.parse(rgb[1]),
+                          int.parse(rgb[2]),
+                        ),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(utf8.decode(category.codeUnits)),
+                  ],
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget expensesChart() {
     return Container(
-      height: 300,
+      height: 350,
       padding: EdgeInsets.all(8),
       child: Stack(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: PieChart(
-                  PieChartData(
-                    sections: _getSections(),
-                    pieTouchData: PieTouchData(
-                      enabled: true,
-                      touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                        if (!event.isInterestedForInteractions ||
-                            pieTouchResponse == null ||
-                            pieTouchResponse.touchedSection == null) {
-                          setState(() {
-                            touchedIndex = -1;
-                          });
-                          return;
-                        }
+          PieChart(
+            PieChartData(
+              sections: _getSections(),
+              pieTouchData: PieTouchData(
+                enabled: true,
+                touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                  if (!event.isInterestedForInteractions ||
+                      pieTouchResponse == null ||
+                      pieTouchResponse.touchedSection == null) {
+                    setState(() {
+                      touchedIndex = -1;
+                    });
+                    return;
+                  }
 
-                        setState(() {
-                          touchedIndex = pieTouchResponse
-                              .touchedSection!.touchedSectionIndex;
-                        });
-                      },
-                    ),
-                  ),
-                  duration: Duration(milliseconds: 150),
-                  curve: Curves.linear,
-                ),
+                  setState(() {
+                    touchedIndex =
+                        pieTouchResponse.touchedSection!.touchedSectionIndex;
+                  });
+                },
               ),
-              SizedBox(width: 8),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ...expensesCategories.map((category) {
-                    final String color = categoryColor[category] as String;
-                    final List<String> rgb =
-                        color.substring(4, color.length - 1).split(', ');
-
-                    return Row(
-                      children: [
-                        Container(
-                          width: 4,
-                          height: 15,
-                          margin: EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: Color.fromARGB(
-                              255,
-                              int.parse(rgb[0]),
-                              int.parse(rgb[1]),
-                              int.parse(rgb[2]),
-                            ),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        Text(utf8.decode(category.codeUnits)),
-                      ],
-                    );
-                  }),
-                ],
-              ),
-            ],
+            ),
+            duration: Duration(milliseconds: 150),
+            curve: Curves.linear,
           ),
           if (touchedIndex != -1 &&
               selectedAccount == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS')
@@ -511,7 +481,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
             255, int.parse(rgb[0]), int.parse(rgb[1]), int.parse(rgb[2])),
         value: totalExpense,
         title: totalExpense.toString(),
-        radius: 80,
+        radius: 90,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,

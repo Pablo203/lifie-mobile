@@ -79,18 +79,6 @@ class ActionService {
           onStateChanged!();
         }
         break;
-      case 'changeCategoryExpense':
-        await FinancesExpensesRepository(context).changeExpenseCategory();
-        if (onStateChanged != null) {
-          onStateChanged!();
-        }
-        break;
-      case 'changeAccountExpense':
-        await FinancesExpensesRepository(context).changeExpenseAccount();
-        if (onStateChanged != null) {
-          onStateChanged!();
-        }
-        break;
       case 'changeCategoryIncome':
         await FinancesIncomesRepository(context).changeIncomeCategory();
         if (onStateChanged != null) {
