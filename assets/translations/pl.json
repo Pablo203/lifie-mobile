@@ -726,6 +726,28 @@
     }
   },
 
+  
+  "__VALIDATORS__" : {
+    "EMAIL": {
+      "NOT_IN_FORMAT": "Email w niedozwolonym formacie",
+      "REQUIRED": "Email jest wymagane"
+    },
+    "OTP": {
+      "NOT_IN_FORMAT": "OTP w niedozwolonym formacie",
+      "REQUIRED": "OTP jest wymagane"
+    },
+    "PASSWORD": {
+      "REQUIRED": "Hasło jest wymagane",
+      "TOO_LONG": "Hasło jest za długie",
+      "TOO_SHORT": "Hasło jest za krótkie",
+      "WRONG_FORMAT": "Hasło jest w złym formacie"
+    },
+    "USERNAME": {
+      "NOT_IN_FORMAT": "Nazwa użytkownika w niedozwolonym formacie",
+      "REQUIRED": "Nazwa użytkownika jest wymagana"
+    }
+  },
+
   "__WIZARDS__": {
     "TITLES": {
       "ADD_FINANCES_ACCOUNT": "Dodaj konto",

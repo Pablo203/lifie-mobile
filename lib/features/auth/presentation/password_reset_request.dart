@@ -83,7 +83,7 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
       margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
       child: TextFormField(
         controller: _emailController,
-        validator: validateEmail,
+        validator: validateEmail(context),
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.EMAIL'),
           enabledBorder: OutlineInputBorder(
@@ -130,8 +130,8 @@ class _PasswordResetPageState extends State<PasswordResetPage> {
   Widget remindedPassword() {
     return Container(
       margin: EdgeInsets.only(top: 16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Column(
+        // mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
               '${context.tr('__COMPONENTS__.PASSWORD_RESET_REQUEST.REMINDED_PASSWORD')}  '),

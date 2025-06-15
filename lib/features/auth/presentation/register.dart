@@ -91,7 +91,7 @@ class _RegisterPageState extends State<RegisterPage> {
       margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
       child: TextFormField(
         controller: _usernameController,
-        validator: validateUsername,
+        validator: validateUsername(context),
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.REGISTER.USERNAME'),
           enabledBorder: OutlineInputBorder(
@@ -121,7 +121,7 @@ class _RegisterPageState extends State<RegisterPage> {
       margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
       child: TextFormField(
         controller: _emailController,
-        validator: validateEmail,
+        validator: validateEmail(context),
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.REGISTER.EMAIL'),
           enabledBorder: OutlineInputBorder(
@@ -152,7 +152,7 @@ class _RegisterPageState extends State<RegisterPage> {
       child: TextFormField(
         obscureText: _isPasswordObscured,
         controller: _passwordController,
-        validator: validatePassword,
+        validator: validatePassword(context),
         decoration: InputDecoration(
             labelText: context.tr('__COMPONENTS__.REGISTER.PASSWORD'),
             enabledBorder: const OutlineInputBorder(
@@ -191,7 +191,7 @@ class _RegisterPageState extends State<RegisterPage> {
       child: TextFormField(
         obscureText: _isPasswordConfirmObscured,
         controller: _passwordConfirmController,
-        validator: validatePassword,
+        validator: validatePassword(context),
         decoration: InputDecoration(
             labelText: context.tr('__COMPONENTS__.REGISTER.PASSWORD_CONFIRM'),
             enabledBorder: const OutlineInputBorder(
