@@ -60,22 +60,6 @@ final actionConfig = {
         'buttonClass': 'btn-success',
         'subscriptionRequired': false,
       },
-      {
-        'displayName':
-            '__ACTIONS_NAMES__.__FINANCES__.ACTN_CHANGE_EXPENSE_CATEGORY',
-        'actionName': 'changeCategoryExpense',
-        'buttonClass': 'btn-primary',
-        'subscriptionRequired': true,
-        'subscriptionTypeRequired': 'finances',
-      },
-      {
-        'displayName':
-            '__ACTIONS_NAMES__.__FINANCES__.ACTN_CHANGE_EXPENSE_ACCOUNT',
-        'actionName': 'changeAccountExpense',
-        'buttonClass': 'btn-primary',
-        'subscriptionRequired': true,
-        'subscriptionTypeRequired': 'finances',
-      },
     ],
   },
   'financesIncomes': {

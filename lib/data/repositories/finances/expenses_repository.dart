@@ -34,6 +34,75 @@ class FinancesExpensesRepository {
     return response;
   }
 
+  Future<
+          ({
+            List<dynamic> expenses,
+            List<String> expensesCategories,
+            double totalExpenses,
+            Map<String, String> categoryColor,
+            Map<String, Map<String, double>> categoriesCurrencyExpenses
+          })>
+      getExpensesInformations(
+          DateTime? startDate, DateTime? endDate, String accountName) async {
+    List<dynamic> expenses = [];
+    List<String> expensesCategories = [];
+    double totalExpenses = 0;
+    Map<String, String> categoryColor = {};
+    Map<String, Map<String, double>> categoriesCurrencyExpenses = {};
+
+    final response = await getExpenses(startDate, endDate, accountName);
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      if (data['data'] != null) {
+        final List<String> responseCategories = [];
+
+        for (final expense in data['data']) {
+          if (!responseCategories.contains(expense['category'])) {
+            categoriesCurrencyExpenses[expense['category']] = {};
+            responseCategories.add(expense['category']);
+          }
+
+          if (!categoryColor.containsKey(expense['category'])) {
+            categoryColor[expense['category']] = expense['categoryColor'];
+          }
+
+          final splittedAmount = expense['amount'].toString().split(' ');
+          final parsedAmount = double.parse(splittedAmount[0]);
+
+          totalExpenses += parsedAmount;
+
+          final containsCurrency =
+              categoriesCurrencyExpenses[expense['category']]!
+                  .containsKey(splittedAmount[1]);
+
+          if (!containsCurrency) {
+            categoriesCurrencyExpenses[expense['category']]![
+                splittedAmount[1]] = parsedAmount;
+          } else {
+            final categoryCurrencyAmount = categoriesCurrencyExpenses[
+                expense['category']]![splittedAmount[1]]!;
+
+            categoriesCurrencyExpenses[expense['category']]![
+                splittedAmount[1]] = categoryCurrencyAmount + parsedAmount;
+          }
+        }
+
+        expenses = data['data'];
+        expensesCategories = responseCategories;
+      }
+    }
+
+    return (
+      expenses: expenses,
+      expensesCategories: expensesCategories,
+      totalExpenses: totalExpenses,
+      categoryColor: categoryColor,
+      categoriesCurrencyExpenses: categoriesCurrencyExpenses
+    );
+  }
+
   Future<Response> getExpensesByCategory(String categoryID) async {
     return await _api.finances.expense
         .getExpensesByCategoryIdRequest(categoryID);
