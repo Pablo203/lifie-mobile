@@ -266,9 +266,10 @@
       "FINANCES_MODULE": "Finances module",
       "FINANCES_MODULE_SUBSCRIPTION": "Finances Module Subscription",
       "FINANCE_MODULE_DESCRIPTION": "Extend existing functionalities of finance module and unlock completly new things",
-      "FINANCE_MODULE_DETAILS": "Purchasing this subscription will extend following functions <ul><li>Managing categories</li><li>Managing accounts</li></ul> and will unlock new functionalities such as <ul><li>Ability to set up budgets</li><li>Easier managment of credits</li><li>Reminders of upcoming credits payments</li><li>Adding and automated creation of reccuring expenses</li><li>Mass changing account of expenses and incomes</li><li>Mass changing category of expenses and incomes</li><li>Access to Summaries</li></ul> If you're not sure you can always try trial subscription. No credit card information is required",
+      "FINANCE_MODULE_DETAILS": "Purchasing this subscription will extend following functions <ul><li>Managing categories</li><li>Managing accounts</li></ul> and will unlock new functionalities such as <ul><li>Ability to set up budgets</li><li>Easier managment of credits</li><li>Reminders of upcoming credits payments</li><li>Adding and automated creation of reccuring expenses and incomes</li><li>Mass changing account of expenses and incomes</li><li>Mass changing category of expenses and incomes</li><li>Access to Summaries</li></ul> If you're not sure you can always try trial subscription. No credit card information is required",
       "LEARN_MORE": "Learn more",
       "MODULE": "Module",
+      "NO_ACTIVE_SUBSCRIPTIONS": "You have no active subscriptions",
       "STATUS": "Status",
       "STATUSES": {
         "active": "Active",
