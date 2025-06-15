@@ -61,18 +61,22 @@ class _GeneralTabState extends State<GeneralTab> {
                           labelText: context.tr(
                               '__COMPONENTS__.USER_PROFILE.DEFAULT_LANGUAGE'),
                           enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             borderSide: BorderSide(
                                 color: Color.fromARGB(255, 215, 215, 215)),
                           ),
                           focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             borderSide: BorderSide(
                                 color: Color.fromARGB(255, 165, 165, 165),
                                 width: 2),
                           ),
                           errorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             borderSide: BorderSide(color: Colors.red, width: 2),
                           ),
                           focusedErrorBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             borderSide: BorderSide(color: Colors.red, width: 2),
                           ),
                         ),

@@ -35,18 +35,22 @@ class _DeleteAccountTabState extends State<DeleteAccountTab> {
                         labelText:
                             context.tr('__COMPONENTS__.USER_PROFILE.USERNAME'),
                         enabledBorder: const OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
                           borderSide: BorderSide(
                               color: Color.fromARGB(255, 215, 215, 215)),
                         ),
                         focusedBorder: const OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
                           borderSide: BorderSide(
                               color: Color.fromARGB(255, 165, 165, 165),
                               width: 2),
                         ),
                         errorBorder: const OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
                           borderSide: BorderSide(color: Colors.red, width: 2),
                         ),
                         focusedErrorBorder: const OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(12)),
                           borderSide: BorderSide(color: Colors.red, width: 2),
                         ),
                       ),
