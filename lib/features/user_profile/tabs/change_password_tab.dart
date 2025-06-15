@@ -36,7 +36,7 @@ class _ChangePasswordTabState extends State<ChangePasswordTab> {
                     TextFormField(
                       obscureText: true,
                       controller: _passwordController,
-                      validator: validatePassword,
+                      validator: validatePassword(context),
                       decoration: InputDecoration(
                         labelText: context
                             .tr('__COMPONENTS__.USER_PROFILE.CURRENT_PASSWORD'),
@@ -67,7 +67,7 @@ class _ChangePasswordTabState extends State<ChangePasswordTab> {
                     TextFormField(
                       obscureText: true,
                       controller: _newPasswordController,
-                      validator: validatePassword,
+                      validator: validatePassword(context),
                       decoration: InputDecoration(
                         labelText: context
                             .tr('__COMPONENTS__.USER_PROFILE.NEW_PASSWORD'),
@@ -98,7 +98,7 @@ class _ChangePasswordTabState extends State<ChangePasswordTab> {
                     TextFormField(
                       obscureText: true,
                       controller: _confirmNewPasswordControler,
-                      validator: validatePassword,
+                      validator: validatePassword(context),
                       decoration: InputDecoration(
                         labelText: context.tr(
                             '__COMPONENTS__.USER_PROFILE.RE_ENTER_NEW_PASSWORD'),

@@ -94,7 +94,7 @@ class _LoginPageState extends State<LoginPage> {
       margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
       child: TextFormField(
         controller: _loginController,
-        validator: validateUsername,
+        validator: validateUsername(context),
         decoration: InputDecoration(
           labelText: context.tr('__COMPONENTS__.LOGIN.USERNAME'),
           enabledBorder: OutlineInputBorder(
@@ -125,7 +125,7 @@ class _LoginPageState extends State<LoginPage> {
       child: TextFormField(
         obscureText: _isObscured,
         controller: _passwordController,
-        validator: validatePassword,
+        validator: validatePassword(context),
         decoration: InputDecoration(
             labelText: context.tr('__COMPONENTS__.LOGIN.PASSWORD'),
             enabledBorder: const OutlineInputBorder(
@@ -165,7 +165,7 @@ class _LoginPageState extends State<LoginPage> {
               margin: const EdgeInsets.only(left: 15, right: 15, bottom: 15),
               child: TextFormField(
                 controller: _otpController,
-                validator: validateOtp,
+                validator: validateOtp(context),
                 decoration: InputDecoration(
                   labelText:
                       context.tr('__COMPONENTS__.LOGIN.ONE_TIME_PASSWORD'),
