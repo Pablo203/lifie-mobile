@@ -34,6 +34,7 @@ class _SummariesPageState extends State<SummariesPage>
   Map<double, String> accountsExpensesLabels = {};
   Map<String, List<FlSpot>> accountsExpenses = {};
   Map<String, String> accountsExpensesColors = {};
+  List<String> accountExpensesDisabledAccount = [];
 
   DateTime? accountsIncomesStartDate;
   DateTime? accountsIncomesEndDate;
@@ -41,18 +42,21 @@ class _SummariesPageState extends State<SummariesPage>
   Map<double, String> accountsIncomesLabels = {};
   Map<String, List<FlSpot>> accountsIncomes = {};
   Map<String, String> accountsIncomesColors = {};
+  List<String> accountIncomesDisabledAccount = [];
 
   DateTime? categoriesExpensesStartDate;
   DateTime? categoriesExpensesEndDate;
   List<String> categoriesExpensesCurrencies = [];
   Map<String, SummaryCurrencyInfo> categoriesExpensesChartInfo = {};
   List<String> categoriesExpensesLegendLables = [];
+  Map<String, List<String>> categoryExpensesDisabledCategories = {};
 
   DateTime? categoriesIncomesStartDate;
   DateTime? categoriesIncomesEndDate;
   List<String> categoriesIncomesCurrencies = [];
   Map<String, SummaryCurrencyInfo> categoriesIncomesChartInfo = {};
   List<String> categoriesIncomesLegendLables = [];
+  Map<String, List<String>> categoryIncomesDisabledCategories = {};
 
   @override
   void initState() {
@@ -309,18 +313,28 @@ class _SummariesPageState extends State<SummariesPage>
         ),
         datesWidget('accountsExpenses', accountsExpensesStartDate,
             accountsExpensesEndDate, getAccountsExpenses),
-        chartWidget(accountsExpensesLabels, accountsExpenses,
-            accountsExpensesLegendLables, accountsExpensesColors),
-        chartLegendWidget(accountsExpensesLegendLables, accountsExpensesColors),
+        chartWidget(
+            accountsExpensesLabels,
+            accountsExpenses,
+            accountsExpensesLegendLables,
+            accountsExpensesColors,
+            'accountExpenses'),
+        chartLegendWidget(accountsExpensesLegendLables, accountsExpensesColors,
+            'accountExpenses'),
         Text(
           context.tr('__COMPONENTS__.SUMMARIES.ACCOUNTS_INCOMES_CHART'),
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         datesWidget('accountsIncomes', accountsIncomesStartDate,
             accountsIncomesEndDate, getAccountsIncomes),
-        chartWidget(accountsIncomesLabels, accountsIncomes,
-            accountsIncomesLegendLables, accountsIncomesColors),
-        chartLegendWidget(accountsIncomesLegendLables, accountsIncomesColors),
+        chartWidget(
+            accountsIncomesLabels,
+            accountsIncomes,
+            accountsIncomesLegendLables,
+            accountsIncomesColors,
+            'accountIncomes'),
+        chartLegendWidget(accountsIncomesLegendLables, accountsIncomesColors,
+            'accountIncomes'),
         Text(
           context.tr('__COMPONENTS__.SUMMARIES.CATEGORIES_EXPENSES_CHART'),
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
@@ -537,7 +551,8 @@ class _SummariesPageState extends State<SummariesPage>
       Map<double, String> labels,
       Map<String, List<FlSpot>> dataSpots,
       List<String> legendLabels,
-      Map<String, String> labelsColors) {
+      Map<String, String> labelsColors,
+      String chartType) {
     double reservedSizeAmount = 50;
 
     if (legendLabels.isEmpty) {
@@ -551,6 +566,14 @@ class _SummariesPageState extends State<SummariesPage>
 
     return Card(
       elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+          bottomLeft: Radius.circular(0),
+          bottomRight: Radius.circular(0),
+        ),
+      ),
       child: Container(
         height: 600,
         width: double.infinity,
@@ -596,6 +619,13 @@ class _SummariesPageState extends State<SummariesPage>
                 border: Border.all(color: Colors.black),
               ),
               lineBarsData: legendLabels.map((label) {
+                if (chartType == 'accountExpenses' &&
+                    accountExpensesDisabledAccount.contains(label)) {
+                  return LineChartBarData();
+                } else if (chartType == 'accountIncomes' &&
+                    accountIncomesDisabledAccount.contains(label)) {
+                  return LineChartBarData();
+                }
                 if (labelsColors[label] == null) {
                   return LineChartBarData();
                 }
@@ -619,12 +649,21 @@ class _SummariesPageState extends State<SummariesPage>
     );
   }
 
-  Widget chartLegendWidget(
-      List<String> legendLabels, Map<String, String> labelsColors) {
+  Widget chartLegendWidget(List<String> legendLabels,
+      Map<String, String> labelsColors, String legendType) {
     if (legendLabels.isEmpty) {
       return Container();
     }
+
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(0),
+          topRight: Radius.circular(0),
+          bottomLeft: Radius.circular(16),
+          bottomRight: Radius.circular(16),
+        ),
+      ),
       elevation: 3,
       child: Padding(
         padding: const EdgeInsets.only(top: 8.0, bottom: 8.0, right: 8.0),
@@ -638,23 +677,62 @@ class _SummariesPageState extends State<SummariesPage>
               final color = labelsColors[label].toString();
               final List<String> rgb =
                   color.substring(4, color.length - 1).split(', ');
-              return Row(
-                children: [
-                  SizedBox(width: 8),
-                  Container(
-                    width: 12,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      color: Color.fromARGB(255, int.parse(rgb[0]),
-                          int.parse(rgb[1]), int.parse(rgb[2])),
-                      borderRadius: BorderRadius.circular(2),
+
+              bool textStrike = false;
+
+              if (legendType == 'accountExpenses' &&
+                  accountExpensesDisabledAccount.contains(label)) {
+                textStrike = true;
+              } else if (legendType == 'accountIncomes' &&
+                  accountIncomesDisabledAccount.contains(label)) {
+                textStrike = true;
+              }
+
+              return InkWell(
+                onTap: () {
+                  if (legendType == 'accountExpenses') {
+                    final tempArray = accountExpensesDisabledAccount;
+                    tempArray.contains(label)
+                        ? tempArray.remove(label)
+                        : tempArray.add(label);
+                    setState(() {
+                      accountExpensesDisabledAccount = tempArray;
+                    });
+                  } else if (legendType == 'accountIncomes') {
+                    final tempArray = accountIncomesDisabledAccount;
+                    tempArray.contains(label)
+                        ? tempArray.remove(label)
+                        : tempArray.add(label);
+                    setState(() {
+                      accountIncomesDisabledAccount = tempArray;
+                    });
+                  }
+                },
+                child: Row(
+                  children: [
+                    SizedBox(width: 8),
+                    Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: Color.fromARGB(255, int.parse(rgb[0]),
+                            int.parse(rgb[1]), int.parse(rgb[2])),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    width: 8,
-                  ),
-                  Text(utf8.decode(label.codeUnits))
-                ],
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      utf8.decode(label.codeUnits),
+                      style: TextStyle(
+                        decoration: textStrike
+                            ? TextDecoration.lineThrough
+                            : TextDecoration.none,
+                      ),
+                    )
+                  ],
+                ),
               );
             }).toList(),
           ),
@@ -667,6 +745,14 @@ class _SummariesPageState extends State<SummariesPage>
       TabController tabController, List<String> currenciesList) {
     return Card(
       elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+          bottomLeft: Radius.circular(0),
+          bottomRight: Radius.circular(0),
+        ),
+      ),
       child: Container(
         padding: EdgeInsets.all(16),
         child: TabBar(
@@ -683,6 +769,14 @@ class _SummariesPageState extends State<SummariesPage>
       List<String> currenciesList, bool isExpenses) {
     if (currenciesList.isEmpty) {
       return Container();
+    }
+    for (final currency in currenciesList) {
+      if (isExpenses && categoryExpensesDisabledCategories[currency] == null) {
+        categoryExpensesDisabledCategories[currency] = [];
+      } else if (!isExpenses &&
+          categoryIncomesDisabledCategories[currency] == null) {
+        categoryIncomesDisabledCategories[currency] = [];
+      }
     }
     return SizedBox(
         height: 605,
@@ -701,9 +795,10 @@ class _SummariesPageState extends State<SummariesPage>
                                     chartData: categoriesExpensesChartInfo,
                                     chartLabels: categoriesExpensesLegendLables,
                                     chartCurrencies:
-                                        categoriesExpensesCurrencies)),
+                                        categoriesExpensesCurrencies),
+                                true),
                             categoryTabLegend(
-                                currency, categoriesExpensesChartInfo)
+                                currency, categoriesExpensesChartInfo, true)
                           ]
                         : [
                             categoryTab(
@@ -712,17 +807,18 @@ class _SummariesPageState extends State<SummariesPage>
                                     chartData: categoriesIncomesChartInfo,
                                     chartLabels: categoriesIncomesLegendLables,
                                     chartCurrencies:
-                                        categoriesIncomesCurrencies)),
+                                        categoriesIncomesCurrencies),
+                                false),
                             categoryTabLegend(
-                                currency, categoriesIncomesChartInfo)
+                                currency, categoriesIncomesChartInfo, false)
                           ],
                   )))
               .toList(),
         ));
   }
 
-  Widget categoryTabLegend(
-      String currency, Map<String, SummaryCurrencyInfo> chartData) {
+  Widget categoryTabLegend(String currency,
+      Map<String, SummaryCurrencyInfo> chartData, bool isExpenses) {
     final chartInformation = chartData[currency];
 
     if (chartInformation == null) {
@@ -738,6 +834,14 @@ class _SummariesPageState extends State<SummariesPage>
 
     return Card(
       elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(0),
+          topRight: Radius.circular(0),
+          bottomLeft: Radius.circular(16),
+          bottomRight: Radius.circular(16),
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.only(top: 8.0, bottom: 8.0, right: 8.0),
         child: SingleChildScrollView(
@@ -753,23 +857,70 @@ class _SummariesPageState extends State<SummariesPage>
                 final color = categoryColorMap[category].toString();
                 final List<String> rgb =
                     color.substring(4, color.length - 1).split(', ');
-                return Row(
-                  children: [
-                    SizedBox(width: 8),
-                    Container(
-                      width: 12,
-                      height: 12,
-                      decoration: BoxDecoration(
-                        color: Color.fromARGB(255, int.parse(rgb[0]),
-                            int.parse(rgb[1]), int.parse(rgb[2])),
-                        borderRadius: BorderRadius.circular(2),
+
+                bool textStrike = false;
+
+                if (isExpenses &&
+                    categoryExpensesDisabledCategories[currency]!
+                        .contains(category)) {
+                  textStrike = true;
+                } else if (!isExpenses &&
+                    categoryIncomesDisabledCategories[currency]!
+                        .contains(category)) {
+                  textStrike = true;
+                }
+
+                return InkWell(
+                  onTap: () {
+                    if (isExpenses) {
+                      final tempArray =
+                          categoryExpensesDisabledCategories[currency]!;
+                      tempArray.contains(category)
+                          ? tempArray.remove(category)
+                          : tempArray.add(category);
+                      setState(() {
+                        categoryExpensesDisabledCategories[currency] =
+                            tempArray;
+                      });
+                    } else {
+                      final tempArray =
+                          categoryIncomesDisabledCategories[currency]!;
+                      tempArray.contains(category)
+                          ? tempArray.remove(category)
+                          : tempArray.add(category);
+
+                      final tempMap = categoryIncomesDisabledCategories;
+                      tempMap[currency] = tempArray;
+                      setState(() {
+                        categoryIncomesDisabledCategories = tempMap;
+                      });
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      SizedBox(width: 8),
+                      Container(
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: Color.fromARGB(255, int.parse(rgb[0]),
+                              int.parse(rgb[1]), int.parse(rgb[2])),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(utf8.decode(category.codeUnits))
-                  ],
+                      SizedBox(
+                        width: 8,
+                      ),
+                      Text(
+                        utf8.decode(category.codeUnits),
+                        style: TextStyle(
+                          decoration: textStrike
+                              ? TextDecoration.lineThrough
+                              : TextDecoration.none,
+                        ),
+                      )
+                    ],
+                  ),
                 );
               }).toList(),
             ),
@@ -779,7 +930,8 @@ class _SummariesPageState extends State<SummariesPage>
     );
   }
 
-  Widget categoryTab(String currency, SummaryChartModel chartData) {
+  Widget categoryTab(
+      String currency, SummaryChartModel chartData, bool isExpenses) {
     if (!chartData.chartData.containsKey(currency)) {
       return Card();
     }
@@ -819,6 +971,14 @@ class _SummariesPageState extends State<SummariesPage>
     }
     return Card(
       elevation: 3,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(0),
+          topRight: Radius.circular(0),
+          bottomLeft: Radius.circular(0),
+          bottomRight: Radius.circular(0),
+        ),
+      ),
       child: SizedBox(
         height: 550,
         child: Container(
@@ -871,6 +1031,17 @@ class _SummariesPageState extends State<SummariesPage>
                   if (chartLabelsColorsMap[label] == null) {
                     return LineChartBarData();
                   }
+
+                  if (isExpenses &&
+                      categoryExpensesDisabledCategories[currency]!
+                          .contains(label)) {
+                    return LineChartBarData();
+                  } else if (!isExpenses &&
+                      categoryIncomesDisabledCategories[currency]!
+                          .contains(label)) {
+                    return LineChartBarData();
+                  }
+
                   final color = chartLabelsColorsMap[label].toString();
                   final List<String> rgb =
                       color.substring(4, color.length - 1).split(', ');
