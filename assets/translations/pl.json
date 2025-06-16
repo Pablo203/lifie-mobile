@@ -14,8 +14,8 @@
       "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Wyłącz z ogólnego balansu",
       "ACTN_CHANGE_EXPENSE_ACCOUNT": "Zmień konto",
       "ACTN_CHANGE_EXPENSE_CATEGORY": "Zmień kategorię",
-      "ACTN_CHANGE_INCOME_ACCOUNT": "Zmień konto przychodów",
-      "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię przychodów",
+      "ACTN_CHANGE_INCOME_ACCOUNT": "Zmień konto",
+      "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię",
       
       "ACTN_MARK_CREDIT_AS_PAID": "Oznacz kredyt jako opłacony"
     }

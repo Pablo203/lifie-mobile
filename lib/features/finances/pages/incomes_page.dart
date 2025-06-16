@@ -67,53 +67,15 @@ class _IncomesPageState extends State<IncomesPage> {
     }
 
     final response = await FinancesIncomesRepository(context)
-        .getIncomes(startDate, endDate, textValue);
+        .getIncomesInformations(startDate, endDate, textValue);
 
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-
-      if (data['data'] != null) {
-        final List<String> responseCategories = [];
-        double summedIncomes = 0;
-
-        for (final income in data['data']) {
-          if (!responseCategories.contains(income['category'])) {
-            categoriesCurrencyIncomes[income['category']] = {};
-            responseCategories.add(income['category']);
-          }
-
-          if (!categoryColor.containsKey(income['category'])) {
-            categoryColor[income['category']] = income['categoryColor'];
-          }
-
-          final splittedAmount = income['amount'].toString().split(' ');
-          final parsedAmount = double.parse(splittedAmount[0]);
-
-          summedIncomes += parsedAmount;
-
-          final containsCurrency =
-              categoriesCurrencyIncomes[income['category']]!
-                  .containsKey(splittedAmount[1]);
-
-          if (!containsCurrency) {
-            categoriesCurrencyIncomes[income['category']]![splittedAmount[1]] =
-                parsedAmount;
-          } else {
-            final categoryCurrencyAmount = categoriesCurrencyIncomes[
-                income['category']]![splittedAmount[1]]!;
-
-            categoriesCurrencyIncomes[income['category']]![splittedAmount[1]] =
-                categoryCurrencyAmount + parsedAmount;
-          }
-        }
-
-        setState(() {
-          incomes = data['data'];
-          incomesCategories = responseCategories;
-          totalIncomes = summedIncomes;
-        });
-      }
-    }
+    setState(() {
+      incomes = response.incomes;
+      incomesCategories = response.incomesCategories;
+      totalIncomes = response.totalIncomes;
+      categoryColor = response.categoryColor;
+      categoriesCurrencyIncomes = response.categoriesCurrencyIncomes;
+    });
   }
 
   Future<void> getAccountsOptions() async {
@@ -140,25 +102,19 @@ class _IncomesPageState extends State<IncomesPage> {
       body: Column(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: MediaQuery.of(context).size.height,
-                ),
-                child: IntrinsicHeight(
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    child: isLoading
-                        ? const Center(child: CircularProgressIndicator())
-                        : error != null
-                            ? Center(child: Text(error!))
-                            : financesIncomes(),
-                  ),
-                ),
-              ),
-            ),
+            child: isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : error != null
+                    ? Center(child: Text(error!))
+                    : SingleChildScrollView(
+                        padding: const EdgeInsets.all(8),
+                        child: financesIncomes(),
+                      ),
           ),
-          Container(padding: const EdgeInsets.all(16), child: incomesList())
+          Container(
+            padding: const EdgeInsets.all(16),
+            child: incomesList(),
+          ),
         ],
       ),
     );
@@ -170,6 +126,58 @@ class _IncomesPageState extends State<IncomesPage> {
       children: [
         ActionBarWidget(
             viewName: 'financesIncomes', onStateChanged: getIncomes),
+        Container(
+          padding: const EdgeInsets.only(top: 2, left: 12),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.INCOMES'),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+        ),
+        SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+            padding: EdgeInsets.only(top: 8),
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText:
+                  context.tr('__COMPONENTS__.EXPENSES_INCOMES.SELECT_ACCOUNT'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+              enabledBorder: const OutlineInputBorder(
+                borderSide:
+                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
+              ),
+              focusedBorder: const OutlineInputBorder(
+                borderSide: BorderSide(
+                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
+              ),
+              errorBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.red, width: 2),
+              ),
+              focusedErrorBorder: const OutlineInputBorder(
+                borderSide: BorderSide(color: Colors.red, width: 2),
+              ),
+            ),
+            value: selectedAccount,
+            items: accountsOptions.map((account) {
+              String textValue = '';
+              if (account == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS') {
+                textValue = context.tr(account);
+              } else {
+                textValue = utf8.decode(account.codeUnits);
+              }
+              return DropdownMenuItem(
+                  value: account,
+                  child: Text(
+                    textValue,
+                    overflow: TextOverflow.ellipsis,
+                  ));
+            }).toList(),
+            onChanged: (value) {
+              setState(() {
+                final account = value!;
+                fs.selectedAccount = account;
+                selectedAccount = account;
+              });
+              getIncomes();
+            }),
+        SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -252,57 +260,8 @@ class _IncomesPageState extends State<IncomesPage> {
             ),
           ],
         ),
-        Container(
-          padding: const EdgeInsets.only(top: 2, left: 12),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.INCOMES'),
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-        ),
-        DropdownButtonFormField<String>(
-            padding: EdgeInsets.only(top: 8),
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText:
-                  context.tr('__COMPONENTS__.EXPENSES_INCOMES.SELECT_ACCOUNT'),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-              enabledBorder: const OutlineInputBorder(
-                borderSide:
-                    BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
-              ),
-              focusedBorder: const OutlineInputBorder(
-                borderSide: BorderSide(
-                    color: Color.fromARGB(255, 165, 165, 165), width: 2),
-              ),
-              errorBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              ),
-              focusedErrorBorder: const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              ),
-            ),
-            value: selectedAccount,
-            items: accountsOptions.map((account) {
-              String textValue = '';
-              if (account == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS') {
-                textValue = context.tr(account);
-              } else {
-                textValue = utf8.decode(account.codeUnits);
-              }
-              return DropdownMenuItem(
-                  value: account,
-                  child: Text(
-                    textValue,
-                    overflow: TextOverflow.ellipsis,
-                  ));
-            }).toList(),
-            onChanged: (value) {
-              setState(() {
-                final account = value!;
-                fs.selectedAccount = account;
-                selectedAccount = account;
-              });
-              getIncomes();
-            }),
         incomesChart(),
+        chartLegend()
       ],
     );
   }
@@ -313,10 +272,9 @@ class _IncomesPageState extends State<IncomesPage> {
         isScrollControlled: true,
         builder: (ctx) => FinancesIncomesList(
               refreshMethod: getIncomes,
-              totalIncomes: totalIncomes.toStringAsFixed(2),
-              incomes: incomes,
-              incomesCategories: incomesCategories,
-              categoryColor: categoryColor,
+              startDate: startDate,
+              endDate: endDate,
+              accountName: selectedAccount,
             ));
   }
 
@@ -344,74 +302,85 @@ class _IncomesPageState extends State<IncomesPage> {
     );
   }
 
+  Widget chartLegend() {
+    if (incomesCategories.isEmpty) {
+      return Container();
+    }
+    return Card(
+      elevation: 3,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8.0, bottom: 8.0, right: 8.0),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints:
+                BoxConstraints(minWidth: MediaQuery.of(context).size.width),
+            child: Row(
+              children: incomesCategories.map((category) {
+                final String color = categoryColor[category] as String;
+                final List<String> rgb =
+                    color.substring(4, color.length - 1).split(', ');
+
+                return Row(
+                  children: [
+                    SizedBox(width: 8),
+                    Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: Color.fromARGB(
+                          255,
+                          int.parse(rgb[0]),
+                          int.parse(rgb[1]),
+                          int.parse(rgb[2]),
+                        ),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Text(utf8.decode(category.codeUnits)),
+                  ],
+                );
+              }).toList(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget incomesChart() {
     return Container(
-      height: 300,
+      height: 350,
       padding: EdgeInsets.all(8),
       child: Stack(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: PieChart(
-                  PieChartData(
-                    sections: _getSections(),
-                    pieTouchData: PieTouchData(
-                      enabled: true,
-                      touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                        if (!event.isInterestedForInteractions ||
-                            pieTouchResponse == null ||
-                            pieTouchResponse.touchedSection == null) {
-                          setState(() {
-                            touchedIndex = -1;
-                          });
-                          return;
-                        }
+          PieChart(
+            PieChartData(
+              sections: _getSections(),
+              pieTouchData: PieTouchData(
+                enabled: true,
+                touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                  if (!event.isInterestedForInteractions ||
+                      pieTouchResponse == null ||
+                      pieTouchResponse.touchedSection == null) {
+                    setState(() {
+                      touchedIndex = -1;
+                    });
+                    return;
+                  }
 
-                        setState(() {
-                          touchedIndex = pieTouchResponse
-                              .touchedSection!.touchedSectionIndex;
-                        });
-                      },
-                    ),
-                  ),
-                  duration: Duration(milliseconds: 150),
-                  curve: Curves.linear,
-                ),
+                  setState(() {
+                    touchedIndex =
+                        pieTouchResponse.touchedSection!.touchedSectionIndex;
+                  });
+                },
               ),
-              SizedBox(width: 8),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ...incomesCategories.map((category) {
-                    final String color = categoryColor[category] as String;
-                    final List<String> rgb =
-                        color.substring(4, color.length - 1).split(', ');
-
-                    return Row(
-                      children: [
-                        Container(
-                          width: 4,
-                          height: 15,
-                          margin: EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: Color.fromARGB(
-                              255,
-                              int.parse(rgb[0]),
-                              int.parse(rgb[1]),
-                              int.parse(rgb[2]),
-                            ),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        Text(utf8.decode(category.codeUnits)),
-                      ],
-                    );
-                  }),
-                ],
-              ),
-            ],
+            ),
+            duration: Duration(milliseconds: 150),
+            curve: Curves.linear,
           ),
           if (touchedIndex != -1 &&
               selectedAccount == '__COMPONENTS__.EXPENSES_INCOMES.ALL_ACCOUNTS')
@@ -512,7 +481,7 @@ class _IncomesPageState extends State<IncomesPage> {
             255, int.parse(rgb[0]), int.parse(rgb[1]), int.parse(rgb[2])),
         value: totalIncome,
         title: totalIncome.toString(),
-        radius: 80,
+        radius: 90,
         titleStyle: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
