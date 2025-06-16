@@ -276,16 +276,20 @@ class _WizardDialogState extends State<WizardDialog> {
             labelText: field.isRequired ? '${field.label}*' : field.label,
             contentPadding: const EdgeInsets.symmetric(horizontal: 12),
             enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
             ),
             focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(
                   color: Color.fromARGB(255, 165, 165, 165), width: 2),
             ),
             errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
             focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(12)),
               borderSide: BorderSide(color: Colors.red, width: 2),
             ),
           ),
@@ -306,16 +310,20 @@ class _WizardDialogState extends State<WizardDialog> {
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
         enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
         ),
         focusedBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide:
               BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
         ),
         errorBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
         focusedErrorBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
       ),
@@ -354,16 +362,20 @@ class _WizardDialogState extends State<WizardDialog> {
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
         enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
         ),
         focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide:
               BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
         ),
         errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
       ),
@@ -386,16 +398,20 @@ class _WizardDialogState extends State<WizardDialog> {
         labelText: field.isRequired ? '${field.label}*' : field.label,
         contentPadding: const EdgeInsets.symmetric(horizontal: 12),
         enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
         ),
         focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide:
               BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
         ),
         errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
       ),
@@ -479,16 +495,20 @@ class _WizardDialogState extends State<WizardDialog> {
         suffixIcon: Icon(Icons.calendar_today),
         labelText: field.isRequired ? '${field.label}*' : field.label,
         enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Color.fromARGB(255, 215, 215, 215)),
         ),
         focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide:
               BorderSide(color: Color.fromARGB(255, 165, 165, 165), width: 2),
         ),
         errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
         focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: Colors.red, width: 2),
         ),
       ),

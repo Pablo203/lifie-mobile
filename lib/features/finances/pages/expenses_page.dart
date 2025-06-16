@@ -306,6 +306,9 @@ class _ExpensesPageState extends State<ExpensesPage> {
   }
 
   Widget chartLegend() {
+    if (expensesCategories.isEmpty) {
+      return Container();
+    }
     return Card(
       elevation: 3,
       child: Padding(
