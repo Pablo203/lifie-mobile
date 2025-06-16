@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
@@ -7,18 +8,16 @@ import 'package:lifie_mobile/shared/services/view_service.dart';
 
 class FinancesIncomesList extends StatefulWidget {
   final Future<void> Function() refreshMethod;
-  final String? totalIncomes;
-  final List<dynamic> incomes;
-  final List<String> incomesCategories;
-  final Map<String, String> categoryColor;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final String accountName;
 
   const FinancesIncomesList(
       {Key? key,
       this.refreshMethod = _defaultRefreshMethod,
-      this.totalIncomes,
-      this.incomes = const [],
-      this.incomesCategories = const [],
-      this.categoryColor = const {}})
+      this.startDate,
+      this.endDate,
+      this.accountName = ''})
       : super(key: key);
 
   static Future<void> _defaultRefreshMethod() async {}
@@ -31,13 +30,34 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
   final ViewService vs = ViewService();
   bool selectionEnabled = false;
   List<String> selectedIds = [];
+  bool deletedIncome = false;
+
+  List<dynamic> incomes = [];
+  List<String> incomesCategories = [];
+  double totalIncomes = 0;
+  Map<String, String> categoryColor = {};
 
   @override
   void initState() {
     super.initState();
 
+    getIncomes();
+
     selectionEnabled = vs.objID.isNotEmpty;
     selectedIds = vs.objID;
+  }
+
+  Future<void> getIncomes() async {
+    final response = await FinancesIncomesRepository(context)
+        .getIncomesInformations(widget.startDate, widget.endDate,
+            utf8.decode(widget.accountName.codeUnits));
+
+    setState(() {
+      incomes = response.incomes;
+      incomesCategories = response.incomesCategories;
+      totalIncomes = response.totalIncomes;
+      categoryColor = response.categoryColor;
+    });
   }
 
   @override
@@ -52,8 +72,9 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
               height: 16,
             ),
             InkWell(
-              onTap: () {
+              onTap: () async {
                 Navigator.pop(context);
+                await widget.refreshMethod();
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -66,7 +87,7 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
                       margin: EdgeInsets.all(8),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: Colors.lightGreen),
-                      child: Text(widget.totalIncomes!,
+                      child: Text(totalIncomes.toStringAsFixed(2),
                           style: TextStyle(fontSize: 18)),
                     ),
                   ),
@@ -74,6 +95,7 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
                 ],
               ),
             ),
+            actions(context),
             ...getIncomesList(context)
           ],
         ),
@@ -81,10 +103,57 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
     );
   }
 
+  Widget actions(BuildContext context) {
+    return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(8),
+        child: Row(
+          spacing: 8,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                onPressed: () async {
+                  await FinancesIncomesRepository(context)
+                      .changeIncomeCategory();
+                  await getIncomes();
+                },
+                child: Text(context.tr(
+                    '__ACTIONS_NAMES__.__FINANCES__.ACTN_CHANGE_INCOME_CATEGORY'))),
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                onPressed: () async {
+                  await FinancesIncomesRepository(context)
+                      .changeIncomeAccount();
+                  await getIncomes();
+                },
+                child: Text(context.tr(
+                    '__ACTIONS_NAMES__.__FINANCES__.ACTN_CHANGE_INCOME_ACCOUNT')))
+          ],
+        ));
+  }
+
   List<Widget> getIncomesList(BuildContext context) {
     final Map<String, List<Widget>> categoryIncomes = {};
+    final Map<String, double> categoryTotalIncomes = {};
 
-    for (final income in widget.incomes) {
+    for (final income in incomes) {
+      double numberAmount = 0;
+      String stringAmount = income['amount'].toString();
+      if (stringAmount.contains((' '))) {
+        numberAmount = double.tryParse(stringAmount.split(' ')[0])!;
+      } else {
+        numberAmount = double.tryParse(stringAmount)!;
+      }
+
       final incomeID = income['id'];
       final listTileElement = ListTile(
         tileColor: vs.objID.contains(incomeID)
@@ -129,10 +198,10 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
                 await FinancesIncomesRepository(context).deleteIncome(incomeID);
 
             if (response) {
-              await widget.refreshMethod();
-              if (context.mounted) {
-                Navigator.pop(context);
-              }
+              setState(() {
+                deletedIncome = true;
+              });
+              await getIncomes();
             }
           },
         ),
@@ -140,15 +209,18 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
 
       if (categoryIncomes.containsKey(income['category'])) {
         categoryIncomes[income['category']]?.add(listTileElement);
+        categoryTotalIncomes[income['category']] =
+            categoryTotalIncomes[income['category']]! + numberAmount;
       } else {
         categoryIncomes[income['category']] = [listTileElement];
+        categoryTotalIncomes[income['category']] = numberAmount;
       }
     }
 
     final List<Widget> categoriesIncomes = [];
 
-    for (final category in widget.incomesCategories) {
-      final String color = widget.categoryColor[category] as String;
+    for (final category in incomesCategories) {
+      final String color = categoryColor[category] as String;
       final List<String> rgb = color.substring(4, color.length - 1).split(', ');
 
       categoriesIncomes.add(ExpansionTile(
@@ -169,7 +241,7 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      utf8.decode(category.toString().codeUnits),
+                      '${utf8.decode(category.toString().codeUnits)} - ${categoryTotalIncomes[category]!.toStringAsFixed(2)}',
                       style: const TextStyle(
                           fontSize: 16, fontWeight: FontWeight.w700),
                       maxLines: 2,

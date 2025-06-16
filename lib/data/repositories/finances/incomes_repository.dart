@@ -32,6 +32,75 @@ class FinancesIncomesRepository {
     return response;
   }
 
+  Future<
+          ({
+            List<dynamic> incomes,
+            List<String> incomesCategories,
+            double totalIncomes,
+            Map<String, String> categoryColor,
+            Map<String, Map<String, double>> categoriesCurrencyIncomes
+          })>
+      getIncomesInformations(
+          DateTime? startDate, DateTime? endDate, String accountName) async {
+    List<dynamic> incomes = [];
+    List<String> incomesCategories = [];
+    double totalIncomes = 0;
+    Map<String, String> categoryColor = {};
+    Map<String, Map<String, double>> categoriesCurrencyIncomes = {};
+
+    final response = await getIncomes(startDate, endDate, accountName);
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      if (data['data'] != null) {
+        final List<String> responseCategories = [];
+
+        for (final income in data['data']) {
+          if (!responseCategories.contains(income['category'])) {
+            categoriesCurrencyIncomes[income['category']] = {};
+            responseCategories.add(income['category']);
+          }
+
+          if (!categoryColor.containsKey(income['category'])) {
+            categoryColor[income['category']] = income['categoryColor'];
+          }
+
+          final splittedAmount = income['amount'].toString().split(' ');
+          final parsedAmount = double.parse(splittedAmount[0]);
+
+          totalIncomes += parsedAmount;
+
+          final containsCurrency =
+              categoriesCurrencyIncomes[income['category']]!
+                  .containsKey(splittedAmount[1]);
+
+          if (!containsCurrency) {
+            categoriesCurrencyIncomes[income['category']]![splittedAmount[1]] =
+                parsedAmount;
+          } else {
+            final categoryCurrencyAmount = categoriesCurrencyIncomes[
+                income['category']]![splittedAmount[1]]!;
+
+            categoriesCurrencyIncomes[income['category']]![splittedAmount[1]] =
+                categoryCurrencyAmount + parsedAmount;
+          }
+        }
+
+        incomes = data['data'];
+        incomesCategories = responseCategories;
+      }
+    }
+
+    return (
+      incomes: incomes,
+      incomesCategories: incomesCategories,
+      totalIncomes: totalIncomes,
+      categoryColor: categoryColor,
+      categoriesCurrencyIncomes: categoriesCurrencyIncomes
+    );
+  }
+
   Future<Response> getIncomesByCategory(String categoryID) async {
     return await _api.finances.income.getIncomesByCategoryIdRequest(categoryID);
   }

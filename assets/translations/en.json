@@ -14,8 +14,8 @@
       "ACTN_CHANGE_EXCLUDE_FROM_BALANCE": "Exclude from total balance",
       "ACTN_CHANGE_EXPENSE_ACCOUNT": "Change account",
       "ACTN_CHANGE_EXPENSE_CATEGORY": "Change category",
-      "ACTN_CHANGE_INCOME_ACCOUNT": "Change incomes account",
-      "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes category",
+      "ACTN_CHANGE_INCOME_ACCOUNT": "Change incomes",
+      "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes",
       
       "ACTN_MARK_CREDIT_AS_PAID": "Mark credit as paid"
     }
