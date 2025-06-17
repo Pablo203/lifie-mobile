@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:lifie_mobile/data/repositories/subscription_repository.dart';
 import 'package:lifie_mobile/shared/config/action_config.dart';
 import 'package:lifie_mobile/shared/models/action.dart';
 import 'package:lifie_mobile/shared/services/action_service.dart';
@@ -29,7 +30,20 @@ class _ActionBarWidgetState extends State<ActionBarWidget> {
 
   Future<void> getActions() async {
     final config = actionConfig[widget.viewName];
+    final subscriptions =
+        await SubscriptionRepository(context).getUserSubsriptions();
+
     for (final action in config!['actions']!) {
+      final subscriptionRequired = action['subscriptionRequired'] as bool;
+      final subscriptionTypeRequired =
+          action['subscriptionTypeRequired'].toString();
+
+      if (subscriptionRequired) {
+        if (!(subscriptions[subscriptionTypeRequired] as bool)) {
+          continue;
+        }
+      }
+
       actions.add(ViewAction(
           displayName: action['displayName'] as String,
           actionName: action['actionName'] as String,
