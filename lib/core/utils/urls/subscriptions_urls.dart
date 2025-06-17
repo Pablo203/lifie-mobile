@@ -9,6 +9,7 @@ class Subscriptions {
       '$baseApiUrl/subscriptions/cancel-subscription/';
   final String cancelAllUserSubscriptions =
       '$baseApiUrl/subscriptions/user-subscriptions/cancel-all/';
+  final String premiumCodeUse = '$baseApiUrl/subscriptions/premium-code-use/';
   final String userSubscription =
       '$baseApiUrl/subscriptions/user-subscription/';
   final String userSubscriptionTrial =
