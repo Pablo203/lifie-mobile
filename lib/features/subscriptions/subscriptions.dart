@@ -99,12 +99,12 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                       .tr("__COMPONENTS__.SUBSCRIPTIONS.STATUSES.$status"))),
               Text(''),
               ElevatedButton(
-                  onPressed: status == 'cancelled'
-                      ? null
-                      : () {
+                  onPressed: status == 'active'
+                      ? () {
                           SubscriptionRepository(context)
                               .cancelSubscription(context, subscriptionID);
-                        },
+                        }
+                      : null,
                   style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
                       foregroundColor: Colors.white,
