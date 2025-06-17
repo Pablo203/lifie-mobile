@@ -120,4 +120,18 @@ class SubscriptionRepository {
           'warning');
     }
   }
+
+  Future<Map<String, bool>> getUserSubsriptions() async {
+    final response = await _api.subscription.getSubscriptionsRequest();
+    if (response.statusCode == 200) {
+      final body = json.decode(response.body);
+      final Map<String, bool> subscriptions = {};
+      body['data'][0]
+          .keys
+          .forEach((key) => subscriptions[key] = body['data'][0][key]);
+      return subscriptions;
+    }
+
+    return {};
+  }
 }
