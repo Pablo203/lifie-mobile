@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/user_notification.dart';
 import 'package:lifie_mobile/data/providers/notifications_provider.dart';
+import 'package:lifie_mobile/shared/services/wizard_service.dart';
 import 'package:lifie_mobile/shared/widgets/confirm_widget.dart';
 import 'package:provider/provider.dart';
 
@@ -119,6 +120,58 @@ class SubscriptionRepository {
               '__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIPTION_CANCELLED_SUCCESSFULLY'),
           'warning');
     }
+  }
+
+  Future<bool> activatePremiumCode(BuildContext context) async {
+    final WizardService wizardService = WizardService();
+
+    wizardService.allowSave(() {
+      final codeLength = wizardService.getValue('code').toString().length;
+      if (codeLength > 15) {
+        showSnackbar(
+            repoContext,
+            '__ACTION_TEXT__.SUBSCRIPTIONS.PREMIUM_CODE_TOO_LONG'.tr(),
+            'warning');
+        return false;
+      }
+      return true;
+    });
+
+    await wizardService.create(context, 'usePremiumCode');
+
+    final wizardDestroyed = await wizardService.destroy();
+
+    if (!wizardDestroyed.save) {
+      return false;
+    }
+
+    final String code = wizardDestroyed.savedFields['code'];
+
+    final response =
+        await _api.subscription.usePremiumCode(code.toUpperCase().trim());
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      if (!data['data']) {
+        if (data['message'] != '') {
+          showSnackbar(context, context.tr(data['message']), 'warning');
+        } else {
+          showSnackbar(
+              context,
+              '__ACTION_TEXT__.SUBSCRIPTIONS.PREMIUM_CODE_INVALID'.tr(),
+              'warning');
+        }
+        return false;
+      }
+      showPopupDialog(
+          context,
+          Icons.check_circle_outline_outlined,
+          context.tr('__ACTION_TEXT__.SUBSCRIPTIONS.PREMIUM_CODE_ACTIVATED'),
+          Colors.green);
+    }
+
+    return true;
   }
 
   Future<Map<String, bool>> getUserSubsriptions() async {

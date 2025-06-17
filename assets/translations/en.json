@@ -18,6 +18,9 @@
       "ACTN_CHANGE_INCOME_CATEGORY": "Change incomes",
       
       "ACTN_MARK_CREDIT_AS_PAID": "Mark credit as paid"
+    },
+    "__SUBSCRIPTIONS__": {
+      "ACTN_USE_PREMIUM_CODE": "Use premium code"
     }
   },
 
@@ -97,7 +100,10 @@
     "SUBSCRIPTIONS": {
       "CANCEL_SUBSCRIPTION": "Cancel subscription?",
       "CANCEL_SUBSCRIPTION_BTN": "Cancel subscription",
-      "CANCEL_SUBSCRIPTION_MSG": "Do you want to cancel your subscription?"
+      "CANCEL_SUBSCRIPTION_MSG": "Do you want to cancel your subscription?",
+      "PREMIUM_CODE_ACTIVATED": "Premium code activated",
+      "PREMIUM_CODE_INVALID": "Premium code invalid",
+      "PREMIUM_CODE_TOO_LONG": "Premium code must be 15 characters or less"
     },
     "USER_PROFILE": {
       "CANCEL": "Cancel",
@@ -613,6 +619,10 @@
         "USER_ID_NAME": "user_id and name are required",
         "USER_ID_SUBSCRIPTION": "user_id and subscription type name are required"
       },
+      "SUBSCRIPTIONS": {
+        "PREMIUM_CODE_ALREADY_USED": "Premium code already used",
+        "ACTIVE_SUBSCRIPTION": "You have active subscription"
+      },
       "INVALID_JSON": "Invalid JSON",
       "INVALID_PAYLOAD": "Invalid payload",
       "INVALID_SIGNATURE": "Invalid signature",
@@ -759,7 +769,8 @@
       "ADD_FINANCES_RECCURING_EXPENSE": "Add reccuring expense",
       "ADD_FINANCES_RECCURING_INCOME": "Add reccuring income",
       "SELECT_NEW_CATEGORY": "Select new category",
-      "SELECT_NEW_ACCOUNT": "Select new account"
+      "SELECT_NEW_ACCOUNT": "Select new account",
+      "USE_PREMIUM_CODE": "Use premium code"
     },
     "LABELS": {
       "ACCOUNT": "Account",
@@ -768,6 +779,7 @@
       "AMOUNT_FROM": "Amount from account",
       "AMOUNT_TO": "Amount to account",
       "CATEGORY": "Category",
+      "CODE": "Code",
       "COLOR": "Color",
       "CURRENCY": "Currency",
       "DATE": "Date",

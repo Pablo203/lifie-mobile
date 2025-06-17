@@ -435,4 +435,18 @@ final configs = {
       },
     ],
   },
+  'usePremiumCode': {
+    'title': '__WIZARDS__.TITLES.USE_PREMIUM_CODE',
+    'fields': [
+      {
+        'fieldLabel': '__WIZARDS__.LABELS.CODE',
+        'fieldType': 'text',
+        'fieldName': 'code',
+        'isClass': false,
+        'isRequired': true,
+        'classDataUrl': '',
+        'fieldValue': '',
+      },
+    ],
+  },
 };

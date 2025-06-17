@@ -144,7 +144,41 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
 
   subscription() {
     return ListView(
-      children: [subscriptionsTable(), subscriptionsCards()],
+      children: [
+        promoCodeRedeemButton(),
+        subscriptionsTable(),
+        subscriptionsCards()
+      ],
+    );
+  }
+
+  promoCodeRedeemButton() {
+    return Card(
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(8),
+        child: Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(120, 36),
+                ),
+                onPressed: () async {
+                  final response = await SubscriptionRepository(context)
+                      .activatePremiumCode(context);
+                  if (response) {
+                    await getTableData();
+                  }
+                },
+                child: Text(context.tr(
+                    '__ACTIONS_NAMES__.__SUBSCRIPTIONS__.ACTN_USE_PREMIUM_CODE')))
+          ],
+        ),
+      ),
     );
   }
 

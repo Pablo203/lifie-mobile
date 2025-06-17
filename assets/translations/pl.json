@@ -18,6 +18,9 @@
       "ACTN_CHANGE_INCOME_CATEGORY": "Zmień kategorię",
       
       "ACTN_MARK_CREDIT_AS_PAID": "Oznacz kredyt jako opłacony"
+    },
+    "__SUBSCRIPTIONS__": {
+      "ACTN_USE_PREMIUM_CODE": "Aktywuj kod promocyjny"
     }
   },
 
@@ -97,7 +100,10 @@
     "SUBSCRIPTIONS": {
       "CANCEL_SUBSCRIPTION": "Anulować subskrypcję?",
       "CANCEL_SUBSCRIPTION_BTN": "Anuluj subskrypcję",
-      "CANCEL_SUBSCRIPTION_MSG": "Czy chcesz anulować swoją subskrypcję?"
+      "CANCEL_SUBSCRIPTION_MSG": "Czy chcesz anulować swoją subskrypcję?",
+      "PREMIUM_CODE_ACTIVATED": "Kod promocyjny aktywowany",
+      "PREMIUM_CODE_INVALID": "Kod promocyjny jest nieprawidłowy",
+      "PREMIUM_CODE_TOO_LONG": "Kod promocyjny musi mieć 15 znaków lub mniej"
     },
     "USER_PROFILE": {
       "CANCEL": "Anuluj",
@@ -613,6 +619,10 @@
         "USER_ID_NAME": "user_id i name są wymagane",
         "USER_ID_SUBSCRIPTION": "user_id i subscription type name są wymagane"
       },
+      "SUBSCRIPTIONS": {
+        "PREMIUM_CODE_ALREADY_USED": "Kod promocyjny jest już wykorzystany",
+        "ACTIVE_SUBSCRIPTION": "Masz aktywną subskrypcję"
+      },
       "INVALID_JSON": "Niepoprawny JSON",
       "INVALID_PAYLOAD": "Niepoprawny payload",
       "INVALID_SIGNATURE": "Niepoprawna sygnatura",
@@ -760,7 +770,8 @@
       "ADD_FINANCES_RECCURING_EXPENSE": "Dodaj powtarzalną płatność",
       "ADD_FINANCES_RECCURING_INCOME": "Dodaj powtarzalny przychód",
       "SELECT_NEW_CATEGORY": "Wybierz nową kategorię",
-      "SELECT_NEW_ACCOUNT": "Wybierz nowe konto"
+      "SELECT_NEW_ACCOUNT": "Wybierz nowe konto",
+      "USE_PREMIUM_CODE": "Aktywuj kod promocyjny"
     },
     "LABELS": {
       "ACCOUNT": "Konto",
@@ -769,6 +780,7 @@
       "AMOUNT_FROM": "Kwota z konta",
       "AMOUNT_TO": "Kwota na konto",
       "CATEGORY": "Kategoria",
+      "CODE": "Kod",
       "COLOR": "Kolor",
       "CURRENCY": "Waluta",
       "DATE": "Data",

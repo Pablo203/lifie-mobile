@@ -63,6 +63,11 @@ class SubscriptionsApi {
     return _client.post(url, body: {});
   }
 
+  Future<Response> usePremiumCode(String premiumCode) async {
+    final url = Uri.parse(URLS.subscriptions.premiumCodeUse);
+    return _client.post(url, body: {'code': premiumCode});
+  }
+
   void dispose() {
     _client.dispose();
   }
