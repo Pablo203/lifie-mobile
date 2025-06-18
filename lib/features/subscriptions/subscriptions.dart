@@ -14,7 +14,8 @@ class SubscriptionsPage extends StatefulWidget {
   State<SubscriptionsPage> createState() => _SubscriptionsPageState();
 }
 
-class _SubscriptionsPageState extends State<SubscriptionsPage> {
+class _SubscriptionsPageState extends State<SubscriptionsPage>
+    with WidgetsBindingObserver {
   bool refreshView = false;
   bool isLoading = true;
   String? error;
@@ -24,7 +25,22 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     getTableData();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      debugPrint("App resumed from Stripe - refreshing data");
+      getTableData();
+    }
   }
 
   getTableData() async {
@@ -296,7 +312,7 @@ class _SubscriptionsPageState extends State<SubscriptionsPage> {
                 Navigator.of(context).pop();
                 await SubscriptionRepository(context)
                     .startSubscription(context, 'finances');
-                getTableData();
+                await getTableData();
               },
               child: Text(context.tr('__COMPONENTS__.SUBSCRIPTIONS.SUBSCRIBE')),
             ),

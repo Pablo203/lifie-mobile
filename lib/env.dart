@@ -2,4 +2,4 @@
 // If isDevMode == false && isProdMode == false goes to dev.lifie.pl
 // If isDevMode == false && isProdMode == true goes to app.lifie.pl
 bool isDevMode = false;
-bool isProdMode = true;
+bool isProdMode = false;

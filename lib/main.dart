@@ -93,17 +93,6 @@ class _MyAppState extends State<MyApp> {
         _logger.info('Payment cancelled.');
       }
     });
-
-    // Optional: handle app launch with initial link
-    // final initialUri = await _appLinks.getInitialLink();
-    // if (initialUri != null) {
-    //   _logger.info('Initial deep link: $initialUri');
-    //   if (initialUri.toString().contains('success')) {
-    //     _logger.info('Initial link: Payment success!');
-    //   } else if (initialUri.toString().contains('cancel')) {
-    //     _logger.info('Initial link: Payment cancelled.');
-    //   }
-    // }
   }
 
   @override
