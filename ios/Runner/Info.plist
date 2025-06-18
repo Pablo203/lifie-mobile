@@ -45,14 +45,14 @@
 		<true/>
 		<key>CFBundleURLTypes</key>
 		<array>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>applinks:dev.lifie.pl</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-			<string>lifie</string>
-			</array>
-		</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>applinks:dev.lifie.pl</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>lifie</string>
+				</array>
+			</dict>
 		</array>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
