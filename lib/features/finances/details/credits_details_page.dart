@@ -80,6 +80,8 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
             utf8.decode(categoryData['name'].toString().codeUnits);
       }
 
+      print(data);
+
       setState(() {
         accountName = fetchedAccountName;
         categoryName = fetchedCategoryName;
@@ -197,7 +199,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               Text(
-                categoryName,
+                creditData['payments_left'].toString(),
                 style: TextStyle(fontSize: 16),
               ),
             ],
@@ -209,7 +211,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               Text(
-                categoryName,
+                creditData['amount'].toString(),
                 style: TextStyle(fontSize: 16),
               ),
             ],
@@ -221,7 +223,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               Text(
-                accountName,
+                creditData['day_of_month_to_charge'].toString(),
                 style: TextStyle(fontSize: 16),
               ),
             ],
