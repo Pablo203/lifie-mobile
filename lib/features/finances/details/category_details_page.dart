@@ -7,9 +7,6 @@ import 'package:go_router/go_router.dart';
 import 'package:lifie_mobile/core/api/api.dart';
 import 'package:lifie_mobile/core/utils/urls.dart';
 import 'package:lifie_mobile/data/repositories/details/details_repository.dart';
-import 'package:lifie_mobile/data/repositories/finances/expenses_repository.dart';
-import 'package:lifie_mobile/data/repositories/finances/incomes_repository.dart';
-import 'package:lifie_mobile/features/finances/views/details_category_expenses_list.dart';
 import 'package:lifie_mobile/shared/widgets/base_logged_widget.dart';
 
 class CategoryDetailsPage extends StatefulWidget {
@@ -34,9 +31,6 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage> {
   String categoryName = '';
   List<String> categoryColor = [];
 
-  // List<dynamic> expenses = [];
-  // List<dynamic> incomes = [];
-
   bool isLoading = true;
   String? error;
 
@@ -47,7 +41,6 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage> {
     if (widget.objectID != null) {
       getCategoryDetails();
       getCategory();
-      // getCategoryIncomesExpenses();
     }
     isLoading = false;
   }
@@ -91,24 +84,6 @@ class _CategoryDetailsPageState extends State<CategoryDetailsPage> {
       });
     }
   }
-
-  // Future<void> getCategoryIncomesExpenses() async {
-  //   final expensesResponse = await FinancesExpensesRepository(context)
-  //       .getExpensesByCategory(widget.objectID!);
-  //   final incomesResponse = await FinancesIncomesRepository(context)
-  //       .getIncomesByCategory(widget.objectID!);
-
-  //   if (expensesResponse.statusCode == 200 &&
-  //       incomesResponse.statusCode == 200) {
-  //     final expensesData = json.decode(expensesResponse.body)['data'];
-  //     final incomesData = json.decode(incomesResponse.body)['data'];
-  //     print(expensesData);
-  //     setState(() {
-  //       expenses = expensesData;
-  //       incomes = incomesData;
-  //     });
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
