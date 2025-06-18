@@ -483,7 +483,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
         color: Color.fromARGB(
             255, int.parse(rgb[0]), int.parse(rgb[1]), int.parse(rgb[2])),
         value: totalExpense,
-        title: totalExpense.toString(),
+        title: totalExpense.toStringAsFixed(2),
         radius: 90,
         titleStyle: TextStyle(
           fontSize: 16,

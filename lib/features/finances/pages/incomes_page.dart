@@ -480,7 +480,7 @@ class _IncomesPageState extends State<IncomesPage> {
         color: Color.fromARGB(
             255, int.parse(rgb[0]), int.parse(rgb[1]), int.parse(rgb[2])),
         value: totalIncome,
-        title: totalIncome.toString(),
+        title: totalIncome.toStringAsFixed(2),
         radius: 90,
         titleStyle: TextStyle(
           fontSize: 16,
