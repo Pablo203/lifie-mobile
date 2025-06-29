@@ -135,11 +135,14 @@ class _DashboardPageState extends State<DashboardPage> {
                                   top:
                                       BorderSide(color: Colors.red, width: 2))),
                         ),
-                        Text(
-                          context
-                              .tr('__COMPONENTS__.GENERAL_DASHBOARD.EXPENSES'),
-                          style: TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.w600),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context.tr(
+                                '__COMPONENTS__.GENERAL_DASHBOARD.EXPENSES'),
+                            style: TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w600),
+                          ),
                         ),
                         SizedBox(height: 8),
                         ...totalMonthExpenses.entries.map((entry) {
@@ -171,10 +174,14 @@ class _DashboardPageState extends State<DashboardPage> {
                                   top: BorderSide(
                                       color: Colors.lightBlue, width: 2))),
                         ),
-                        Text(
-                          context.tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
-                          style: TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.w600),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context
+                                .tr('__COMPONENTS__.GENERAL_DASHBOARD.STATE'),
+                            style: TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w600),
+                          ),
                         ),
                         SizedBox(height: 8),
                         ...totalAccountsState.entries.map((entry) {
@@ -206,11 +213,14 @@ class _DashboardPageState extends State<DashboardPage> {
                                   top: BorderSide(
                                       color: Colors.green, width: 2))),
                         ),
-                        Text(
-                          context
-                              .tr('__COMPONENTS__.GENERAL_DASHBOARD.INCOMES'),
-                          style: TextStyle(
-                              fontSize: 20, fontWeight: FontWeight.w600),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context
+                                .tr('__COMPONENTS__.GENERAL_DASHBOARD.INCOMES'),
+                            style: TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.w600),
+                          ),
                         ),
                         SizedBox(height: 8),
                         ...totalMonthIncomes.entries.map((entry) {
