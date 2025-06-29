@@ -67,7 +67,15 @@ class _DetailsExpensesListState extends State<DetailsExpensesList> {
 
     for (final expense in widget.expenses) {
       final listTileElement = ListTile(
-        title: Text(utf8.decode(expense['description'].toString().codeUnits)),
+        title: Row(
+          children: [
+            Text(
+              utf8.decode(expense['description'].toString().codeUnits),
+              style: TextStyle(fontSize: 16),
+            ),
+            Text('  ${expense['date']}', style: TextStyle(fontSize: 12))
+          ],
+        ),
         subtitle: Text(utf8.decode(expense['amount'].toString().codeUnits)),
       );
 

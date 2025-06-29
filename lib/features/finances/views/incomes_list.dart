@@ -189,7 +189,15 @@ class _FinancesIncomesListState extends State<FinancesIncomesList> {
             vs.objID.add(incomeID);
           }
         },
-        title: Text(utf8.decode(income['description'].toString().codeUnits)),
+        title: Row(
+          children: [
+            Text(
+              utf8.decode(income['description'].toString().codeUnits),
+              style: TextStyle(fontSize: 16),
+            ),
+            Text('  ${income['date']}', style: TextStyle(fontSize: 12))
+          ],
+        ),
         subtitle: Text(utf8.decode(income['amount'].toString().codeUnits)),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline, color: Colors.red),
