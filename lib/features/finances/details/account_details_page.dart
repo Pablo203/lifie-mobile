@@ -551,20 +551,35 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
           );
         }
 
-        elements.add(Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        elements.add(Column(
           children: [
-            Expanded(
-                child: Text(
-              utf8.decode(row['from_account'].toString().codeUnits),
-              textAlign: TextAlign.center,
-            )),
-            arrowElement,
-            Expanded(
-                child: Text(
-              utf8.decode(row['to_account'].toString().codeUnits),
-              textAlign: TextAlign.center,
-            ))
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  row['date_of_transfer'],
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 8)
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Expanded(
+                    child: Text(
+                  utf8.decode(row['from_account'].toString().codeUnits),
+                  textAlign: TextAlign.center,
+                )),
+                arrowElement,
+                Expanded(
+                    child: Text(
+                  utf8.decode(row['to_account'].toString().codeUnits),
+                  textAlign: TextAlign.center,
+                ))
+              ],
+            ),
+            Divider()
           ],
         ));
       }
