@@ -80,8 +80,6 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
             utf8.decode(categoryData['name'].toString().codeUnits);
       }
 
-      print(data);
-
       setState(() {
         accountName = fetchedAccountName;
         categoryName = fetchedCategoryName;
@@ -187,6 +185,14 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
   }
 
   creditMiscellaneousData() {
+    int paymentsLeft = 0;
+    String amount = '0';
+    int dayOfMonthToCharge = 0;
+    if (creditData != null) {
+      paymentsLeft = creditData['payments_left'];
+      amount = creditData['amount'];
+      dayOfMonthToCharge = creditData['day_of_month_to_charge'];
+    }
     return Container(
       margin: EdgeInsets.only(top: 16),
       child: Row(
@@ -199,7 +205,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               Text(
-                creditData['payments_left'].toString(),
+                paymentsLeft.toString(),
                 style: TextStyle(fontSize: 16),
               ),
             ],
@@ -211,7 +217,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               Text(
-                creditData['amount'].toString(),
+                amount.toString(),
                 style: TextStyle(fontSize: 16),
               ),
             ],
@@ -223,7 +229,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               Text(
-                creditData['day_of_month_to_charge'].toString(),
+                dayOfMonthToCharge.toString(),
                 style: TextStyle(fontSize: 16),
               ),
             ],
@@ -234,6 +240,14 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
   }
 
   creditStatistics() {
+    int paymentsLeft = 0;
+    int paymentsMade = 0;
+    int paymentsTotal = 0;
+    if (creditData != null) {
+      paymentsLeft = creditData['payments_left'];
+      paymentsMade = creditsPayments.length;
+      paymentsTotal = paymentsLeft + creditsPayments.length;
+    }
     return Container(
         margin: EdgeInsets.only(top: 16),
         child: Center(
@@ -243,7 +257,8 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
                 context.tr('__DETAILS__.CREDIT.PAYMENTS'),
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
-              Text('4/11', style: TextStyle(fontSize: 20)),
+              Text('$paymentsMade/$paymentsTotal',
+                  style: TextStyle(fontSize: 20)),
             ],
           ),
         ));
@@ -256,7 +271,7 @@ class _CreditsDetailsPageState extends State<CreditsDetailsPage> {
     if (creditData != null) {
       int paymentsLeft = creditData['payments_left'];
       paymentsTotal = paymentsLeft + creditsPayments.length;
-      progress = (paymentsTotal / creditsPayments.length) / 10;
+      progress = (creditsPayments.length / paymentsTotal);
     }
 
     return Container(
