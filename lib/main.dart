@@ -44,7 +44,7 @@ void main() async {
   Workmanager().registerPeriodicTask(
     "tokenRefreshTask",
     "refreshToken",
-    frequency: const Duration(minutes: 1),
+    frequency: const Duration(hours: 1),
   );
 }
 
