@@ -60,7 +60,7 @@ class _ReccuringIncomesPageState extends State<ReccuringIncomesPage> {
             onStateChanged: getReccuringIncomes),
         Container(
           padding: const EdgeInsets.only(left: 12, bottom: 4),
-          child: Text(context.tr('__DATAGRIDS__.NAMES.RECCURING_EXPENSES'),
+          child: Text(context.tr('__DATAGRIDS__.NAMES.RECCURING_INCOMES'),
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
         ),
         Expanded(
