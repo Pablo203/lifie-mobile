@@ -590,7 +590,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('__DETAILS__.ACCOUNT.NO_TRANSFERS'),
+                Text(context.tr('__DETAILS__.ACCOUNT.NO_TRANSFERS')),
               ],
             )
           ]
@@ -611,7 +611,7 @@ class _AccountDetailsPageState extends State<AccountDetailsPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('__DETAILS__.ACCOUNT.NO_TRANSFERS'),
+                        Text(context.tr('__DETAILS__.ACCOUNT.NO_TRANSFERS')),
                       ],
                     )
                   ]
