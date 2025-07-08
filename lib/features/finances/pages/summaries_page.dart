@@ -618,6 +618,12 @@ class _SummariesPageState extends State<SummariesPage>
                 show: true,
                 border: Border.all(color: Colors.black),
               ),
+              lineTouchData: LineTouchData(
+                touchTooltipData: LineTouchTooltipData(
+                  fitInsideHorizontally: true,
+                  fitInsideVertically: true,
+                ),
+              ),
               lineBarsData: legendLabels.map((label) {
                 if (chartType == 'accountExpenses' &&
                     accountExpensesDisabledAccount.contains(label)) {
