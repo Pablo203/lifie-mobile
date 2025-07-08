@@ -255,6 +255,8 @@ class _DashboardPageState extends State<DashboardPage> {
                   minY: 0,
                   lineTouchData: LineTouchData(
                     touchTooltipData: LineTouchTooltipData(
+                      fitInsideHorizontally: true,
+                      fitInsideVertically: true,
                       getTooltipItems: (List<LineBarSpot> touchedSpots) {
                         touchedSpots.sort((a, b) {
                           final aIndex = dashboardData.indexOf(a.bar);
