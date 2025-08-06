@@ -1,4 +1,4 @@
-package com.example.lifie_mobile
+package com.lifie.lifie_mobile
 
 import io.flutter.embedding.android.FlutterActivity
 
