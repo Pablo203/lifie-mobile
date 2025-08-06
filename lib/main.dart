@@ -40,7 +40,7 @@ void main() async {
 
   FlutterNativeSplash.remove();
 
-  Workmanager().initialize(callbackDispatcher, isInDebugMode: true);
+  Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
   Workmanager().registerPeriodicTask(
     "tokenRefreshTask",
     "refreshToken",
