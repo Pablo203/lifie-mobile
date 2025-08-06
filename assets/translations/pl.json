@@ -233,7 +233,7 @@
       "EMAIL": "Twój Email",
       "EMAIL_ALREADY_USED": "Email jest już zajęty",
       "EMAIL_ERROR": "Proszę wprowadzić prawidłowy adres email",
-      "EMAIL_WITH_LINK_WAS_SENT": "Email z linkiem do weryfikacji został wysłany na Twojego emaila",
+      "EMAIL_WITH_LINK_WAS_SENT": "Email z linkiem do weryfikacji zostanie wysłany do 15 minut na Twojego emaila ",
       "ENTER_PERSONAL_DETAIL": "Wprowadź swoje dane żeby założyć konto",
       "LOGIN": "Zaloguj się",
       "PASSWORD": "Hasło",

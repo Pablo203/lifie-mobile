@@ -233,7 +233,7 @@
       "EMAIL": "Your Email",
       "EMAIL_ALREADY_USED": "Email already used",
       "EMAIL_ERROR": "Please enter a valid email adddress",
-      "EMAIL_WITH_LINK_WAS_SENT": "Email with verification link was sent on your email",
+      "EMAIL_WITH_LINK_WAS_SENT": "Email with a verification link will be sent to your email address within 10 minutes.",
       "ENTER_PERSONAL_DETAIL": "Enter your personal details to create account",
       "LOGIN": "Log in",
       "PASSWORD": "Password",
